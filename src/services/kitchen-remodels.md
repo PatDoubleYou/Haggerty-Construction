@@ -92,10 +92,10 @@ faqs:
     answer: 'Yes. Many of our kitchens keep the layout and focus on cabinets, counters, appliances and finishes. We will tell you honestly whether moving things is worth it for your space and budget.'
 testimonial:
   text: 'This included flooring, moving an island, all new case and base, painting, new cabinet doors... I could go on and on. They do everything start to finish. It was a great experience.'
-  name: 'Haley Benware'
+  name: 'Haley B.'
 testimonial2:
   text: 'These gentlemen have done two jobs for me now and I will not hesitate to contact them in the future. They are fast, clean, friendly, and professional... 5 stars, I highly recommend Haggerty Construction!'
-  name: 'Mark Ziegler'
+  name: 'Mark Z.'
 relatedServices:
   - title: 'Bathroom Remodels'
     url: '/services/bathroom-remodels/'

@@ -7,6 +7,7 @@ tagTitle: 'How It Works'
 preloadImg: ''
 preloadCSS: ''
 permalink: 'how-it-works/'
+showRestoredServices: true
 ---
 
 <!-- The pre-construction percentage stays on the homepage and service pages.
@@ -84,6 +85,22 @@ permalink: 'how-it-works/'
 </section>
 
 <!-- ============================================ -->
+<!--                  Services                    -->
+<!-- ============================================ -->
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <span class="eyebrow">What we take on</span>
+                <h2 class="mb-4">The same steps, for any of this work.</h2>
+                {% include "components/offered-services.html" %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
 <!--                  Estimate                    -->
 <!-- ============================================ -->
 
@@ -104,3 +121,30 @@ permalink: 'how-it-works/'
         {% include "contact-form.html" %}
     </div>
 </section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Home remodeling",
+  "serviceType": "Home remodeling",
+  "provider": {
+    "@type": "GeneralContractor",
+    "name": {{ client.name | dump | safe }},
+    "url": "https://{{ client.domain }}/"
+  },
+  "areaServed": {
+    "@type": "AdministrativeArea",
+    "name": "{{ client.serviceArea.county }}, {{ client.serviceArea.state }}"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Services",
+    "itemListElement": [
+      {% for service in client.offeredServices %}
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": {{ service | dump | safe }} } }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ]
+  }
+}
+</script>

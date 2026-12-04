@@ -99,10 +99,10 @@ galleryImages:
     alt: 'Setting fixtures in a white subway-tile bathroom'
 testimonial:
   text: 'Our interaction with the Haggerty brothers has been so positive! They are very professional, prompt, clear, and polite in their communication and I recommend getting in touch with them.'
-  name: 'Taylor Sanchez'
+  name: 'Taylor S.'
 testimonial2:
   text: 'Thank you Haggerty Construction! Top notch work! Thanks for making it more safe for the grandkids and looks beautiful too! Very grateful!'
-  name: 'ULIV Skincare'
+  name: 'ULIV S.'
 relatedServices:
   - title: 'Kitchen Remodels'
     url: '/services/kitchen-remodels/'

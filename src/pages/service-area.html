@@ -7,6 +7,7 @@ tagTitle: 'Service Area'
 preloadImg: ''
 preloadCSS: ''
 permalink: 'service-area/'
+showRestoredServices: true
 ---
 
 <!-- ============================================ -->
@@ -46,7 +47,9 @@ permalink: 'service-area/'
                     <li class="col-6 col-md-3 mb-3"><span class="text-strong">{{ town }}</span></li>
                     {% endfor %}
                 </ul>
-                <p class="mb-0"><a href="/how-it-works/" class="text-link">How a remodel with us works &rarr;</a></p>
+                <h3 class="h4 mt-5 mb-3">What we take on.</h3>
+                {% include "components/offered-services.html" %}
+                <p class="mt-4 mb-0"><a href="/how-it-works/" class="text-link">How a remodel with us works &rarr;</a></p>
             </div>
         </div>
     </div>
@@ -129,6 +132,15 @@ permalink: 'service-area/'
     }{% for town in client.serviceArea.towns %},
     { "@type": "City", "name": {{ town | dump | safe }} }{% endfor %}
 
-  ]
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Services",
+    "itemListElement": [
+      {% for service in client.offeredServices %}
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": {{ service | dump | safe }} } }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ]
+  }
 }
 </script>

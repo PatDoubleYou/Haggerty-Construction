@@ -107,10 +107,10 @@ faqs:
     answer: "That's what the free walkthrough is for. We'll tell you honestly what your house needs and what it doesn't, even if that means a smaller job than you expected."
 testimonial:
   text: 'This included flooring, moving an island, all new case and base, painting, new cabinet doors... I could go on and on. They do everything start to finish. It was a great experience.'
-  name: 'Haley Benware'
+  name: 'Haley B.'
 testimonial2:
   text: 'These gentlemen have done two jobs for me now and I will not hesitate to contact them in the future. They are fast, clean, friendly, and professional... 5 stars, I highly recommend Haggerty Construction!'
-  name: 'Mark Ziegler'
+  name: 'Mark Z.'
 relatedServices:
   - title: 'Kitchen Remodels'
     url: '/services/kitchen-remodels/'
