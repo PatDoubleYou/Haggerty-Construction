@@ -8,6 +8,10 @@
 
     <!--Swap our for actual link-->
     <link rel="canonical" href="https://{{ client.domain }}{{ page.url }}">
+    {# A room page with one story stays reachable. It is not indexed until a second story is published. #}
+    {% if page.url | isThinProjectPage %}
+    <meta name="robots" content="noindex,follow">
+    {% endif %}
 
     <meta name="description" content="{{ description }}">
 

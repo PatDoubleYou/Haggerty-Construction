@@ -1,0 +1,64 @@
+name: Lighthouse
+
+# When a pull request's Netlify deploy preview is up, measure the home page,
+# the gallery, and one service page on mobile. Reports are workflow artifacts.
+# Scores are posted on the PR. Nothing fails because a score is low.
+#
+# The preview URL is the Netlify site slug plus the PR number. Waiting does
+# not need a Netlify token: poll that URL until it responds, or until the
+# timeout. GITHUB_TOKEN is enough to upload the artifact and comment.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: lighthouse-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    name: Lighthouse (mobile)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Wait for the deploy preview and run Lighthouse
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PREVIEW_TIMEOUT_SECONDS: '720'
+        run: node scripts/lighthouse-preview.mjs
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-mobile
+          path: lighthouse-reports
+          if-no-files-found: ignore
+
+      - name: Post scores on the pull request
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          jq -n --rawfile body lighthouse-reports/comment.md '{body:$body}' > /tmp/lighthouse-comment.json
+          existing=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments" \
+            --jq '.[] | select(.body | contains("<!-- lighthouse-preview -->")) | .id' | head -n 1)
+          if [ -n "$existing" ]; then
+            gh api --method PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${existing}" --input /tmp/lighthouse-comment.json
+          else
+            gh api --method POST "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments" --input /tmp/lighthouse-comment.json
+          fi
