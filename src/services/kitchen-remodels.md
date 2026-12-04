@@ -1,15 +1,24 @@
 ---
 layout: 'service.html'
-title: 'Kitchen Remodels'
+title: 'Kitchen Remodeling in St. George'
 subtitle: 'Cabinets, counters, appliances, layout. Planned down to the outlet before anyone picks up a hammer.'
-eyebrow: 'Kitchen remodels &middot; Washington County, Utah'
-tagTitle: 'Kitchen Remodeling in St. George, Utah'
-description: 'Kitchen remodels in St. George, planned before demo: appliance specs, lead times and layout settled up front. Most run $50K to $100K+. Free detailed estimate.'
-metaTitle: 'Kitchen Remodeling in St. George, UT | Haggerty Construction'
+eyebrow: 'Kitchen remodeling &middot; Washington County, Utah'
+tagTitle: 'Kitchen Remodeling in St. George'
+description: 'Kitchen remodeling in St. George. Cabinets, counters, appliances, and the layout, planned before work starts. A full kitchen usually takes 4-8 weeks.'
+metaTitle: 'Kitchen Remodeling in St. George | Haggerty Construction'
 heroImage: '/assets/images/projects/whole-home-kitchen-pantry-wall.jpg'
 heroImageAlt: 'A finished wall of floor-to-ceiling shaker cabinets around a built-in fridge, from a Haggerty Construction remodel in Washington, Utah'
 permalink: '/services/kitchen-remodels/'
 serviceType: 'Kitchen Remodeling'
+summaryPoints:
+  - title: "What's included"
+    text: "New cabinets and appliances, and often new lights, outlets moved for the new layout, a backsplash, countertops, and paint. Some kitchens also get new flooring, or a wall opened up."
+  - title: 'How long it takes'
+    text: 'A focused cabinet or appliance project may take 1-2 weeks. A full kitchen remodel usually runs 4-8 weeks. Cabinets can take six weeks, and that wait is on the schedule before the work starts.'
+  - title: 'Who runs it'
+    text: "Blake walks the kitchen, writes the estimate, and runs the job from start to finish. If you have a question, he's the person you call."
+relatedProjectTags:
+  - kitchen
 eleventyNavigation:
     key: Kitchen Remodels
     parent: Services
@@ -57,7 +66,7 @@ capabilities:
   - title: 'Flooring and paint'
     text: 'When the kitchen needs it, so the room looks finished, not patched.'
 galleryTitle: 'Kitchens we have done.'
-gallerySubtitle: 'Real kitchen projects around St. George, from demo to finished.'
+gallerySubtitle: 'Real kitchen projects around St. George, from the start of the job to the finished room.'
 galleryImages:
   - src: '/assets/images/projects/whole-home-kitchen-farmhouse-sink.jpg'
     alt: 'White farmhouse sink set into shaker base cabinets with black countertops and a stainless dishwasher'
@@ -103,13 +112,11 @@ relatedServices:
   - title: 'Custom Cabinetry'
     url: '/services/custom-cabinetry/'
     description: 'Built-ins, closets and storage designed for your home.'
-  - title: 'Whole-Home Remodels'
+  - title: 'Home Remodeling'
     url: '/services/home-remodeling/'
     description: 'Several rooms, one plan, one schedule.'
 ---
 
-A kitchen remodel usually means new cabinets and appliances, and often a lot more: lighting changes, moved outlets, backsplash and countertops, paint. Sometimes flooring. Sometimes reframing for a new layout, or running a vent hood out through the roof.
+Kitchen remodeling in St. George usually means new cabinets and appliances, and often more: new lights, outlets moved to where the new layout needs them, a backsplash, countertops, and paint. Sometimes new flooring. Sometimes a wall comes out so the room opens up, or a fan over the stove is vented out through the roof.
 
-It can get complicated fast. Every one of those pieces depends on another one, and the order matters.
-
-That's why we plan it slow. Before demo, we settle your selections, check every appliance spec against the cabinet openings and the power, and put the lead times on the schedule. Then the build runs smooth.
+Every one of those pieces depends on another, and the order matters. Before any work starts, we settle your choices, check each appliance against the cabinet openings and the power, and put the wait times on the schedule. Then the build runs smooth.

@@ -1,15 +1,17 @@
 ---
 layout: 'service.html'
-title: 'Bathroom Remodels'
-subtitle: "Custom tile, walk-in showers, new layouts. Planned for what's behind the wall before we open it."
-eyebrow: 'Bathroom remodels &middot; Washington County, Utah'
-tagTitle: 'Bathroom Remodeling in St. George, Utah'
-description: "Custom bathroom remodels in St. George: tile showers, tub-to-shower conversions, new layouts. Mold and water damage planned for up front, not discovered mid-job."
-metaTitle: 'Bathroom Remodeling in St. George, UT | Haggerty Construction'
+title: 'Bathroom Remodeling in St. George'
+subtitle: "For homes in St. George, Washington, Santa Clara, Ivins, and Hurricane. If you just want a liner dropped over your old tub, there are companies that will do it in a day. Custom tile, a new layout, or a walk-in shower is our kind of job."
+eyebrow: 'Bathroom remodeling &middot; Washington County, Utah'
+tagTitle: 'Bathroom Remodeling in St. George'
+description: 'Bathroom remodeling in St. George, Washington, Santa Clara, Ivins, and Hurricane. Custom tile, not a one-day tub liner. Free detailed estimate.'
+metaTitle: 'Bathroom Remodeling in St. George | Haggerty Construction'
 heroImage: '/assets/images/projects/primary-bath-tub-and-vanity.jpg'
 heroImageAlt: 'Remodeled primary bathroom with a freestanding tub, double vanity and frameless glass shower by Haggerty Construction'
 permalink: '/services/bathroom-remodels/'
 serviceType: 'Bathroom Remodeling'
+relatedProjectTags:
+  - bathroom
 eleventyNavigation:
     key: Bathroom Remodels
     parent: Services
@@ -110,16 +112,16 @@ relatedServices:
   - title: 'Custom Cabinetry'
     url: '/services/custom-cabinetry/'
     description: 'Vanities, linen storage and built-ins designed for your space.'
-  - title: 'Whole-Home Remodels'
+  - title: 'Home Remodeling'
     url: '/services/home-remodeling/'
     description: 'Several rooms, one plan, one schedule.'
 ---
 
-If you just want a liner dropped over your old tub, there are companies in town that will do it in a day. If you want anything custom (real tile, a new layout, a walk-in shower), that's where we come in.
+If you just want a liner dropped over your old tub, there are companies in town that will do it in a day. If you want anything custom (real tile, a new layout, a walk-in shower), that's where we come in. We do that work for homes in St. George, Washington, Santa Clara, Ivins, and Hurricane.
 
-Custom bathrooms are where the surprises live. Old leaks, soft subfloors, plumbing that isn't where anyone expected. Most of it can't be seen until the wall is open, but almost all of it can be planned for.
+Custom bathrooms are where the surprises live. Old leaks, a soft floor under the tile, plumbing that isn't where anyone expected. Most of it can't be seen until the wall is open, but almost all of it can be planned for.
 
-So we plan for it. Before demo, we talk through what we're likely to find and what it would cost, and we settle your shower, tile and fixtures, because those decide how everything behind the tile gets built. Then the remodel runs smooth, even when the wall has something to say.
+So we plan for it. Before any work starts, we talk through what we're likely to find and what it would cost, and we settle your shower, tile and fixtures, because those decide how everything behind the tile gets built. Then the remodel runs smooth, even when the wall has something to say.
 
 ## Safe and easy to use, without looking like a hospital
 

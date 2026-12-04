@@ -103,6 +103,19 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter('projectsWithTag', (projects, slug) => {
     return (projects || []).filter((item) => roomTagsOf(item.data && item.data.tags).includes(slug));
   });
+  // Any of the given room slugs, in the published-project order, once each.
+  // An unknown slug matches nothing, so a service with no stories renders no block.
+  eleventyConfig.addFilter('projectsWithTags', (projects, slugs) => {
+    const wanted = new Set((Array.isArray(slugs) ? slugs : slugs ? [slugs] : []).map(String));
+    const seen = new Set();
+    return (projects || []).filter((item) => {
+      if (!item || seen.has(item.url)) return false;
+      const rooms = roomTagsOf(item.data && item.data.tags);
+      if (!rooms.some((slug) => wanted.has(slug))) return false;
+      seen.add(item.url);
+      return true;
+    });
+  });
 
   eleventyConfig.addCollection('projects', publishedProjects);
   // One entry per room type that has at least one published story, in

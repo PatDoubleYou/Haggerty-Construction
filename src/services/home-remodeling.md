@@ -1,17 +1,20 @@
 ---
 layout: 'service.html'
-title: 'Whole-Home Remodels'
-subtitle: 'Several rooms, one plan, one schedule, and one person to call.'
-eyebrow: 'Whole-home remodels &middot; Washington County, Utah'
-tagTitle: 'Home Remodeling in St. George, Utah'
-description: 'Whole-home remodeling in St. George: the kitchen, the bathrooms and the rooms between them, under one plan, one schedule and one point of contact. Planned before demo. Free detailed estimate.'
-metaTitle: 'Whole-Home Remodeling in St. George, UT | Haggerty Construction'
+title: 'Home Remodeling in St. George'
+subtitle: 'Whole-home remodels: several rooms, one plan, one schedule, and one person to call.'
+eyebrow: 'Home remodeling &middot; Washington County, Utah'
+tagTitle: 'Home Remodeling in St. George, UT'
+description: 'Home remodeling in St. George, UT. A licensed general contractor for the kitchen, the bathrooms, and the rooms between them, on one plan and one schedule.'
+metaTitle: 'Home Remodeling in St. George, UT | Haggerty Construction'
 heroImage: '/assets/images/projects/whole-home-kitchen-finished.jpg'
 heroImageAlt: 'Finished kitchen with white shaker cabinets to the ceiling and a dark island, from a whole-home remodel by Haggerty Construction'
 permalink: '/services/home-remodeling/'
-serviceType: 'Whole-Home Remodeling'
+serviceType: 'Home Remodeling'
+relatedProjectTags:
+  - whole-home
 eleventyNavigation:
     key: Whole-Home Remodels
+    title: Home Remodeling
     parent: Services
     order: 500
 planForTitle: 'What a whole home needs that one room does not.'
@@ -123,8 +126,8 @@ relatedServices:
     description: 'Bookcases, offices, mudrooms and kitchens, built to the wall.'
 ---
 
-A whole-home remodel is usually a kitchen, a bathroom or two, and the rooms in between: flooring, paint, trim, maybe a built-in. None of it is exotic. What makes it hard is that it all happens at once, in a house you're still living in.
+Home remodeling in St. George usually means a kitchen, a bathroom or two, and the rooms between them: flooring, paint, trim, and sometimes a built-in. We're a licensed general contractor, and the home remodel contractor for that kind of job. What makes it hard is that it all happens at once, in a house you're still living in.
 
-The cabinets can't go in until the floor is down. The floor can't go down until the subfloor is fixed. The counters can't be templated until the cabinets are set, and the painter needs to be out before any of it. One late delivery and three rooms wait.
+The cabinets can't go in until the floor is down. The floor can't go down until the wood underneath is solid. The counters can't be measured until the cabinets are in, and the painter needs to be finished before any of that. One late delivery and three rooms wait.
 
-That's the job. Not any one trade, but the order of all of them. So we plan it slow: every selection for every room, every lead time, the sequence, and the surprises we're likely to find. Then one person, Blake, runs the whole thing on one schedule, and you have one number to call.
+That's the job. Not any one trade, but the order of all of them. So we plan it slow: every choice for every room, how long each order takes to arrive, the sequence, and the surprises we're likely to find. Then one person, Blake, runs the whole thing on one schedule, and you have one number to call.
