@@ -53,10 +53,10 @@ photos:
     full: true
   - src: /assets/images/projects/modernization-laundry.jpg
     alt: Laundry room with green-gray shaker cabinets, brass pulls and a white counter
-    caption: The laundry, refaced in green-gray. Same boxes, new doors and drawers.
+    caption: The laundry, with new green-gray doors and drawer fronts on the original cabinets.
   - src: /assets/images/projects/modernization-laundry-before-after.jpg
-    alt: Side-by-side of the laundry before and after, from oak cabinets and a tiled counter to green-gray refaced cabinets
-    caption: Oak doors and a tiled counter, then the green-gray reface.
+    alt: Side-by-side of the laundry before and after, from oak cabinets and a tiled counter to the same cabinets with new green-gray doors
+    caption: "Before: oak cabinets and a tiled counter. After: the same cabinets with new green-gray doors and a fresh counter."
     wide: true
 tags:
   - project
@@ -72,4 +72,4 @@ The primary bath got a freestanding tub and a curbless walk-in shower, in large-
 
 The guest bath takes the same walnut and a black leathered top. The shower goes its own way: terracotta patterned wall tile, and a matte black mosaic pan.
 
-In the laundry, the boxes were worth keeping. We refaced the doors and drawers in a green-gray. Brass and champagne-bronze fixtures run through all four rooms, so they read as one job.
+In the laundry, the existing cabinets were solid, so we kept them and saved the cost of new ones. We put new green-gray doors and drawer fronts on them, which gives the room a new look for much less. Brass and champagne-bronze fixtures run through all four rooms, so they read as one job.
