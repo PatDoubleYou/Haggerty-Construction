@@ -24,7 +24,7 @@ photos:
     caption: The run of doors along the bottom hides everything you don't want to look at.
 tags:
   - project
-  - cabinetry
+  - built-ins
 ---
 
 In April 2021 we didn't have a shop. We had Dad's garage, his driveway, and a client who wanted a bookcase that went all the way to the ceiling.

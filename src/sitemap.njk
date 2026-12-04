@@ -10,7 +10,7 @@ eleventyExcludeFromCollections: true
     <loc>https://{{ client.domain }}{{ page.url }}</loc>
     <lastmod>{{ page.date.toISOString() }}</lastmod>
     <changefreq>{% if page.url == '/' %}weekly{% else %}monthly{% endif %}</changefreq>
-    <priority>{% if page.url == '/' %}1.0{% elif page.url == '/services/' %}0.9{% elif '/services/' in page.url and page.url.split('/') | length == 4 %}0.9{% elif '/services/' in page.url %}0.8{% elif '/gallery/' in page.url %}0.9{% elif '/blog/' in page.url %}0.8{% else %}0.7{% endif %}</priority>
+    <priority>{% if page.url == '/' %}1.0{% elif page.url == '/services/' %}0.9{% elif '/services/' in page.url and page.url.split('/') | length == 4 %}0.9{% elif '/services/' in page.url %}0.8{% elif '/gallery/' in page.url %}0.9{% elif page.url == '/projects/' %}0.8{% elif '/projects/' in page.url %}0.7{% elif '/blog/' in page.url %}0.8{% else %}0.7{% endif %}</priority>
   </url>
   {%- endif %}
   {%- endfor %}
