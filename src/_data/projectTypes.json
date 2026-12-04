@@ -46,5 +46,29 @@
     "metaTitle": "Outdoor Projects in Washington County | Haggerty Construction",
     "description": "Outdoor kitchens, patios, and other outside work we've done for homes in Washington County, Utah.",
     "lede": "Outdoor work we've done for homes in Washington County."
+  },
+  {
+    "slug": "basement",
+    "label": "Basements",
+    "pageTitle": "Basement finishing we've done",
+    "metaTitle": "Basement Finishing in Washington County | Haggerty Construction",
+    "description": "Basement finishing we've done for homeowners in Washington County, Utah. See the rooms and read what changed.",
+    "lede": "Basements we've finished in Washington County, and what we changed in each one."
+  },
+  {
+    "slug": "commercial",
+    "label": "Commercial",
+    "pageTitle": "Commercial remodels we've done",
+    "metaTitle": "Commercial Remodels in Washington County | Haggerty Construction",
+    "description": "Shop and office remodels we've finished in Washington County, Utah. See the space and read what changed.",
+    "lede": "Shops and offices we've remodeled in Washington County, including updates between tenants."
+  },
+  {
+    "slug": "rental-turnover",
+    "label": "Rental turnovers",
+    "pageTitle": "Rental turnovers we've done",
+    "metaTitle": "Rental Turnovers in Washington County | Haggerty Construction",
+    "description": "Rental turnovers we've finished for landlords and property managers in Washington County, Utah.",
+    "lede": "Rentals we've turned over in Washington County, between one tenant and the next."
   }
 ]

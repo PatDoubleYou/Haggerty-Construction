@@ -124,7 +124,7 @@ is not listed.
 | `date` | yes | ISO date (`2026-01-15`). Newest first. |
 | `heroImage` | yes | Lead image. A site path, `/assets/images/...`. Templates render it with `{% image %}`. Do not point at a generated `/images/...-850w.webp`. |
 | `heroImageAlt` | yes | What is in the photo. |
-| `tags` | yes | Room or type. One or more slugs from `src/_data/projectTypes.json`: `kitchen`, `bathroom`, `whole-home`, `built-ins`, `mudroom`, `outdoor`. Also include `project` (the collection tag `src/projects/projects.json` adds it too). A slug that is not in that file is ignored by the filters and does not get a page. Add the slug there first. |
+| `tags` | yes | Room or type. One or more slugs from `src/_data/projectTypes.json`: `kitchen`, `bathroom`, `whole-home`, `built-ins`, `mudroom`, `outdoor`, `basement`, `commercial`, `rental-turnover`. Also include `project` (the collection tag `src/projects/projects.json` adds it too). A slug that is not in that file is ignored by the filters and does not get a page. Add the slug there first. A type with no published story does not get a URL. |
 | `photos` | no | `[{ src, alt, caption }]`. Shown on the story page only. `caption` is optional. |
 | `draft` | no | `true` keeps the file in the repo and off the public site. |
 | `projectSlug` | no | URL segment under `/projects/`. Defaults to a slug of the title. Do not reuse a room slug (`kitchen`, `built-ins`, …) or the story and the room page collide. |

@@ -3,7 +3,7 @@ layout: 'base.html'
 theme: 'light'
 title: 'Our Services'
 tagTitle: 'Remodeling Services'
-description: 'Custom home remodels in Washington County, Utah: kitchens, bathrooms, whole-home remodels and custom cabinetry, planned before demo. Family-owned. Free detailed estimates.'
+description: 'Remodeling in Washington County, Utah: kitchens, bathrooms, basements, whole homes, cabinetry, shops and offices, and rental turnovers. Planned before we start. Free detailed estimates.'
 metaTitle: 'Remodeling Services in St. George, UT | Haggerty Construction'
 preloadCSS: ''
 preloadImg: ''
@@ -32,6 +32,15 @@ services:
     image: '/assets/images/gallery/green-bookcase-wall.jpg'
     alt: 'Floor-to-ceiling dark green built-in bookcase by Haggerty Construction'
     text: "Built-ins, bookcases and storage designed for your home. It's where we started."
+  - title: 'Basement Finishing'
+    url: '/services/basement-finishing/'
+    text: 'An unfinished basement turned into rooms you use. Height, water and a safe way out are checked before we frame.'
+  - title: 'Commercial Remodeling'
+    url: '/services/commercial-remodeling/'
+    text: 'Shops, offices, and the update between tenants, planned around the day you need to open.'
+  - title: 'Rental Turnovers'
+    url: '/services/rental-turnovers/'
+    text: 'Paint, flooring, repairs and cleanup between tenants, for landlords and property managers.'
 ---
 
 <section class="hero-section hero-home hero-short">
@@ -41,7 +50,7 @@ services:
             <div class="col-lg-9 col-xl-8">
                 <span class="eyebrow">Our services</span>
                 <h1 class="hero-title">We do one thing.</h1>
-                <p class="hero-body">Custom remodels of people's homes in Washington County, Utah. Kitchens, bathrooms, whole homes, and the cabinetry that ties them together.</p>
+                <p class="hero-body">Remodels in Washington County, planned before we start. Kitchens, bathrooms, basements and whole homes. Shops and offices. Rentals between tenants.</p>
                 <div class="hero-actions">
                     <a href="#contact" class="btn btn-primary">Get your free estimate</a>
                     <a href="tel:+14354141974" class="hero-phone" id="hero-phone-call">or call (435) 414-1974</a>
@@ -58,7 +67,11 @@ services:
             <div class="col-md-6">
                 <a href="{{ svc.url }}" class="text-decoration-none">
                     <div class="card service h-100 border-0">
+                        {% if svc.image %}
                         {% image svc.image, svc.alt, 'card-img-top', 'lazy', '(min-width: 768px) 50vw, 100vw' %}
+                        {% else %}
+                        <div class="card-img-top photo-slot" aria-hidden="true"></div>
+                        {% endif %}
                         <div class="card-body p-4">
                             <h2 class="h4 card-title fw-bold mb-2">{{ svc.title }}</h2>
                             <p class="card-text text-muted mb-0">{{ svc.text }}</p>
