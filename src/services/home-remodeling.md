@@ -1,17 +1,20 @@
 ---
 layout: 'service.html'
-title: 'Whole-Home Remodels'
-subtitle: 'Several rooms, one plan, one schedule, and one person to call.'
-eyebrow: 'Whole-home remodels &middot; Washington County, Utah'
-tagTitle: 'Home Remodeling in St. George, Utah'
-description: 'Whole-home remodeling in St. George: the kitchen, the bathrooms and the rooms between them, under one plan, one schedule and one point of contact. Planned before demo. Free detailed estimate.'
-metaTitle: 'Whole-Home Remodeling in St. George, UT | Haggerty Construction'
+title: 'Home Remodeling in St. George'
+subtitle: 'Whole-home remodels: several rooms, one plan, one schedule, and one person to call.'
+eyebrow: 'Home remodeling &middot; Washington County, Utah'
+tagTitle: 'Home Remodeling in St. George, UT'
+description: 'Home remodeling in St. George, UT. A licensed general contractor for the kitchen, the bathrooms, and the rooms between them, on one plan and one schedule.'
+metaTitle: 'Home Remodeling in St. George, UT | Haggerty Construction'
 heroImage: '/assets/images/projects/whole-home-kitchen-finished.jpg'
 heroImageAlt: 'Finished kitchen with white shaker cabinets to the ceiling and a dark island, from a whole-home remodel by Haggerty Construction'
 permalink: '/services/home-remodeling/'
-serviceType: 'Whole-Home Remodeling'
+serviceType: 'Home Remodeling'
+relatedProjectTags:
+  - whole-home
 eleventyNavigation:
     key: Whole-Home Remodels
+    title: Home Remodeling
     parent: Services
     order: 500
 planForTitle: 'What a whole home needs that one room does not.'
@@ -25,11 +28,11 @@ planForImages:
     caption: 'New flooring down and covered while the kitchen goes in.'
 planFor:
   - title: 'The order of operations'
-    text: "Flooring before the cabinets or after? Paint before the countertops get templated or after? On a whole-home job every trade's work depends on another's, so we build the sequence first and the schedule falls out of it."
+    text: "Flooring before the cabinets or after? Paint before the countertops are measured, or after? On a whole-home job every trade's work depends on another's, so we build the sequence first and the schedule falls out of it."
   - title: 'Living in it'
     text: "Most families stay in the house. We plan which rooms go down when, keep a bathroom and a way to make coffee working, and cover everything we're not touching."
   - title: 'Every lead time'
-    text: "Cabinets, countertops, tile, a special-order tub. On a whole-home job there are a dozen of them, and one late delivery can stall three rooms. They all go on the schedule before we start."
+    text: "New cabinets usually take about two months to arrive after we order them. Countertops are measured after the cabinets are installed, and they go in about two weeks after that measurement. Tile and a special-order tub have their own wait, and one late delivery can stall three rooms. Those waits go on the schedule before we start."
   - title: 'Selections before demo'
     text: "Every finish for every room, picked and written down. You can still change your mind later. You'll just see what it does to the budget and the schedule first."
   - title: 'The surprises'
@@ -52,7 +55,7 @@ feature:
       caption: 'Uppers going in.'
 pricing:
   title: 'What a whole-home remodel costs here.'
-  text: "It adds up room by room. A solid, middle-of-the-road kitchen usually lands around $50,000 and can pass $100,000. A full primary bath with custom tile runs $20,000 to $45,000, and a guest bath refresh $8,000 to $15,000. Put a kitchen and two baths together and most whole-home remodels land well into six figures. Your free estimate is line-item, so you see where every dollar goes before you decide anything."
+  text: "We give you a clear written estimate after a free walkthrough. It adds up room by room and lists the work, so you can see where the money goes before you decide anything."
 capabilitiesTitle: 'What it can include.'
 capabilities:
   - title: 'The kitchen'
@@ -100,7 +103,7 @@ faqs:
   - question: 'Can I stay in my home during the remodel?'
     answer: "Most families do. We plan which rooms go down when, keep a bathroom working, and cover everything we're not touching. If it's a full gut, we'll tell you up front that moving out for a stretch makes sense."
   - question: 'How long does a whole-home remodel take?'
-    answer: "It depends on scope, but a kitchen plus a couple of bathrooms usually runs a few months. Lead times on cabinets and counters drive the schedule as much as the work does, which is why they get planned before demo. You get a realistic schedule during pre-construction."
+    answer: "These are typical times, not a promise. When the job includes new cabinets, they usually take about two months to arrive after we order them. Countertops are measured after the cabinets are installed, and they go in about two weeks after that measurement. Bathrooms add a wait for tile, a tub, or fixtures that have to be ordered. A refresh that keeps the cabinets is much faster. The written estimate after a free walkthrough is the real schedule."
   - question: 'What if I only want to remodel one room?'
     answer: "That's fine. A single bathroom is a great place to start. This page is for people doing a few rooms at once, where one plan and one schedule matter most."
   - question: 'How do I know if I need a full remodel or just updates?'
@@ -123,8 +126,8 @@ relatedServices:
     description: 'Bookcases, offices, mudrooms and kitchens, built to the wall.'
 ---
 
-A whole-home remodel is usually a kitchen, a bathroom or two, and the rooms in between: flooring, paint, trim, maybe a built-in. None of it is exotic. What makes it hard is that it all happens at once, in a house you're still living in.
+Home remodeling in St. George usually means a kitchen, a bathroom or two, and the rooms between them: flooring, paint, trim, and sometimes a built-in. We're a licensed general contractor, and the home remodel contractor for that kind of job. What makes it hard is that it all happens at once, in a house you're still living in.
 
-The cabinets can't go in until the floor is down. The floor can't go down until the subfloor is fixed. The counters can't be templated until the cabinets are set, and the painter needs to be out before any of it. One late delivery and three rooms wait.
+The cabinets can't go in until the floor is down. The floor can't go down until the wood underneath is solid. The counters can't be measured until the cabinets are in, and the painter needs to be finished before any of that. One late delivery and three rooms wait.
 
-That's the job. Not any one trade, but the order of all of them. So we plan it slow: every selection for every room, every lead time, the sequence, and the surprises we're likely to find. Then one person, Blake, runs the whole thing on one schedule, and you have one number to call.
+That's the job. Not any one trade, but the order of all of them. So we plan it slow: every choice for every room, how long each order takes to arrive, the sequence, and the surprises we're likely to find. Then one person, Blake, runs the whole thing on one schedule, and you have one number to call.

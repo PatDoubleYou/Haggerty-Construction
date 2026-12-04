@@ -17,7 +17,10 @@ eleventyComputed:
     subtitle, projectSlug      line under the headline, stable URL segment
     eyebrow, when              small line above the headline; plain text like 'Spring 2021'
     facts[]                    { label, value }  the short list beside the story
-    photos[]                   optional { src, alt, caption }
+    photos[]                   optional { src, alt, caption, wide?, full? }
+                               wide spans the row and keeps its own aspect
+                               (a before/after strip). full keeps the half
+                               column but does not crop to 4:3 (a tall photo).
     content                    the markdown body: the story, in our words
   The public index is documented in OPERATIONS.md under "Project stories".
 -#}
@@ -39,20 +42,9 @@ eleventyComputed:
     </div>
 </section>
 
-<nav class="breadcrumb-nav" aria-label="Breadcrumb">
-    <div class="container">
-        <ol class="breadcrumb-trail">
-            <li><a href="/">Home</a></li>
-            <li><a href="/projects/">Projects</a></li>
-            <li aria-current="page">{{ title }}</li>
-        </ol>
-    </div>
-</nav>
-{% set crumbs = [
-    { name: "Home", url: "/" },
-    { name: "Projects", url: "/projects/" },
-    { name: title, url: page.url }
-] %}
+{% set crumbs = [{ href: "/", name: "Home" }, { href: "/projects/", name: "Projects" }] %}
+{% set current = title %}
+{% include "components/breadcrumbs.html" %}
 {% include "components/breadcrumb-json.html" %}
 
 <section class="section">
@@ -84,10 +76,16 @@ eleventyComputed:
     <div class="container">
         <div class="row g-4">
             {% asyncEach p in photos %}
-            <div class="col-md-6">
+            <div class="{% if p.wide %}col-12{% else %}col-md-6{% endif %}">
                 <figure class="mb-0">
                     <div class="photo-frame">
+                        {% if p.wide %}
+                        {% image p.src, p.alt, 'd-block', 'lazy', '100vw', 'img-fluid w-100' %}
+                        {% elif p.full %}
+                        {% image p.src, p.alt, 'd-block', 'lazy', '(min-width: 768px) 50vw, 100vw', 'img-fluid w-100' %}
+                        {% else %}
                         {% image p.src, p.alt, 'd-block', 'lazy', '(min-width: 768px) 50vw, 100vw', 'img-fluid w-100 img-cover-4x3' %}
+                        {% endif %}
                     </div>
                     {% if p.caption %}<figcaption class="photo-caption">{{ p.caption }}</figcaption>{% endif %}
                 </figure>

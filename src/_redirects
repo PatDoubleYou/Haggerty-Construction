@@ -1,3 +1,10 @@
+# Old contact URLs from analytics. The estimate form is the homepage
+# anchor #contact (src/_includes/contact-form.html). There is no /contact page.
+/contact-us/   /#contact   301
+/contact-us    /#contact   301
+/contact/      /#contact   301
+/contact       /#contact   301
+
 # Removed weather-stripping landing page — send any old/ad traffic to the homepage
 /pages/weather-stripping-special/  /  301
 /pages/weather-stripping-special   /  301

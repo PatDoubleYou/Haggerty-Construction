@@ -12,9 +12,19 @@
  * These checks catch that class of mistake before it merges. They CANNOT see
  * Netlify's dashboard settings, so they cannot prove the live site resolves —
  * that is what scripts/smoke.mjs does against production.
+ *
+ * They also keep three quieter SEO mistakes from coming back: /contact and
+ * /contact-us must 301 to the homepage estimate form, sitemap lastmod must be
+ * the page's last edit rather than the build time, and a project room page
+ * with fewer than two stories must stay reachable but noindex and out of the
+ * sitemap.
  */
+import { createRequire } from 'node:module';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+
+const require = createRequire(import.meta.url);
+const contentDates = require('./content-dates.cjs');
 
 const PUBLIC = 'public';
 const CANONICAL_HOST = JSON.parse(readFileSync('src/_data/client.json', 'utf8')).domain;
@@ -108,6 +118,48 @@ function resolves(urlPath) {
     join(PUBLIC, `${clean}.html`),
   ];
   return candidates.some((c) => existsSync(c));
+}
+
+function builtFile(urlPath) {
+  const clean = (urlPath || '/').split('#')[0].split('?')[0];
+  if (clean === '' || clean === '/') return join(PUBLIC, 'index.html');
+  const candidates = [
+    join(PUBLIC, clean, 'index.html'),
+    join(PUBLIC, `${clean.replace(/^\//, '')}.html`),
+    join(PUBLIC, clean.replace(/^\//, '')),
+  ];
+  return candidates.find((candidate) => existsSync(candidate)) || null;
+}
+
+/* Old /contact and /contact-us URLs from analytics. The estimate form is the
+ * homepage anchor, not a page of its own. */
+const REQUIRED_REDIRECTS = [
+  ['/contact-us/', '/#contact', '301'],
+  ['/contact-us', '/#contact', '301'],
+  ['/contact/', '/#contact', '301'],
+  ['/contact', '/#contact', '301'],
+];
+for (const [from, to, status] of REQUIRED_REDIRECTS) {
+  if (!rules.some((rule) => rule.from === from && rule.to === to && rule.status === status)) {
+    fail('redirect', `Missing ${status} from ${from} to ${to} (homepage estimate form)`);
+  }
+}
+
+/* A redirect onto an anchor that is not in the built page dumps the visitor
+ * at the top of the wrong screen. */
+for (const { to, line } of rules) {
+  if (!to || to.startsWith('http') || !to.includes('#')) continue;
+  const [path, hash] = to.split('#');
+  if (!hash) continue;
+  const file = builtFile(path || '/');
+  if (!file) {
+    fail('redirect-target', `Rule points at ${to}, and ${path || '/'} is not in the build.\n    ${line}`);
+    continue;
+  }
+  const html = readFileSync(file, 'utf8');
+  if (!html.includes(`id="${hash}"`) && !html.includes(`id='${hash}'`)) {
+    fail('redirect-target', `Rule points at #${hash}, which is not an id on ${path || '/'}.\n    ${line}`);
+  }
 }
 
 for (const file of pages) {
@@ -259,6 +311,118 @@ for (const file of pages) {
   }
   if (html.includes('netlify-honeypot') && !html.includes('name="website"')) {
     fail('form', `${url} sets netlify-honeypot but has no matching website field`);
+  }
+}
+
+/* 8. Sitemap lastmod is the last edit, and thin room pages stay out of it. */
+if (contentDates.isShallowRepository()) {
+  fail(
+    'sitemap',
+    'Git history is shallow, so lastmod cannot be the real edit date. Check out the full history (CI uses fetch-depth: 0).'
+  );
+}
+
+const sitemapPath = join(PUBLIC, 'sitemap.xml');
+const sitemapXml = existsSync(sitemapPath) ? readFileSync(sitemapPath, 'utf8') : '';
+if (!sitemapXml) {
+  fail('sitemap', 'public/sitemap.xml is missing');
+} else {
+  const entries = sitemapXml
+    .split('<url>')
+    .slice(1)
+    .map((block) => {
+      const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1] || '';
+      const lastmod = block.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1] || '';
+      let path = loc;
+      try {
+        path = new URL(loc).pathname;
+      } catch { /* leave loc as-is */ }
+      return { loc, path, lastmod };
+    });
+
+  const byPath = new Map(entries.map((entry) => [entry.path, entry]));
+
+  for (const entry of entries) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(entry.lastmod)) {
+      fail('sitemap', `${entry.path || entry.loc} lastmod should be YYYY-MM-DD, got ${entry.lastmod || '(missing)'}`);
+    }
+  }
+
+  /* Direct `git log -1`, not the full-log map the build uses, so a parser
+   * bug or a return to page.date (build time) fails here. */
+  const fileLastmod = (file) => {
+    const explicit = contentDates.explicitDates(file);
+    return explicit.updated || contentDates.gitCommitDate(file) || explicit.date || '';
+  };
+  const expectFile = (urlPath, file) => {
+    const entry = byPath.get(urlPath);
+    const expected = fileLastmod(file);
+    if (!entry) {
+      fail('sitemap', `${urlPath} is missing from the sitemap`);
+      return;
+    }
+    if (entry.lastmod !== expected) {
+      fail('sitemap', `${urlPath} lastmod is ${entry.lastmod || '(missing)'}, expected ${expected} from ${file}`);
+    }
+  };
+  expectFile('/about/', 'src/pages/about.html');
+  expectFile('/services/kitchen-remodels/', 'src/services/kitchen-remodels.md');
+  const alder = contentDates.publishedStories().find((story) => story.file.endsWith('knotted-alder-island-remodel.md'));
+  if (!alder?.projectSlug) fail('sitemap', 'knotted-alder-island-remodel.md is not a published story');
+  else expectFile(`/projects/${alder.projectSlug}/`, alder.file);
+
+  /* A room page's lastmod is the latest edit among the template, the
+   * vocabulary, and the stories on it — not the template alone. */
+  if (contentDates.storyCount('built-ins') >= 2) {
+    const builtInsStories = contentDates
+      .publishedStories()
+      .filter((story) => story.tags.includes('built-ins'))
+      .map((story) => story.file);
+    const builtInsExpected = [
+      fileLastmod('src/pages/project-type.njk'),
+      fileLastmod('src/_data/projectTypes.json'),
+      ...builtInsStories.map(fileLastmod),
+    ]
+      .filter(Boolean)
+      .sort()
+      .at(-1) || '';
+    const builtIns = byPath.get('/projects/built-ins/');
+    if (!builtIns) fail('sitemap', '/projects/built-ins/ is missing from the sitemap');
+    else if (builtIns.lastmod !== builtInsExpected) {
+      fail(
+        'sitemap',
+        `/projects/built-ins/ lastmod is ${builtIns.lastmod}, expected ${builtInsExpected} (latest edit of the template and its stories)`
+      );
+    }
+  }
+
+  for (const type of contentDates.projectTypes) {
+    const count = contentDates.storyCount(type.slug);
+    const url = `/projects/${type.slug}/`;
+    const file = join(PUBLIC, 'projects', type.slug, 'index.html');
+    const listed = byPath.has(url);
+    if (count === 0) {
+      if (existsSync(file)) fail('thin-tag', `${url} has no published stories but was built`);
+      if (listed) fail('thin-tag', `${url} has no published stories but is in the sitemap`);
+      continue;
+    }
+    if (!existsSync(file)) {
+      fail('thin-tag', `${url} has ${count} published ${count === 1 ? 'story' : 'stories'} but was not built`);
+      continue;
+    }
+    const html = readFileSync(file, 'utf8');
+    const robots = [...html.matchAll(/<meta\s+name="robots"\s+content="([^"]*)"/gi)].map((match) => match[1]);
+    if (count < 2) {
+      if (robots.join(' ') !== 'noindex,follow') {
+        fail('thin-tag', `${url} has ${count} published story and robots ${robots.join(' ') || '(none)'}; expected noindex,follow`);
+      }
+      if (listed) fail('thin-tag', `${url} has ${count} published story and is still in the sitemap`);
+    } else {
+      if (robots.some((value) => /noindex/i.test(value))) {
+        fail('thin-tag', `${url} has ${count} published stories and should be indexed, but robots is ${robots.join(' ')}`);
+      }
+      if (!listed) fail('thin-tag', `${url} has ${count} published stories and is missing from the sitemap`);
+    }
   }
 }
 

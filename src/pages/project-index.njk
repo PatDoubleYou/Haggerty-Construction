@@ -31,18 +31,9 @@ eleventyNavigation:
     </div>
 </section>
 
-<nav class="breadcrumb-nav" aria-label="Breadcrumb">
-    <div class="container">
-        <ol class="breadcrumb-trail">
-            <li><a href="/">Home</a></li>
-            <li aria-current="page">Projects</li>
-        </ol>
-    </div>
-</nav>
-{% set crumbs = [
-    { name: "Home", url: "/" },
-    { name: "Projects", url: "/projects/" }
-] %}
+{% set crumbs = [{ href: "/", name: "Home" }] %}
+{% set current = "Projects" %}
+{% include "components/breadcrumbs.html" %}
 {% include "components/breadcrumb-json.html" %}
 
 <section class="section" id="projects">

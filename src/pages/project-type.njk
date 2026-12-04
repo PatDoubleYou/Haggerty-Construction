@@ -35,20 +35,9 @@ eleventyComputed:
     </div>
 </section>
 
-<nav class="breadcrumb-nav" aria-label="Breadcrumb">
-    <div class="container">
-        <ol class="breadcrumb-trail">
-            <li><a href="/">Home</a></li>
-            <li><a href="/projects/">Projects</a></li>
-            <li aria-current="page">{{ projectType.label }}</li>
-        </ol>
-    </div>
-</nav>
-{% set crumbs = [
-    { name: "Home", url: "/" },
-    { name: "Projects", url: "/projects/" },
-    { name: projectType.label, url: page.url }
-] %}
+{% set crumbs = [{ href: "/", name: "Home" }, { href: "/projects/", name: "Projects" }] %}
+{% set current = projectType.label %}
+{% include "components/breadcrumbs.html" %}
 {% include "components/breadcrumb-json.html" %}
 
 <section class="section" id="projects">

@@ -21,6 +21,8 @@ theme: 'light'
     spokeServices[]       { title, url, description }  sub-pages of this service
     relatedServices[]     { title, url, description }
     parentService         { title, url }  for breadcrumbs on sub-pages
+    summaryPoints[]       { title, text }  short plain summary under the hero
+    relatedProjectTags[]  room slugs from src/_data/projectTypes.json
     serviceType           schema.org Service name
 -#}
 
@@ -51,33 +53,29 @@ theme: 'light'
 <!--                 Breadcrumbs                  -->
 <!-- ============================================ -->
 
-<nav class="breadcrumb-nav" aria-label="Breadcrumb">
-    <div class="container">
-        <ol class="breadcrumb-trail">
-            <li><a href="/">Home</a></li>
-            <li><a href="/services/">Services</a></li>
-            {% if parentService %}
-            <li><a href="{{ parentService.url }}">{{ parentService.title }}</a></li>
-            {% endif %}
-            <li aria-current="page">{{ title }}</li>
-        </ol>
-    </div>
-</nav>
+{% set serviceCrumbs = [{ href: "/", name: "Home" }, { href: "/services/", name: "Services" }] %}
 {% if parentService %}
-{% set crumbs = [
-    { name: "Home", url: "/" },
-    { name: "Services", url: "/services/" },
-    { name: parentService.title, url: parentService.url },
-    { name: title, url: page.url }
-] %}
+{% set serviceCrumbs = [{ href: "/", name: "Home" }, { href: "/services/", name: "Services" }, { href: parentService.url, name: parentService.title }] %}
+{% endif %}
+{% set crumbs = serviceCrumbs %}
+{% set current = title %}
+{% include "components/breadcrumbs.html" %}
 {% include "components/breadcrumb-json.html" %}
-{% else %}
-{% set crumbs = [
-    { name: "Home", url: "/" },
-    { name: "Services", url: "/services/" },
-    { name: title, url: page.url }
-] %}
-{% include "components/breadcrumb-json.html" %}
+
+{% if summaryPoints %}
+<section class="section section-alt">
+    <div class="container">
+        <h2 class="mb-4">The short version.</h2>
+        <div class="row g-4">
+            {% for item in summaryPoints %}
+            <div class="col-md-4">
+                <h3 class="h5 mb-2">{{ item.title }}</h3>
+                <p class="mb-0">{{ item.text }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
 {% endif %}
 
 <!-- ============================================ -->
@@ -271,6 +269,31 @@ theme: 'light'
         </div>
     </div>
 </section>
+{% endif %}
+
+<!-- ============================================ -->
+<!--              Related projects                -->
+<!-- ============================================ -->
+
+{% if relatedProjectTags %}
+{% set relatedProjects = collections.projects | projectsWithTags(relatedProjectTags) %}
+{% if relatedProjects.length %}
+<section class="section section-alt">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-lg-8">
+                <span class="eyebrow">From the work</span>
+                <h2 class="mb-0">Related projects</h2>
+            </div>
+        </div>
+        <div class="row g-4">
+            {% asyncEach project in relatedProjects %}
+            {% include "components/project-card.html" %}
+            {% endeach %}
+        </div>
+    </div>
+</section>
+{% endif %}
 {% endif %}
 
 <!-- ============================================ -->

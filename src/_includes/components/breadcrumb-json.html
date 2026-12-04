@@ -1,4 +1,4 @@
-{# crumbs: [{ name, url }] site-relative URLs, last item is the current page. #}
+{# Same crumbs and current as components/breadcrumbs.html. Emits one BreadcrumbList. #}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -9,9 +9,15 @@
       "@type": "ListItem",
       "position": {{ loop.index }},
       "name": {{ crumb.name | dump | safe }},
-      "item": "https://{{ client.domain }}{{ crumb.url }}"
-    }{% if not loop.last %},{% endif %}
+      "item": "https://{{ client.domain }}{{ crumb.href }}"
+    },
     {% endfor %}
+    {
+      "@type": "ListItem",
+      "position": {{ (crumbs | length) + 1 }},
+      "name": {{ current | dump | safe }},
+      "item": "https://{{ client.domain }}{{ page.url }}"
+    }
   ]
 }
 </script>
