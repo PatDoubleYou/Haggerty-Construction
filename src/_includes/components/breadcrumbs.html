@@ -1,0 +1,13 @@
+{# Visible trail only. BreadcrumbList JSON-LD is added separately, so this
+   include stays markup: no itemscope, itemprop, or ld+json.
+   Caller sets crumbs = [{ href, name }, ...] and current = this page's label. #}
+<nav class="breadcrumb-nav" aria-label="Breadcrumb">
+    <div class="container">
+        <ol class="breadcrumb-trail">
+            {% for crumb in crumbs %}
+            <li><a href="{{ crumb.href }}">{{ crumb.name }}</a></li>
+            {% endfor %}
+            <li aria-current="page">{{ current }}</li>
+        </ol>
+    </div>
+</nav>

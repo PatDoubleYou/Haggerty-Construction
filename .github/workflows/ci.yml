@@ -10,7 +10,12 @@ jobs:
     name: Build and check
     runs-on: ubuntu-latest
     steps:
+      # Full history, without historical image blobs. Sitemap lastmod is the
+      # git commit date of each page, so a shallow clone would stamp the wrong day.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
 
       - uses: actions/setup-node@v4
         with:
