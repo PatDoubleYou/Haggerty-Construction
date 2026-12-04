@@ -1,6 +1,6 @@
 ---
 title: Whole-Home Modernization
-subtitle: A new island, cabinets to the ceiling, two baths and the laundry, with every selection settled before any work started.
+subtitle: A new island, cabinets to the ceiling, two baths and the laundry. Most of the selections were planned up front.
 projectSlug: whole-home-modernization-washington-county
 eyebrow: Whole-home remodel &middot; Washington County, Utah
 date: 2026-08-15
@@ -9,16 +9,16 @@ draft: false
 templateEngineOverride: njk,md
 heroImage: /assets/images/projects/modernization-kitchen-wide.jpg
 heroImageAlt: Remodeled kitchen with pewter-gray shaker cabinets to the ceiling, a dark walnut island with a white top, glass-front upper cabinets and a farmhouse sink
-summary: A new kitchen island, two baths and the laundry in Washington County, with the selections settled before any work started.
+summary: A new kitchen island, two baths and the laundry in Washington County. Most of the selections were planned up front.
 facts:
   - label: What
     value: Kitchen, primary bath, guest bath and laundry
   - label: Kitchen
     value: New island, pewter-gray shaker to the ceiling, walnut island, farmhouse sink, and a coffee bar
   - label: Baths
-    value: Freestanding tub, curbless shower, and a walnut vanity with two sinks; guest bath in patterned tile
+    value: Freestanding tub, curbless shower, and a walnut vanity with two sinks; guest bath in imported handmade patterned wall tile
   - label: Planned
-    value: A paid planning phase in spring 2026, so the selections were settled before any work started
+    value: A paid planning phase in spring 2026. Most of the selections were planned up front.
 photos:
   - src: /assets/images/projects/modernization-kitchen-wide.jpg
     alt: The remodeled kitchen from the doorway, with the walnut island in the center and cabinets to the ceiling
@@ -50,8 +50,8 @@ photos:
     alt: Walnut guest-bath vanity with a black textured top and a brass faucet
     caption: Walnut vanity, black textured top, brass faucet.
   - src: /assets/images/projects/modernization-guest-bath-shower.jpg
-    alt: Guest shower lined in terracotta patterned tile, with small black mosaic tile on the shower floor and brass fixtures
-    caption: Terracotta patterned wall tile, and small black mosaic tile on the shower floor.
+    alt: Guest shower lined in imported handmade terracotta patterned wall tile, with small black mosaic tile on the shower floor and brass fixtures
+    caption: Imported, handmade terracotta patterned wall tile, and small black mosaic tile on the shower floor.
     full: true
   - src: /assets/images/projects/modernization-laundry.jpg
     alt: Laundry room with green-gray shaker cabinets, brass pulls and a white counter
@@ -67,7 +67,7 @@ tags:
   - whole-home
 ---
 
-Planning started in the spring of 2026, as a paid planning phase. Cabinets, counters, tile, fixtures and the layout changes were all chosen before we opened a wall. By the time demolition started, the house had a plan. It was finished that summer.
+Most of the selections were planned up front in a paid planning phase in the spring of 2026. It was finished that summer.
 
 The kitchen changed shape. A new island went in, and the fridge cabinets got deeper so the refrigerator sits in the row of cabinets instead of sticking out past them. The wall cabinets are a pewter-gray modern shaker, up to the ceiling, with glass-front upper cabinets over the counters. The island is dark walnut, with a white top and a thick, folded edge. The counters along the walls are black, with a soft, textured matte finish. A farmhouse sink, a pro range and an open-shelf pantry wall finish the room.
 
@@ -89,6 +89,6 @@ The primary bath got a freestanding tub and a curbless (no-step) walk-in shower,
 <figcaption class="photo-caption">The tub and the walnut vanity, side by side.</figcaption>
 </figure>
 
-The guest bath takes the same walnut and a black textured top. The shower goes its own way: terracotta patterned wall tile, and small black mosaic tile on the shower floor.
+The guest bath takes the same walnut and a black textured top. The shower goes its own way: the wall tile is an imported, handmade terracotta pattern, and the shower floor is small black mosaic tile.
 
 In the laundry, the existing cabinets were solid, so we kept them and saved the cost of new ones. We put new green-gray doors and drawer fronts on them, which gives the room a new look for much less. Brass and champagne-bronze fixtures run through all four rooms, so they read as one job.
