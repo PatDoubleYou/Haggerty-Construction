@@ -39,18 +39,18 @@ capabilities:
   - title: 'Insulation'
     text: 'Walls and the ceiling insulated so the new rooms stay comfortable through a Washington County summer and a cold morning.'
   - title: 'A bathroom downstairs'
-    text: '[CONFIRM WITH JAYDEN: a new bathroom when a drain can reach it. If it cannot, we say so on the walkthrough, before any work starts.]'
+    text: 'a new bathroom when a drain can reach it. If it cannot, we say so on the walkthrough, before any work starts.'
 faqs:
   - question: 'How long does it take to finish a basement?'
-    answer: '[CONFIRM WITH JAYDEN: A straightforward finish, one family room and no new bathroom, usually takes several weeks. A bathroom, or a new window or door someone can climb out of, takes longer. You get a written schedule before we start, and that is the schedule we build to.]'
+    answer: 'A straightforward finish, one family room and no new bathroom, usually takes several weeks. A bathroom, or a new window or door someone can climb out of, takes longer. You get a written schedule before we start, and that is the schedule we build to.'
   - question: 'Do you handle the permits?'
     answer: "Yes. We're a licensed general contractor, so we pull the permits and schedule the inspections for a basement in your home. You don't touch the paperwork."
   - question: 'Can you add a bathroom, or a bedroom someone can sleep in?'
-    answer: '[CONFIRM WITH JAYDEN: Yes. We can add a bathroom downstairs when a drain can reach it, and we can add a window or a door a person can climb out of if you want a bedroom you can sleep in. If the ceiling is too low, or the drain cannot get there, we say so on the walkthrough. Permits for that work are handled the same way as any other remodel in your house.]'
+    answer: 'Yes. We can add a bathroom downstairs when a drain can reach it, and we can add a window or a door a person can climb out of if you want a bedroom you can sleep in. If the ceiling is too low, or the drain cannot get there, we say so on the walkthrough. Permits for that work are handled the same way as any other remodel in your house.'
   - question: 'Can I stay in the house?'
     answer: "Usually, yes. The work is downstairs. We cover the path through the house, keep the mess down there as much as we can, and tell you ahead of time if the water will be off or if a day will be loud enough that you might want to be out."
   - question: 'Is there a minimum size job?'
-    answer: '[CONFIRM WITH JAYDEN: There is no set minimum. Finishing one room in a basement that is already framed is welcome. If the job is only a small repair, we will still come look and tell you honestly if we are the right crew.]'
+    answer: 'There is no set minimum. Finishing one room in a basement that is already framed is welcome. If the job is only a small repair, we will still come look and tell you honestly if we are the right crew.'
 relatedServices:
   - title: 'Bathroom Remodels'
     url: '/services/bathroom-remodels/'

@@ -42,15 +42,15 @@ capabilities:
     text: 'If the kitchen or the bathroom needs to be rebuilt, that is a remodel, and we will tell you. Same crew, a different plan.'
 faqs:
   - question: 'How fast can you turn a rental around?'
-    answer: '[CONFIRM WITH JAYDEN: A paint, patch and cleanup turn is often about a week once we can get into an empty home. New flooring can add a week or two, because the material has to arrive. Send the move-out day and the move-in day and we will tell you if that window is real.]'
+    answer: 'A paint, patch and cleanup turn is often about a week once we can get into an empty home. New flooring can add a week or two, because the material has to arrive. Send the move-out day and the move-in day and we will tell you if that window is real.'
   - question: 'Is there a minimum size job?'
-    answer: '[CONFIRM WITH JAYDEN: We have not set a minimum. A short list of repairs between tenants is welcome, and so is a full paint and flooring turn. Tell us what the home needs and we will say honestly if we are the right crew.]'
+    answer: 'We have not set a minimum. A short list of repairs between tenants is welcome, and so is a full paint and flooring turn. Tell us what the home needs and we will say honestly if we are the right crew.'
   - question: 'Do you work with property managers, and what are the terms?'
-    answer: "[CONFIRM WITH JAYDEN: Yes, landlords and property managers. We will work from the manager's list and invoice the company they name. We do not have standard delayed-payment terms, a vendor portal, or an insurance packet beyond being licensed and insured in Utah. Extra items need a yes from the person who pays, before we do them. If you need us set up as a vendor, send the requirements and we will tell you if we can meet them.]"
+    answer: "Yes, landlords and property managers. We will work from the manager's list and invoice the company they name. We do not have standard delayed-payment terms, a vendor portal, or an insurance packet beyond being licensed and insured in Utah. Extra items need a yes from the person who pays, before we do them. If you need us set up as a vendor, send the requirements and we will tell you if we can meet them."
   - question: 'Do you paint everything, or only the bad walls? What about flooring?'
-    answer: '[CONFIRM WITH JAYDEN: We price what we see on the walkthrough. Full paint is common when the walls are marked up. Touch-up is fine when they are actually in good shape. Flooring is repaired when the damage is small, and replaced when it is worn through, soft, or stained. We will not paint over damage and call it done.]'
+    answer: 'We price what we see on the walkthrough. Full paint is common when the walls are marked up. Touch-up is fine when they are actually in good shape. Flooring is repaired when the damage is small, and replaced when it is worn through, soft, or stained. We will not paint over damage and call it done.'
   - question: 'Does a short turnover use the same planning steps as a kitchen remodel?'
-    answer: '[CONFIRM WITH JAYDEN: A short turnover is a free walkthrough and a written estimate, then the work. The longer planning step, about 3% of the estimate and credited if you build with us, is for larger remodels. We will tell you which one your unit needs. We will not add that 3% onto a paint-and-repair turn without saying so first.]'
+    answer: 'A short turnover is a free walkthrough and a written estimate, then the work. The longer planning step, about 3% of the estimate and credited if you build with us, is for larger remodels. We will tell you which one your unit needs. We will not add that 3% onto a paint-and-repair turn without saying so first.'
 relatedServices:
   - title: 'Commercial Remodeling'
     url: '/services/commercial-remodeling/'
