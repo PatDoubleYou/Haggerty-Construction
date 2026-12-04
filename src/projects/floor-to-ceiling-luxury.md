@@ -2,35 +2,32 @@
 title: The Green Bookcase
 subtitle: Our first real job. A floor-to-ceiling built-in, sprayed in Dad's driveway, still standing.
 projectSlug: floor-to-ceiling-luxury
-eyebrow: Built-in bookcase &middot; St. George, Utah
+eyebrow: Built-in bookcase &middot; Washington County, Utah
 date: 2021-04-30
 when: Spring 2021
+county: Washington County
+permission_confirmed: true
 heroImage: /assets/images/gallery/green-bookcase-wall.jpg
-heroImageAlt: Floor-to-ceiling dark green built-in bookcase with shaker cabinet doors and open shelves, built by Haggerty Construction
+heroImageAlt: A floor-to-ceiling dark green bookcase with cabinet doors below and open shelves above
 summary: "Our first job: a floor-to-ceiling bookcase, painted green and sprayed in Dad's driveway. Still standing."
-facts:
-  - label: What
-    value: Floor-to-ceiling built-in bookcase, shaker doors below, open shelves above
-  - label: Finish
-    value: Painted, deep green
-  - label: Why it matters
-    value: It was the first one. Everything since is built the same way.
+scope:
+  - A bookcase from the floor to the ceiling
+  - Open shelves above, cabinet doors below
+  - Painted a deep green
 photos:
   - src: /assets/images/gallery/green-bookcase-wall.jpg
-    alt: The full green bookcase wall with books, a ceiling fan above and wood floors below
-    caption: Shelves to the ceiling, doors to the floor, nothing in between to collect dust.
-  - src: /assets/images/gallery/Book Case.jpg
-    alt: The green bookcase from the side, showing the shaker doors and the cabinet run along the floor
-    caption: The run of doors along the bottom hides everything you don't want to look at.
+    alt: The full green bookcase, with books on the shelves, a ceiling fan above, and wood floors below
+    caption: Shelves to the ceiling, doors to the floor, and no gap in between to collect dust.
+  - src: /assets/images/gallery/book-case.jpg
+    alt: The green bookcase from the side, showing the cabinet doors along the floor
+    caption: The doors along the bottom hide what you don't want to look at.
 tags:
   - project
   - built-ins
+problem: |
+  In April 2021 we didn't have a shop. We had Dad's garage, his driveway, and a homeowner who wanted a bookcase that went all the way to the ceiling.
+whatWeDid: |
+  So that's what we built. Open shelves above, cabinet doors below, every shelf level, and the whole thing painted a deep green. We sprayed the doors in the driveway because that's where we had room.
+beforeAfter: |
+  We don't have a photo of the empty wall. Here's the bookcase that replaced it. It's still standing. A bookcase that runs to the ceiling makes the room feel like it was built around it, instead of a piece of furniture pushed against a wall. We still build cabinets the same way: to the wall, to the ceiling, and to what the homeowner actually owns.
 ---
-
-In April 2021 we didn't have a shop. We had Dad's garage, his driveway, and a client who wanted a bookcase that went all the way to the ceiling.
-
-So that's what we built. Open shelves above, shaker cabinet doors below, every shelf leveled and every joint tight, and all of it painted a deep green. We sprayed the doors in the driveway because that's where we had room. We were just making it happen.
-
-It's still standing, and it's still the piece people point at when they ask what we do. A built-in that runs to the ceiling makes a room feel like it was built around it, and that's the difference between a bookcase and a piece of furniture pushed against a wall.
-
-Five years later we remodel whole houses. We still build the cabinets the same way: to the wall, to the ceiling, to what the client actually owns.

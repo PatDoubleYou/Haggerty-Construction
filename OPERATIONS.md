@@ -136,13 +136,19 @@ The estimate form keeps Netlify's built-in spam filter on, plus the honeypot (`n
 
 `/projects/` lists every published story, and each room that has one gets
 its own page (`/projects/kitchen/` and so on). The cards are not typed in by
-hand. A new `src/projects/*.md` shows up on its own.
+hand. A new `src/projects/*.md` shows up on its own once it is allowed on
+the site.
 
 The list is `collections.projects`: every `src/projects/*.md` that publishes.
-A file with `draft: true`, or `permalink: false`, is not on that list, so it
-stays off `/projects/`, the room pages, the gallery strip, and the sitemap.
+A story publishes only when `permission_confirmed` is `true` and `draft` is
+not `true`. Anything else stays off `/projects/`, the room pages, gallery
+links, and the sitemap. `src/projects/projects.11tydata.js` returns a real
+boolean `permalink: false` for those files. Printing the word `false` from a
+template is a URL, and the build will try to write `public/false`.
 The old switched-off template at `src/pages/projects.html` is not a story and
 is not listed.
+
+When `AGENTS.md` is on main, add a one-line pointer to this section.
 
 ### Front matter
 
@@ -154,11 +160,55 @@ is not listed.
 | `updated` | no | ISO date. When set, sitemap `lastmod` uses this instead of the git commit date. |
 | `heroImage` | yes | Lead image. A site path, `/assets/images/...`. Templates render it with `{% image %}`. Do not point at a generated `/images/...-850w.webp`. |
 | `heroImageAlt` | yes | What is in the photo. |
-| `tags` | yes | Room or type. One or more slugs from `src/_data/projectTypes.json`: `kitchen`, `bathroom`, `whole-home`, `built-ins`, `mudroom`, `outdoor`. Also include `project` (the collection tag `src/projects/projects.json` adds it too). A slug that is not in that file is ignored by the filters and does not get a page. Add the slug there first. |
-| `photos` | no | `[{ src, alt, caption }]`. Shown on the story page only. `caption` is optional. |
-| `draft` | no | `true` keeps the file in the repo and off the public site. |
+| `tags` | yes | Room or type. One or more slugs from `src/_data/projectTypes.json`: `kitchen`, `bathroom`, `whole-home`, `built-ins`, `mudroom`, `outdoor`. Also include `project` (the collection tag `src/projects/projects.json` adds it too). A slug that is not in that file is ignored by the filters and does not get a page. Add the slug there first. The first room tag is the related service link. |
+| `county` | yes | County only, such as `Washington County`. No city and no street. Shown beside the story and used as the only place in the article schema. |
+| `permission_confirmed` | yes | `true` or `false`. Anything other than `true` keeps the story unpublished. The three stories already on the site are `true`. |
+| `scope` | yes | Short plain bullets of what the job included. |
+| `problem` | yes | What was wrong, in plain sentences. |
+| `whatWeDid` | yes | What we did, in plain sentences. |
+| `beforeAfter` | yes | What changed. The photos sit under this heading. An empty string is allowed when the photos say it. |
+| `photos` | no | `[{ src, alt, caption }]`. Shown under "Before and after". `caption` is optional. |
+| `draft` | no | `true` keeps the file off the public site even if permission is confirmed. |
 | `projectSlug` | no | URL segment under `/projects/`. Defaults to a slug of the title. Do not reuse a room slug (`kitchen`, `built-ins`, …) or the story and the room page collide. |
 | `subtitle`, `eyebrow`, `when`, `facts` | no | Story page only. `facts` is `{ label, value }`. `when` is plain text such as `Spring 2021`. |
+
+The story layout always ends with the same call to action: a free estimate, then the contact form.
+
+### Add a story from approved copy
+
+```sh
+npm run new-project -- path/to/story.json path/to/photos
+npm run new-project -- path/to/story.json path/to/photos --gallery
+```
+
+`story.json` is the approved copy. `photos` is a folder of image files named by that JSON. The script:
+
+1. Refuses prices, street addresses, homeowner names, and city names. County only.
+2. Copies each photo into `src/assets/images/projects/<slug>/`, strips EXIF and GPS, and writes the same responsive sizes `{% image %}` uses (`scripts/image-pipeline.cjs`).
+3. Writes `src/projects/<slug>.md` with the fields above. `permission_confirmed` is `false` unless the JSON sets it to `true`.
+4. With `--gallery`, appends those photos to `src/_data/gallery.json` (path, plain alt, caption, category, width, height).
+
+It will not overwrite a story that already exists. A story with `permission_confirmed: false` is in the repo and off the site. Set it to `true` after the homeowner has agreed, then run `npm run verify`.
+
+```json
+{
+  "title": "White Oak Mudroom",
+  "date": "2025-11-20",
+  "county": "Washington County",
+  "tags": ["mudroom"],
+  "summary": "One line for the card.",
+  "scope": ["A bench with two deep drawers", "Hooks and cubbies"],
+  "problem": "What was wrong.",
+  "whatWeDid": "What we did.",
+  "beforeAfter": "What changed.",
+  "hero": { "file": "after.jpg", "alt": "The finished mudroom, straight on" },
+  "photos": [
+    { "file": "before.jpg", "alt": "The empty wall", "caption": "Before.", "category": "built-ins" }
+  ]
+}
+```
+
+`category`, when you pass `--gallery`, is `kitchens`, `bathrooms`, `built-ins`, or `on-the-job`. If you leave it off, the script uses the room's gallery group from `projectTypes.json`. `whole-home` has no gallery group, so those photos need a category.
 
 `src/projects/projects.json` sets the layout and the `project` tag for the
 whole folder. Room pages are generated only for slugs that at least one
@@ -175,11 +225,18 @@ chips are ordinary links and every card is in the HTML.
 ### Gallery photos
 
 Gallery tiles are a separate list, `src/_data/gallery.json`. Each entry is
-`{ path, alt, category }`. `path` is the original under `src/` (the gallery
-template runs it through `{% image %}`). `category` is one of `kitchens`,
-`bathrooms`, `built-ins`, `on-the-job`. That vocabulary is not the project
-room slugs. A feed that fills both should write each shape as it is, and map
-rooms across, rather than inventing a third one.
+`{ path, alt, caption, category, width, height }`. `path` is the original
+under `src/` (the gallery template runs it through `{% image %}`, which
+writes `width` and `height` on the image). `caption` is one plain sentence
+under the photo. `category` is one of `kitchens`, `bathrooms`, `built-ins`,
+`on-the-job`. That vocabulary is not the project room slugs. A feed that
+fills both should write each shape as it is, and map rooms across, rather
+than inventing a third one.
+
+A gallery group links to its story when that room has one published story,
+and to the room page (`/projects/built-ins/` and so on) when it has more
+than one. A group with no published story has no link. Photo filenames
+should not contain spaces. `npm run new-project` already slugifies them.
 
 ### Privacy
 

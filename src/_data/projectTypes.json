@@ -5,7 +5,10 @@
     "pageTitle": "Kitchen remodels we've done",
     "metaTitle": "Kitchen Remodels in Washington County | Haggerty Construction",
     "description": "Kitchen remodels we've finished for homeowners in Washington County, Utah. See the room and read what changed.",
-    "lede": "Kitchens we've remodeled in Washington County, and what we changed in each one."
+    "lede": "Kitchens we've remodeled in Washington County, and what we changed in each one.",
+    "serviceHref": "/services/kitchen-remodels/",
+    "serviceText": "kitchen remodels",
+    "gallery": "kitchens"
   },
   {
     "slug": "bathroom",
@@ -13,7 +16,10 @@
     "pageTitle": "Bathroom remodels we've done",
     "metaTitle": "Bathroom Remodels in Washington County | Haggerty Construction",
     "description": "Bathroom remodels we've finished for homeowners in Washington County, Utah. See the room and read what changed.",
-    "lede": "Bathrooms we've remodeled in Washington County, from the first day of work to the finished room."
+    "lede": "Bathrooms we've remodeled in Washington County, from the first day of work to the finished room.",
+    "serviceHref": "/services/bathroom-remodels/",
+    "serviceText": "bathroom remodels",
+    "gallery": "bathrooms"
   },
   {
     "slug": "whole-home",
@@ -21,7 +27,9 @@
     "pageTitle": "Whole-home remodels we've done",
     "metaTitle": "Whole-Home Remodels in Washington County | Haggerty Construction",
     "description": "Whole-home remodels we've finished for homeowners in Washington County, Utah. Several rooms, one plan, and how the job went.",
-    "lede": "Whole houses we've remodeled in Washington County, with one plan for every room."
+    "lede": "Whole houses we've remodeled in Washington County, with one plan for every room.",
+    "serviceHref": "/services/home-remodeling/",
+    "serviceText": "whole-home remodels"
   },
   {
     "slug": "built-ins",
@@ -29,7 +37,10 @@
     "pageTitle": "Built-ins we've made",
     "metaTitle": "Custom Built-ins in Washington County | Haggerty Construction",
     "description": "Bookcases, cabinets, and other built-ins we've made for homes in Washington County, Utah.",
-    "lede": "Built-in bookcases and cabinets we've made for homes in Washington County."
+    "lede": "Built-in bookcases and cabinets we've made for homes in Washington County.",
+    "serviceHref": "/services/custom-cabinetry/",
+    "serviceText": "custom cabinets and built-ins",
+    "gallery": "built-ins"
   },
   {
     "slug": "mudroom",
@@ -37,7 +48,10 @@
     "pageTitle": "Mudrooms we've built",
     "metaTitle": "Mudroom Remodels in Washington County | Haggerty Construction",
     "description": "Mudroom benches, hooks, and cabinets we've built for homes in Washington County, Utah.",
-    "lede": "Mudrooms we've built in Washington County, made for wet boots and whatever gets dropped by the door."
+    "lede": "Mudrooms we've built in Washington County, made for wet boots and whatever gets dropped by the door.",
+    "serviceHref": "/services/custom-cabinetry/",
+    "serviceText": "custom cabinets and built-ins",
+    "gallery": "built-ins"
   },
   {
     "slug": "outdoor",
@@ -45,6 +59,9 @@
     "pageTitle": "Outdoor projects we've done",
     "metaTitle": "Outdoor Projects in Washington County | Haggerty Construction",
     "description": "Outdoor kitchens, patios, and other outside work we've done for homes in Washington County, Utah.",
-    "lede": "Outdoor work we've done for homes in Washington County."
+    "lede": "Outdoor work we've done for homes in Washington County.",
+    "serviceHref": "/services/home-remodeling/",
+    "serviceText": "home remodels",
+    "gallery": "on-the-job"
   }
 ]
