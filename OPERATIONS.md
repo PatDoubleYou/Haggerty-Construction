@@ -1,5 +1,7 @@
 # Operations
 
+Page wording, and what we never publish, is in [AGENTS.md](AGENTS.md).
+
 ## What happened in July 2026
 
 On 2026-07-21, commit `030a210` added forced `apex -> www` rules to
@@ -51,13 +53,18 @@ silently, which is the dangerous kind.
 | `npm run lint` | Source conventions (below) — no build needed | CI, on every PR, first step |
 | `npm run check` | Build-output checks only | CI, on every PR (`.github/workflows/ci.yml`) |
 | `npm run smoke` | Hits the **live site** and fails if it is broken | Every 15 min (`.github/workflows/uptime.yml`) |
+| Lighthouse | Mobile scores for the home page, `/gallery/`, and `/services/kitchen-remodels/` on the Netlify deploy preview. Reports are artifacts; the scores are a PR comment. A low score does not fail the check. | On pull requests (`.github/workflows/lighthouse.yml`) |
 
 `npm run check` (`scripts/check-build.mjs`) catches: redirect rules that fight
 the canonical host, unreachable rules shadowed by an earlier wildcard, missing
 or wrong-host canonical tags, pages missing the GA4 tag, form actions pointing
 at pages the build does not produce, broken internal links, images that do
-not exist in the build, and `srcset` URLs containing spaces (browsers drop
-them and fall back to the smallest image).
+not exist in the build, `srcset` URLs containing spaces (browsers drop them
+and fall back to the smallest image), `/contact` and `/contact-us` missing
+their 301 to the homepage estimate form (`/#contact`), a redirect onto an
+anchor that is not on the destination page, sitemap `lastmod` values that are
+not the page's last edit, and a project room page with fewer than two stories
+that is indexable or listed in the sitemap.
 
 `npm run smoke` (`scripts/smoke.mjs`) is the one that would have caught the
 July outage. The bug existed only in the interaction between this repo and a
@@ -127,7 +134,8 @@ When `AGENTS.md` is on main, add a one-line pointer to this section.
 | --- | --- | --- |
 | `title` | yes | Story headline. |
 | `summary` | yes | One line. Used on the card and, via the layout, as the meta description. |
-| `date` | yes | ISO date (`2026-01-15`). Newest first. |
+| `date` | yes | ISO date (`2026-01-15`). Newest first. Also the sitemap fallback when the file has no `updated` and git has no commit date. |
+| `updated` | no | ISO date. When set, sitemap `lastmod` uses this instead of the git commit date. |
 | `heroImage` | yes | Lead image. A site path, `/assets/images/...`. Templates render it with `{% image %}`. Do not point at a generated `/images/...-850w.webp`. |
 | `heroImageAlt` | yes | What is in the photo. |
 | `tags` | yes | Room or type. One or more slugs from `src/_data/projectTypes.json`: `kitchen`, `bathroom`, `whole-home`, `built-ins`, `mudroom`, `outdoor`. Also include `project` (the collection tag `src/projects/projects.json` adds it too). A slug that is not in that file is ignored by the filters and does not get a page. Add the slug there first. The first room tag is the related service link. |
@@ -182,7 +190,11 @@ It will not overwrite a story that already exists. A story with `permission_conf
 
 `src/projects/projects.json` sets the layout and the `project` tag for the
 whole folder. Room pages are generated only for slugs that at least one
-published story uses, so an empty room does not get a thin URL. The chips on
+published story uses, so an empty room does not get a URL. A room with one
+published story is still built and linked, so a visitor can open it. That
+page is `noindex,follow` and is left out of the sitemap. A second published
+story with that tag drops the robots tag and adds the page to the sitemap on
+the next build. The chips on
 `/projects/` link to those pages. A small script (`src/assets/js/project-filters.js`)
 also filters the cards in place and records the room in the hash
 (`/projects/#kitchen`) or accepts `?type=kitchen`. With JavaScript off, the
@@ -225,3 +237,10 @@ into pages. Until that exists, the markdown and the JSON are the source.
   every other photo.
 - Netlify `_redirects` is **first match wins**. Specific rules must appear above
   wildcards. `npm run check` enforces this.
+- Sitemap `lastmod` is the page's last edit: front matter `updated` if it is
+  set, otherwise the git commit date of the source file, otherwise front
+  matter `date`. It is not the time the site was built. `/projects/` and a
+  room page use the latest of those dates across the template, the room
+  vocabulary, and the stories on the page. CI checks out full git history
+  (without old image blobs) so that date is real. A shallow clone fails
+  `npm run check`.

@@ -1,7 +1,27 @@
 [
   {
+    "path": "src/assets/images/projects/modernization-kitchen-wide.jpg",
+    "alt": "Pewter-gray shaker kitchen to the ceiling, with a dark walnut island and a farmhouse sink",
+    "category": "kitchens"
+  },
+  {
+    "path": "src/assets/images/projects/modernization-kitchen-island.jpg",
+    "alt": "Dark walnut island with a white top and a thick, folded edge, looking toward the farmhouse sink",
+    "category": "kitchens"
+  },
+  {
+    "path": "src/assets/images/projects/modernization-kitchen-pantry.jpg",
+    "alt": "Open pantry shelves beside floor-to-ceiling cabinets and a built-in fridge",
+    "category": "kitchens"
+  },
+  {
+    "path": "src/assets/images/projects/modernization-kitchen-sink.jpg",
+    "alt": "White farmhouse sink in a black textured counter",
+    "category": "kitchens"
+  },
+  {
     "path": "src/assets/images/projects/whole-home-kitchen-finished.jpg",
-    "alt": "A finished kitchen with white cabinets to the ceiling, glass doors on the upper cabinets, and a dark island",
+    "alt": "Finished kitchen with white shaker cabinets to the ceiling, glass-front upper cabinets and a dark island",
     "caption": "The finished kitchen, from the doorway.",
     "category": "kitchens",
     "width": 1247,
@@ -73,7 +93,7 @@
   },
   {
     "path": "src/assets/images/gallery/cabinet-assembly-clamps.jpg",
-    "alt": "White cabinets with glass doors, and a cabinet over the range, on a patterned tile backsplash",
+    "alt": "White glass-front upper cabinets and a hood cabinet over a herringbone backsplash",
     "caption": "Glass-door cabinets above the counter.",
     "category": "kitchens",
     "width": 3072,
@@ -160,6 +180,21 @@
     "height": 2268
   },
   {
+    "path": "src/assets/images/projects/modernization-primary-bath-tub.jpg",
+    "alt": "Freestanding tub under glass-block windows, with a tub faucet that rises from the floor",
+    "category": "bathrooms"
+  },
+  {
+    "path": "src/assets/images/projects/modernization-primary-bath-shower.jpg",
+    "alt": "Curbless walk-in shower in large sand-tone tile, beside a freestanding tub",
+    "category": "bathrooms"
+  },
+  {
+    "path": "src/assets/images/projects/modernization-guest-bath-vanity.jpg",
+    "alt": "Walnut guest-bath vanity with a black textured top and brass fixtures",
+    "category": "bathrooms"
+  },
+  {
     "path": "src/assets/images/projects/primary-bath-tub-and-vanity.jpg",
     "alt": "A remodeled main bathroom with a freestanding tub, a double sink, and a glass shower",
     "caption": "The finished main bathroom.",
@@ -169,7 +204,7 @@
   },
   {
     "path": "src/assets/images/projects/primary-bath-freestanding-tub.jpg",
-    "alt": "A freestanding soaking tub with a faucet that stands on the floor beside it",
+    "alt": "Freestanding soaking tub with a tub faucet that rises from the floor",
     "caption": "The tub and its faucet.",
     "category": "bathrooms",
     "width": 1247,
@@ -177,7 +212,7 @@
   },
   {
     "path": "src/assets/images/gallery/freestanding-tub-glass-block.png",
-    "alt": "A freestanding tub under a wall of glass block",
+    "alt": "Freestanding tub with a tub faucet that rises from the floor, under a glass-block window wall",
     "caption": "The tub by the glass-block window.",
     "category": "bathrooms",
     "width": 1163,
