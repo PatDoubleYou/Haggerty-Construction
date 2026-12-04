@@ -6,7 +6,7 @@
   },
   {
     "path": "src/assets/images/projects/modernization-kitchen-island.jpg",
-    "alt": "Dark walnut island with a white mitered top, looking toward the farmhouse sink",
+    "alt": "Dark walnut island with a white top and a thick, folded edge, looking toward the farmhouse sink",
     "category": "kitchens"
   },
   {
@@ -16,12 +16,12 @@
   },
   {
     "path": "src/assets/images/projects/modernization-kitchen-sink.jpg",
-    "alt": "White farmhouse sink in a black leathered counter",
+    "alt": "White farmhouse sink in a black textured counter",
     "category": "kitchens"
   },
   {
     "path": "src/assets/images/projects/whole-home-kitchen-finished.jpg",
-    "alt": "Finished kitchen with white shaker cabinets to the ceiling, glass-front uppers and a dark island",
+    "alt": "Finished kitchen with white shaker cabinets to the ceiling, glass-front upper cabinets and a dark island",
     "category": "kitchens"
   },
   {
@@ -66,7 +66,7 @@
   },
   {
     "path": "src/assets/images/gallery/cabinet-assembly-clamps.jpg",
-    "alt": "White glass-front uppers and a hood cabinet over a herringbone backsplash",
+    "alt": "White glass-front upper cabinets and a hood cabinet over a herringbone backsplash",
     "category": "kitchens"
   },
   {
@@ -121,17 +121,17 @@
   },
   {
     "path": "src/assets/images/projects/modernization-primary-bath-tub.jpg",
-    "alt": "Freestanding tub under glass-block windows, with a floor-mounted filler",
+    "alt": "Freestanding tub under glass-block windows, with a tub faucet that rises from the floor",
     "category": "bathrooms"
   },
   {
     "path": "src/assets/images/projects/modernization-primary-bath-shower.jpg",
-    "alt": "Curbless walk-in shower in large-format sand-tone tile, beside a freestanding tub",
+    "alt": "Curbless walk-in shower in large sand-tone tile, beside a freestanding tub",
     "category": "bathrooms"
   },
   {
     "path": "src/assets/images/projects/modernization-guest-bath-vanity.jpg",
-    "alt": "Walnut guest-bath vanity with a black leathered top and brass fixtures",
+    "alt": "Walnut guest-bath vanity with a black textured top and brass fixtures",
     "category": "bathrooms"
   },
   {
@@ -141,12 +141,12 @@
   },
   {
     "path": "src/assets/images/projects/primary-bath-freestanding-tub.jpg",
-    "alt": "Freestanding soaking tub with a floor-mounted tub filler",
+    "alt": "Freestanding soaking tub with a tub faucet that rises from the floor",
     "category": "bathrooms"
   },
   {
     "path": "src/assets/images/gallery/freestanding-tub-glass-block.png",
-    "alt": "Freestanding tub with a floor-mounted filler under a glass-block window wall",
+    "alt": "Freestanding tub with a tub faucet that rises from the floor, under a glass-block window wall",
     "category": "bathrooms"
   },
   {
