@@ -310,36 +310,18 @@ faqs:
             </div>
         </div>
         <div class="row g-4">
+            {% for review in client.testimonials %}
             <div class="col-md-6 col-lg-3">
                 <div class="review-card">
                     <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-                    <p class="review-text">"Our interaction with the Haggerty brothers has been so positive! They are very professional, prompt, clear, and polite in their communication and I recommend getting in touch with them."</p>
-                    <p class="client-name mb-0 mt-3">&mdash; Taylor Sanchez</p>
+                    <p class="review-text">"{{ review.quote }}"</p>
+                    <p class="client-name mb-0 mt-3">&mdash; {{ review.name }}</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="review-card">
-                    <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-                    <p class="review-text">"This included flooring, moving an island, all new case and base, painting, new cabinet doors... I could go on and on. They do everything start to finish. It was a great experience."</p>
-                    <p class="client-name mb-0 mt-3">&mdash; Haley Benware</p>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="review-card">
-                    <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-                    <p class="review-text">"These gentlemen have done two jobs for me now and I will not hesitate to contact them in the future. They are fast, clean, friendly, and professional... 5 stars, I highly recommend Haggerty construction!"</p>
-                    <p class="client-name mb-0 mt-3">&mdash; Mark Ziegler</p>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="review-card">
-                    <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-                    <p class="review-text">"Thank you Haggerty Construction! Top notch work! Thanks for making it more safe for the grandkids &amp; looks beautiful too! Very grateful!"</p>
-                    <p class="client-name mb-0 mt-3">&mdash; ULIV Skincare</p>
-                </div>
-            </div>
+            {% endfor %}
         </div>
-        <p class="mt-4 mb-0"><a href="https://g.page/r/CQp_Xl6bZPOoEBE" target="_blank" rel="noopener noreferrer" class="text-link">Read all 28 reviews on Google &rarr;</a></p>
+        <p class="mt-4 mb-2"><a href="/reviews/" class="text-link">Read them on this site &rarr;</a></p>
+        <p class="mb-0"><a href="https://g.page/r/CQp_Xl6bZPOoEBE" target="_blank" rel="noopener noreferrer" class="text-link">Read all 28 reviews on Google &rarr;</a></p>
     </div>
 </section>
 
