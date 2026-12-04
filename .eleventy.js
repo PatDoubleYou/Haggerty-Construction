@@ -5,6 +5,7 @@ const { DateTime } = require('luxon');
 const Image = require('@11ty/eleventy-img').default;
 const path = require('path');
 const projectTypes = require('./src/_data/projectTypes.json');
+const contentDates = require('./scripts/content-dates.cjs');
 
 const PROJECT_TYPE_SLUGS = new Set(projectTypes.map((type) => type.slug));
 
@@ -100,6 +101,9 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addNunjucksAsyncShortcode('image', imageShortcode);
 
   eleventyConfig.addFilter('roomTags', roomTagsOf);
+  eleventyConfig.addFilter('isThinProjectPage', (url) => contentDates.isThinProjectPage(url));
+  eleventyConfig.addFilter('inSitemap', (page) => contentDates.inSitemap(page));
+  eleventyConfig.addFilter('contentLastmod', (page) => contentDates.contentLastmod(page));
   eleventyConfig.addFilter('projectsWithTag', (projects, slug) => {
     return (projects || []).filter((item) => roomTagsOf(item.data && item.data.tags).includes(slug));
   });
