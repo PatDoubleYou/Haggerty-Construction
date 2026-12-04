@@ -1,242 +1,386 @@
 [
   {
     "path": "src/assets/images/projects/whole-home-kitchen-finished.jpg",
-    "alt": "Finished kitchen with white shaker cabinets to the ceiling, glass-front uppers and a dark island",
-    "category": "kitchens"
+    "alt": "A finished kitchen with white cabinets to the ceiling, glass doors on the upper cabinets, and a dark island",
+    "caption": "The finished kitchen, from the doorway.",
+    "category": "kitchens",
+    "width": 1247,
+    "height": 1663
   },
   {
     "path": "src/assets/images/projects/whole-home-kitchen-pantry-wall.jpg",
-    "alt": "Floor-to-ceiling pantry cabinets built around the fridge",
-    "category": "kitchens"
+    "alt": "Pantry cabinets from the floor to the ceiling, built around the fridge",
+    "caption": "The pantry wall, with the fridge built in.",
+    "category": "kitchens",
+    "width": 1247,
+    "height": 1663
   },
   {
     "path": "src/assets/images/projects/whole-home-kitchen-coffee-bar.jpg",
-    "alt": "Coffee bar with open shelves on a beadboard back, beside the pantry cabinets",
-    "category": "kitchens"
+    "alt": "A coffee spot with open shelves on a grooved wood back, next to the pantry cabinets",
+    "caption": "A place for coffee, beside the pantry.",
+    "category": "kitchens",
+    "width": 1247,
+    "height": 1663
   },
   {
     "path": "src/assets/images/projects/whole-home-kitchen-farmhouse-sink.jpg",
-    "alt": "White farmhouse sink in shaker base cabinets with black countertops",
-    "category": "kitchens"
+    "alt": "A white farmhouse sink set in white cabinets, with a black countertop",
+    "caption": "The sink and the cabinets under it.",
+    "category": "kitchens",
+    "width": 1663,
+    "height": 1247
   },
   {
     "path": "src/assets/images/gallery/latest-remodel/after.jpg",
-    "alt": "Knotty alder kitchen with a pro range, granite counters and a travertine backsplash",
-    "category": "kitchens"
+    "alt": "A wood kitchen with visible knots, a big range, stone counters, and a stone-tile backsplash",
+    "caption": "The range wall, with stone counters.",
+    "category": "kitchens",
+    "width": 4032,
+    "height": 3024
   },
   {
     "path": "src/assets/images/gallery/cabinet-edge-detail.jpg",
-    "alt": "The same knotty alder kitchen, looking across the island to the range wall",
-    "category": "kitchens"
+    "alt": "The same wood kitchen, looking across the island toward the range",
+    "caption": "Across the island, toward the range.",
+    "category": "kitchens",
+    "width": 3072,
+    "height": 4080
   },
   {
     "path": "src/assets/images/gallery/oak-kitchen-quartz-counters.jpg",
-    "alt": "Hickory cabinets with white quartz counters and a gas range",
-    "category": "kitchens"
+    "alt": "Light wood cabinets with a white countertop and a gas range",
+    "caption": "Cabinets in, counter on, range in place.",
+    "category": "kitchens",
+    "width": 2268,
+    "height": 4032
   },
   {
     "path": "src/assets/images/gallery/tile-shower-install.jpg",
-    "alt": "Gray shaker kitchen with granite counters and a dark glass-tile backsplash",
-    "category": "kitchens"
+    "alt": "A gray kitchen with stone counters and a dark glass-tile backsplash",
+    "caption": "Gray cabinets and a dark tile backsplash.",
+    "category": "kitchens",
+    "width": 4080,
+    "height": 3072
   },
   {
     "path": "src/assets/images/gallery/tile-shower-niche.jpg",
-    "alt": "Gray subway-tile backsplash behind a new range hood",
-    "category": "kitchens"
+    "alt": "Gray subway tile behind a new range hood",
+    "caption": "The tile behind the range hood.",
+    "category": "kitchens",
+    "width": 4080,
+    "height": 3072
   },
   {
     "path": "src/assets/images/gallery/cabinet-assembly-clamps.jpg",
-    "alt": "White glass-front uppers and a hood cabinet over a herringbone backsplash",
-    "category": "kitchens"
+    "alt": "White cabinets with glass doors, and a cabinet over the range, on a patterned tile backsplash",
+    "caption": "Glass-door cabinets above the counter.",
+    "category": "kitchens",
+    "width": 3072,
+    "height": 4080
   },
   {
     "path": "src/assets/images/projects/whole-home-kitchen-uppers-install.jpg",
-    "alt": "Installing tall white upper cabinets under new pendant lights",
-    "category": "kitchens"
+    "alt": "Hanging tall white cabinets under new pendant lights",
+    "caption": "The upper cabinets going in.",
+    "category": "kitchens",
+    "width": 1350,
+    "height": 2400
   },
   {
     "path": "src/assets/images/gallery/cabinet-shop-setup.jpg",
-    "alt": "Hanging pendant lights over the new island",
-    "category": "kitchens"
+    "alt": "Hanging pendant lights over a new kitchen island",
+    "caption": "Lights over the island.",
+    "category": "kitchens",
+    "width": 4032,
+    "height": 3024
   },
   {
     "path": "src/assets/images/projects/built-in-shelves-install.jpg",
-    "alt": "Installing tall cabinets beside the beadboard coffee bar",
-    "category": "kitchens"
+    "alt": "Tall cabinets going in beside a coffee bar",
+    "caption": "Cabinets next to the coffee bar.",
+    "category": "kitchens",
+    "width": 1350,
+    "height": 2400
   },
   {
     "path": "src/assets/images/projects/whole-home-sage-cabinets-install.jpg",
-    "alt": "Sage-green base cabinets going in, floor covered",
-    "category": "kitchens"
+    "alt": "Soft green cabinets going in, with the floor covered",
+    "caption": "Cabinets set, floor still protected.",
+    "category": "kitchens",
+    "width": 1350,
+    "height": 2400
   },
   {
     "path": "src/assets/images/gallery/flooring-install-progress.jpg",
-    "alt": "New white cabinets going in down a long kitchen",
-    "category": "kitchens"
+    "alt": "New white cabinets going in along a long kitchen",
+    "caption": "White cabinets along the wall.",
+    "category": "kitchens",
+    "width": 4032,
+    "height": 2268
   },
   {
     "path": "src/assets/images/gallery/flooring-hallway.jpg",
-    "alt": "White shaker cabinets set and leveled, before counters",
-    "category": "kitchens"
+    "alt": "White cabinets set and leveled, before the counters go on",
+    "caption": "Cabinets in place, counters still to come.",
+    "category": "kitchens",
+    "width": 4032,
+    "height": 2268
   },
   {
     "path": "src/assets/images/gallery/cabinet-drawer-slides.jpg",
-    "alt": "Modifying an existing oak upper cabinet to fit a new appliance",
-    "category": "kitchens"
+    "alt": "Changing an existing wood cabinet so a new appliance will fit",
+    "caption": "Fitting a cabinet around a new appliance.",
+    "category": "kitchens",
+    "width": 2268,
+    "height": 4032
   },
   {
     "path": "src/assets/images/gallery/kitchen-cabinetry-install.jpg",
-    "alt": "Reworking existing cabinets under the crown molding",
-    "category": "kitchens"
+    "alt": "Working on the existing cabinets under the wood trim at the ceiling",
+    "caption": "The old cabinets, still under the ceiling trim.",
+    "category": "kitchens",
+    "width": 2268,
+    "height": 4032
   },
   {
     "path": "src/assets/images/gallery/circular-saw-craftsmanship.jpg",
-    "alt": "Prepping the wall above an existing range hood, dust extraction running",
-    "category": "kitchens"
+    "alt": "Getting the wall ready above a range hood, with a vacuum catching the dust",
+    "caption": "Cleaning up the wall above the hood.",
+    "category": "kitchens",
+    "width": 4032,
+    "height": 2268
   },
   {
     "path": "src/assets/images/gallery/cabinet-face-frame-assembly.jpg",
-    "alt": "Cabinet doors off and boxes masked for a refinish",
-    "category": "kitchens"
+    "alt": "Cabinet doors taken off and the frames covered so they can be painted",
+    "caption": "Doors off, frames covered, ready for paint.",
+    "category": "kitchens",
+    "width": 4032,
+    "height": 2268
   },
   {
     "path": "src/assets/images/projects/primary-bath-tub-and-vanity.jpg",
-    "alt": "Remodeled primary bathroom with a freestanding tub, double vanity and frameless glass shower",
-    "category": "bathrooms"
+    "alt": "A remodeled main bathroom with a freestanding tub, a double sink, and a glass shower",
+    "caption": "The finished main bathroom.",
+    "category": "bathrooms",
+    "width": 1247,
+    "height": 1663
   },
   {
     "path": "src/assets/images/projects/primary-bath-freestanding-tub.jpg",
-    "alt": "Freestanding soaking tub with a floor-mounted tub filler",
-    "category": "bathrooms"
+    "alt": "A freestanding soaking tub with a faucet that stands on the floor beside it",
+    "caption": "The tub and its faucet.",
+    "category": "bathrooms",
+    "width": 1247,
+    "height": 1663
   },
   {
     "path": "src/assets/images/gallery/freestanding-tub-glass-block.png",
-    "alt": "Freestanding tub with a floor-mounted filler under a glass-block window wall",
-    "category": "bathrooms"
+    "alt": "A freestanding tub under a wall of glass block",
+    "caption": "The tub by the glass-block window.",
+    "category": "bathrooms",
+    "width": 1163,
+    "height": 1163
   },
   {
     "path": "src/assets/images/gallery/patterned-tile-shower.jpg",
-    "alt": "Setting fixtures in a white subway-tile bathroom",
-    "category": "bathrooms"
+    "alt": "Putting the faucet and handles on in a white subway-tile bathroom",
+    "caption": "The faucet going on.",
+    "category": "bathrooms",
+    "width": 2268,
+    "height": 4032
   },
   {
     "path": "src/assets/images/gallery/bathroom-tile-closeup.jpg",
-    "alt": "Shower walls waterproofed with a red membrane, before tile",
-    "category": "bathrooms"
+    "alt": "Shower walls sealed before the tile goes on",
+    "caption": "The shower, sealed and waiting for tile.",
+    "category": "bathrooms",
+    "width": 2268,
+    "height": 4032
   },
   {
     "path": "src/assets/images/gallery/green-bookcase-wall.jpg",
-    "alt": "Floor-to-ceiling dark green built-in bookcase with shaker cabinet doors",
-    "category": "built-ins"
+    "alt": "A floor-to-ceiling dark green bookcase with cabinet doors and open shelves",
+    "caption": "The green bookcase, floor to ceiling.",
+    "category": "built-ins",
+    "width": 960,
+    "height": 1280
   },
   {
     "path": "src/assets/images/gallery/office-built-in-dark.jpg",
-    "alt": "Dark blue home office built-in with a desk, shelving and cabinet storage",
-    "category": "built-ins"
+    "alt": "A dark blue home office with a desk, shelves, and cabinets built into the wall",
+    "caption": "A home office built into the wall.",
+    "category": "built-ins",
+    "width": 2268,
+    "height": 4032
   },
   {
     "path": "src/assets/images/gallery/sauna-cedar-interior.jpg",
-    "alt": "Looking over a finished home office built-in",
-    "category": "built-ins"
+    "alt": "Looking over a finished home office built into the wall",
+    "caption": "The finished office, from the doorway.",
+    "category": "built-ins",
+    "width": 4032,
+    "height": 2268
   },
   {
     "path": "src/assets/images/gallery/light-wood-bookcase-cabinets.jpg",
-    "alt": "Full-wall bookcase and cabinets in a light finish, before move-in",
-    "category": "built-ins"
+    "alt": "A full-wall bookcase and cabinets in a light finish, before anyone has moved in",
+    "caption": "Shelves and cabinets along one wall.",
+    "category": "built-ins",
+    "width": 2016,
+    "height": 1512
   },
   {
     "path": "src/assets/images/gallery/mudroom.jpg",
-    "alt": "Rift-cut white oak mudroom with a bench, hooks, cubbies and a tall cabinet",
-    "category": "built-ins"
+    "alt": "A white oak mudroom with a bench, hooks, cubbies, and a tall cabinet",
+    "caption": "The mudroom, ready for boots and bags.",
+    "category": "built-ins",
+    "width": 866,
+    "height": 1280
   },
   {
     "path": "src/assets/images/gallery/conners-cabinets-larger.webp",
-    "alt": "White living room built-ins with floating shelves around a linear fireplace",
-    "category": "built-ins"
+    "alt": "White living room cabinets with floating shelves around a long fireplace",
+    "caption": "Shelves and cabinets around the fireplace.",
+    "category": "built-ins",
+    "width": 990,
+    "height": 660
   },
   {
-    "path": "src/assets/images/gallery/Living Room.jpg",
-    "alt": "Green living room cabinets around a tile fireplace with wood floating shelves",
-    "category": "built-ins"
+    "path": "src/assets/images/gallery/living-room.jpg",
+    "alt": "Green living room cabinets around a tile fireplace, with wood floating shelves",
+    "caption": "Green cabinets beside the fireplace.",
+    "category": "built-ins",
+    "width": 1469,
+    "height": 896
   },
   {
     "path": "src/assets/images/gallery/garage-cabinets-new.jpg",
-    "alt": "White garage cabinets with a butcher-block top",
-    "category": "built-ins"
+    "alt": "White garage cabinets with a thick wood top",
+    "caption": "Garage cabinets with a wood counter.",
+    "category": "built-ins",
+    "width": 4000,
+    "height": 1868
   },
   {
-    "path": "src/assets/images/gallery/ledges pool room.jpg",
-    "alt": "Teak slat benches and corner shelves in a pool-house changing room at The Ledges",
-    "category": "built-ins"
+    "path": "src/assets/images/gallery/ledges-pool-room.jpg",
+    "alt": "Wood benches and corner shelves in a pool-house changing room",
+    "caption": "Benches and shelves in a changing room.",
+    "category": "built-ins",
+    "width": 1320,
+    "height": 743
   },
   {
     "path": "src/assets/images/gallery/sauna-build-finished.png",
-    "alt": "A finished cedar sauna, bench tested",
-    "category": "built-ins"
+    "alt": "A finished wood sauna, with the bench in place",
+    "caption": "The sauna, finished.",
+    "category": "built-ins",
+    "width": 1512,
+    "height": 1512
   },
   {
     "path": "src/assets/images/projects/home-bedroom-protected.jpg",
-    "alt": "A bedroom protected with Ram Board and plastic before work starts",
-    "category": "on-the-job"
+    "alt": "A bedroom with the floor covered and the furniture wrapped before work starts",
+    "caption": "The bedroom protected before we start.",
+    "category": "on-the-job",
+    "width": 2000,
+    "height": 1125
   },
   {
     "path": "src/assets/images/projects/home-flooring-living-room.jpg",
-    "alt": "New flooring covered and furniture wrapped during a whole-home remodel",
-    "category": "on-the-job"
+    "alt": "New flooring covered, and the furniture wrapped, during a whole-home remodel",
+    "caption": "Floors and furniture covered while we work.",
+    "category": "on-the-job",
+    "width": 2000,
+    "height": 1125
   },
   {
     "path": "src/assets/images/gallery/commercial-scoreboard.jpg",
-    "alt": "Great room with new flooring in, before the cabinets",
-    "category": "on-the-job"
+    "alt": "A big room with the new floor in, before the cabinets",
+    "caption": "The new floor, before the cabinets.",
+    "category": "on-the-job",
+    "width": 4000,
+    "height": 3000
   },
   {
     "path": "src/assets/images/gallery/bathroom-tile-install.jpg",
-    "alt": "Subfloor screwed down and leveled before new flooring",
-    "category": "on-the-job"
+    "alt": "The wood under the floor screwed down and leveled, before the new floor goes in",
+    "caption": "The floor base, leveled and ready.",
+    "category": "on-the-job",
+    "width": 4032,
+    "height": 2268
   },
   {
     "path": "src/assets/images/gallery/cabinet-carcass-build.jpg",
-    "alt": "Patching drywall before paint",
-    "category": "on-the-job"
+    "alt": "Patching a wall before paint",
+    "caption": "A wall patched before paint.",
+    "category": "on-the-job",
+    "width": 2268,
+    "height": 4032
   },
   {
     "path": "src/assets/images/gallery/haggerty-team-ceiling-repair.jpg",
-    "alt": "Patching a ceiling after moving a fixture",
-    "category": "on-the-job"
+    "alt": "Patching a ceiling after moving a light",
+    "caption": "The ceiling patched after a light moved.",
+    "category": "on-the-job",
+    "width": 2268,
+    "height": 4032
   },
   {
     "path": "src/assets/images/gallery/team-ceiling-work.jpg",
-    "alt": "Installing a bathroom exhaust fan",
-    "category": "on-the-job"
+    "alt": "Putting in a bathroom fan",
+    "caption": "A bathroom fan going in.",
+    "category": "on-the-job",
+    "width": 2268,
+    "height": 4032
   },
   {
     "path": "src/assets/images/gallery/cabinet-parts-organized.jpg",
-    "alt": "Fastening a cabinet frame from below",
-    "category": "on-the-job"
+    "alt": "Fastening a cabinet frame from underneath",
+    "caption": "The cabinet frame, fastened from below.",
+    "category": "on-the-job",
+    "width": 2268,
+    "height": 4032
   },
   {
     "path": "src/assets/images/gallery/outdoor-kitchen-build.jpg",
-    "alt": "Fitting a new door into an outdoor kitchen",
-    "category": "on-the-job"
+    "alt": "Fitting a new door on an outdoor kitchen",
+    "caption": "A door going into an outdoor kitchen.",
+    "category": "on-the-job",
+    "width": 4000,
+    "height": 1868
   },
   {
     "path": "src/assets/images/projects/framing-mountain-view.jpg",
-    "alt": "Framing an opening with snowy mountains in the distance",
-    "category": "on-the-job"
+    "alt": "Framing an opening, with snowy mountains in the distance",
+    "caption": "Framing a new opening.",
+    "category": "on-the-job",
+    "width": 1350,
+    "height": 2400
   },
   {
     "path": "src/assets/images/projects/crew-truck-jobsite.jpg",
-    "alt": "Staking out a job site, with the truck and caution tape up",
-    "category": "on-the-job"
+    "alt": "Marking out a job site, with the truck and caution tape up",
+    "caption": "The site marked off before work.",
+    "category": "on-the-job",
+    "width": 1350,
+    "height": 2400
   },
   {
     "path": "src/assets/images/projects/hockey-scoreboard-footing.jpg",
-    "alt": "Pouring the concrete footing for the new scoreboard at the Red Rock Hockey rink",
-    "category": "on-the-job"
+    "alt": "Pouring a concrete footing for a scoreboard",
+    "caption": "Concrete for a scoreboard footing.",
+    "category": "on-the-job",
+    "width": 2400,
+    "height": 1350
   },
   {
     "path": "src/assets/images/projects/hockey-scoreboard-posts.jpg",
-    "alt": "Setting the steel scoreboard posts from a lift at the rink",
-    "category": "on-the-job"
+    "alt": "Setting the steel posts for a scoreboard from a lift",
+    "caption": "The scoreboard posts going up.",
+    "category": "on-the-job",
+    "width": 1350,
+    "height": 2400
   }
 ]

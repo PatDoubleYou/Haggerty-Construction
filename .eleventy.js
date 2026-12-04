@@ -1,10 +1,9 @@
 // imports for the various eleventy plugins (navigation & image)
 const eleventyNavigationPlugin = require('@11ty/eleventy-navigation');
 const { DateTime } = require('luxon');
-// eleventy-img v7 is ESM-only; Node 22 can require() it, and the function is the default export.
-const Image = require('@11ty/eleventy-img').default;
-const path = require('path');
+const { makeResponsive, readDimensions, escapeAttr } = require('./scripts/image-pipeline.cjs');
 const projectTypes = require('./src/_data/projectTypes.json');
+const client = require('./src/_data/client.json');
 
 const PROJECT_TYPE_SLUGS = new Set(projectTypes.map((type) => type.slug));
 
@@ -15,14 +14,85 @@ function roomTagsOf(tags) {
   return list.filter((tag) => PROJECT_TYPE_SLUGS.has(String(tag)));
 }
 
-// Published stories in src/projects/*.md. Drafts and files that do not
-// emit a URL (permalink switched off) stay out of /projects/, the tag
-// pages, and the gallery strip.
+// Published stories in src/projects/*.md. A story stays off /projects/, the
+// room pages, the gallery links, and the sitemap unless the homeowner has
+// agreed (permission_confirmed: true) and it is not a draft. Permalink false
+// also drops the URL, the same way a draft does.
+function isPublishedStory(data) {
+  return data.permission_confirmed === true && data.draft !== true;
+}
+
 function publishedProjects(collectionApi) {
   return collectionApi
     .getFilteredByGlob('./src/projects/*.md')
-    .filter((item) => item.data.draft !== true && item.url)
+    .filter((item) => isPublishedStory(item.data) && item.url)
     .sort((a, b) => b.date - a.date);
+}
+
+function isoDate(value) {
+  if (!value) return undefined;
+  if (value instanceof Date) return DateTime.fromJSDate(value, { zone: 'utc' }).toISODate();
+  const match = String(value).match(/\d{4}-\d{2}-\d{2}/);
+  return match ? match[0] : undefined;
+}
+
+function imageObject(src, description) {
+  if (!src) return null;
+  const path = src.startsWith('/') ? src : `/${src.replace(/^\.?\//, '')}`;
+  const sitePath = path.startsWith('/src/') ? path.slice(4) : path;
+  const size = readDimensions(src.startsWith('/') ? src : sitePath);
+  const image = {
+    '@type': 'ImageObject',
+    contentUrl: `https://${client.domain}${sitePath}`,
+  };
+  if (description) image.description = description;
+  if (size) {
+    image.width = size.width;
+    image.height = size.height;
+  }
+  return image;
+}
+
+// Article + one ImageObject per photo. Location is the county only:
+// no street, no city, no homeowner.
+function articleJson(story) {
+  const data = story || {};
+  const county = String(data.county || 'Washington County').replace(/,?\s*utah$/i, '').trim();
+  const images = [];
+  const seen = new Set();
+  const add = (src, description) => {
+    if (!src || seen.has(src)) return;
+    seen.add(src);
+    const image = imageObject(src, description);
+    if (image) images.push(image);
+  };
+  add(data.heroImage, data.heroImageAlt);
+  for (const photo of data.photos || []) add(photo.src, photo.alt || photo.caption);
+  const article = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: data.title,
+    description: data.summary,
+    author: {
+      '@type': 'Organization',
+      name: client.name,
+      url: `https://${client.domain}`,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: client.name,
+      url: `https://${client.domain}`,
+    },
+    contentLocation: {
+      '@type': 'AdministrativeArea',
+      name: `${county}, Utah`,
+    },
+    image: images,
+  };
+  const published = isoDate(data.date);
+  if (published) article.datePublished = published;
+  if (data.url) article.mainEntityOfPage = `https://${client.domain}${data.url}`;
+  return JSON.stringify(article);
 }
 
 // allows the use of {% image... %} to create responsive, optimised images
@@ -39,19 +109,7 @@ async function imageShortcode(src, alt, className, loading, sizes = '(max-width:
   if (src.startsWith('/')) src = `./src${src}`;
 
   // create the metadata for an optimised image
-  let metadata = await Image(`${src}`, {
-    widths: [200, 400, 850, 1920, 2500],
-    formats: ['webp', 'jpeg'],
-    urlPath: '/images/',
-    outputDir: './public/images',
-    filenameFormat: function (id, src, width, format, options) {
-      const extension = path.extname(src);
-      // Spaces would break srcset (a space separates the URL from its width
-      // descriptor), so the browser would fall back to the tiny src image.
-      const name = path.basename(src, extension).trim().replace(/\s+/g, '-');
-      return `${name}-${width}w.${format}`;
-    },
-  });
+  let metadata = await makeResponsive(src);
 
   // get the smallest and biggest image for picture/image attributes
   let lowsrc = metadata.jpeg[0];
@@ -70,7 +128,7 @@ async function imageShortcode(src, alt, className, loading, sizes = '(max-width:
         src="${lowsrc.url}"
         width="${highsrc.width}"
         height="${highsrc.height}"
-        alt="${alt}"
+        alt="${escapeAttr(alt)}"
         loading="${loading}"${loading === 'eager' ? '\n        fetchpriority="high"' : ''}
         decoding="async">
     </picture>`;
@@ -100,6 +158,27 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addNunjucksAsyncShortcode('image', imageShortcode);
 
   eleventyConfig.addFilter('roomTags', roomTagsOf);
+  eleventyConfig.addFilter('primaryService', (tags) => {
+    for (const slug of roomTagsOf(tags)) {
+      const type = projectTypes.find((item) => item.slug === slug && item.serviceHref);
+      if (type) return { href: type.serviceHref, text: type.serviceText };
+    }
+    return null;
+  });
+  // Plain paragraphs for story sections. Copy is text, not HTML.
+  eleventyConfig.addFilter('paragraphs', (value) => {
+    const text = String(value || '').trim();
+    if (!text) return '';
+    const escape = (part) => part
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return text.split(/\n\s*\n/).filter(Boolean).map((part) => `<p>${escape(part)}</p>`).join('\n');
+  });
+  eleventyConfig.addFilter('hasText', (value) => String(value || '').replace(/<[^>]*>/g, '').trim().length > 0);
+  eleventyConfig.addFilter('articleJson', (story) => articleJson(story));
   eleventyConfig.addFilter('projectsWithTag', (projects, slug) => {
     return (projects || []).filter((item) => roomTagsOf(item.data && item.data.tags).includes(slug));
   });

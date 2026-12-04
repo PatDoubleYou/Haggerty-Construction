@@ -75,7 +75,7 @@ galleryImages:
     alt: 'Rift-cut white oak mudroom bench, hooks, cubbies and tall cabinet'
   - src: '/assets/images/conners-living-room.webp'
     alt: 'White living room built-ins with floating shelves around a linear fireplace'
-  - src: '/assets/images/gallery/Living Room.jpg'
+  - src: '/assets/images/gallery/living-room.jpg'
     alt: 'Green living room cabinets around a tile fireplace with wood floating shelves'
   - src: '/assets/images/gallery/garage-cabinets-new.jpg'
     alt: 'White garage cabinets with a butcher-block top'

@@ -1,31 +1,30 @@
 ---
-title: Rift-Cut White Oak Mudroom
-subtitle: Bench, hooks, cubbies and a tall cabinet, in a wood built to take wet boots and hockey bags.
+title: White Oak Mudroom
+subtitle: A bench, hooks, cubbies, and a tall cabinet, in a wood that can take wet boots and hockey bags.
 projectSlug: rift-cut-oak-mudroom
 eyebrow: Mudroom built-in &middot; Washington County, Utah
 date: 2025-11-20
+county: Washington County
+permission_confirmed: true
 heroImage: /assets/images/gallery/mudroom.jpg
-heroImageAlt: Rift-cut white oak mudroom with a bench, two deep drawers, four hooks, two cubbies and a tall cabinet
-summary: Rift-cut white oak bench, cubbies, hooks and a tall cabinet, built to take wet boots and hockey bags.
-facts:
-  - label: What
-    value: Mudroom bench with drawers, hooks, two cubbies and a tall cabinet
-  - label: Wood
-    value: Rift-cut white oak, stained
-  - label: Built
-    value: Designed to the wall, so there is no gap on either side
+heroImageAlt: A white oak mudroom with a bench, two deep drawers, four hooks, two cubbies, and a tall cabinet
+summary: A white oak bench, cubbies, hooks, and a tall cabinet, built to take wet boots and hockey bags.
+scope:
+  - A bench with two deep drawers
+  - Four hooks and two cubbies
+  - A tall cabinet, fit to the wall on both sides
 photos:
   - src: /assets/images/gallery/mudroom.jpg
-    alt: The finished rift-cut white oak mudroom, straight on
+    alt: The finished white oak mudroom, straight on
     caption: Straight grain, no gaps, and drawers deep enough for the stuff that never gets put away.
 tags:
   - project
   - mudroom
   - built-ins
+problem: |
+  A mudroom takes a beating. Wet boots, backpacks, hockey bags, the dog. The wood has to hold up here more than almost anywhere else in the house.
+whatWeDid: |
+  This one is white oak cut so the grain runs in straight lines, instead of the big curves oak often shows. Straight grain stays flat and even. The piece is a bench with two deep drawers, four hooks, two cubbies up top for what you grab on the way out, and a tall cabinet for what should stay out of sight. It was built to the width of the wall, so it meets both sides and there's nothing to patch.
+beforeAfter: |
+  The finished mudroom, straight on. The drawers are deep enough for the things that never get put away.
 ---
-
-A mudroom gets abused. Wet boots, backpacks, hockey bags, the dog. So the wood matters more here than almost anywhere else in the house.
-
-This one is rift-cut white oak. Rift-cutting gives oak a straight, even grain instead of the wild cathedral pattern, and that grain stays flat and clean for years instead of warping or looking busy. It's the same reason it shows up in high-end furniture.
-
-The piece is a bench with two deep drawers, four hooks, two cubbies up top for the things you grab on the way out, and a tall cabinet for the things that shouldn't be on display. It was designed to the wall, so it fits edge to edge with nothing to patch.
