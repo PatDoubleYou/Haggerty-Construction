@@ -1,5 +1,7 @@
 # Operations
 
+Page wording, and what we never publish, is in [AGENTS.md](AGENTS.md).
+
 ## What happened in July 2026
 
 On 2026-07-21, commit `030a210` added forced `apex -> www` rules to
