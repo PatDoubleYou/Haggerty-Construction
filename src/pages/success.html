@@ -8,14 +8,16 @@ preloadImg: ''
 preloadCSS: ''
 permalink: 'success/'
 eleventyExcludeFromCollections: true
+noindex: true
 ---
 
 <!--
     This page is the `action` target of the Netlify form in _includes/contact-form.html.
-    It MUST stay reachable at /success/ — it is where the Google Ads and GA4
-    conversion events fire. Before 2026-08-25 this file had no `permalink`, so
-    Eleventy published it at /pages/success/ while the form posted to /success/.
-    Every single form submission landed on a 404 and no conversion was ever recorded.
+    It MUST stay reachable at /success/ — it is the only place the estimate form
+    fires generate_lead. Do not also fire that event from the form's submit
+    button. Before 2026-08-25 this file had no `permalink`, so Eleventy published
+    it at /pages/success/ while the form posted to /success/. Every submission
+    landed on a 404 and no conversion was ever recorded.
 -->
 
 <div class="container" style="min-height: 60vh;">
@@ -37,15 +39,18 @@ eleventyExcludeFromCollections: true
     </div>
 </div>
 
-<!-- Conversion tracking. gtag() is defined in base.html; the Google Ads account
-     is only configured here because this page is the single conversion point. -->
+<!-- One lead event for a real submission. A reload or the back button does not
+     fire it again. The Google Ads tag still loads here; the GA4 event to mark
+     as a key event is generate_lead (see OPERATIONS.md). -->
 <script>
-    if (typeof gtag === 'function') {
+    (function () {
+        if (typeof gtag !== 'function') return;
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        if (nav && nav.type !== 'navigate') return;
         gtag('config', 'AW-2959607847');
-        gtag('event', 'form_submit');
-        gtag('event', 'form_submission', {
-            'event_category': 'lead_generation',
-            'event_label': 'Request for Estimate'
+        gtag('event', 'generate_lead', {
+            page_location: window.location.href,
+            form_id: 'request-quote'
         });
-    }
+    })();
 </script>

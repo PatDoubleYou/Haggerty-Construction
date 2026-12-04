@@ -187,39 +187,13 @@ eleventyNavigation:
     </div>
 </section>
 
-<div class="sticky-cta-bar d-lg-none" aria-label="Quick contact options">
-    <a href="tel:+14354141974" class="sticky-cta-call" id="sticky-cta-phone">
-        <i class="bi bi-telephone-fill me-2" aria-hidden="true"></i>Call
-    </a>
-    <a href="#contact" class="sticky-cta-estimate">Free estimate</a>
-</div>
-
-<!-- AboutPage Schema -->
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
     "@type": "AboutPage",
+    "url": "https://{{ client.domain }}/about/",
     "name": "About Haggerty Construction",
     "description": "A family-owned, disabled veteran-owned remodeling contractor in St. George, Utah, run by William Haggerty and his sons since 2021.",
-    "mainEntity": {
-        "@type": "HomeAndConstructionBusiness",
-        "name": "Haggerty Construction",
-        "foundingDate": "2021-04",
-        "founder": {
-            "@type": "Person",
-            "name": "William Haggerty",
-            "jobTitle": "Founder"
-        },
-        "areaServed": {
-            "@type": "City",
-            "name": "St. George",
-            "containedInPlace": {
-                "@type": "State",
-                "name": "Utah"
-            }
-        },
-        "knowsAbout": ["Kitchen Remodeling", "Bathroom Remodeling", "Home Remodeling", "Custom Cabinetry"],
-        "slogan": "The smoothest remodel in St. George."
-    }
+    "mainEntity": { "@id": "https://{{ client.domain }}/#business" }
 }
 </script>
