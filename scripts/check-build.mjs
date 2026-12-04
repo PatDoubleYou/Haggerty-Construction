@@ -232,6 +232,88 @@ if (!existsSync(join(PUBLIC, 'success', 'index.html'))) {
   fail('conversion-page', '/success/ is missing — form submissions will 404 and no conversion will fire');
 }
 
+/* 8. Structured data parses, the business is described once, and it does not
+ *    claim a street address or self-serving reviews. Breadcrumbs are JSON-LD
+ *    on service and project pages. */
+const titles = new Map();
+const descriptions = new Map();
+for (const file of pages) {
+  const html = readFileSync(file, 'utf8');
+  const url = '/' + relative(PUBLIC, file).replace(/index\.html$/, '').replace(/\.html$/, '');
+
+  const titleTags = [...html.matchAll(/<title>([^<]*)<\/title>/g)].map((m) => m[1].trim());
+  if (titleTags.length !== 1 || !titleTags[0]) {
+    fail('seo', `${url} has ${titleTags.length} title(s); expected one non-empty title`);
+  } else {
+    const prior = titles.get(titleTags[0]);
+    if (prior) fail('seo', `${url} reuses the title of ${prior}: ${titleTags[0]}`);
+    else titles.set(titleTags[0], url);
+  }
+
+  const h1s = html.match(/<h1[\s>]/g) || [];
+  if (h1s.length !== 1) fail('seo', `${url} has ${h1s.length} H1s; expected exactly one`);
+
+  const metas = [...html.matchAll(/<meta\s+name="description"\s+content="([^"]*)"/g)].map((m) => m[1].trim());
+  if (metas.length !== 1 || !metas[0]) {
+    fail('seo', `${url} has ${metas.length} meta description(s); expected one non-empty description`);
+  } else {
+    const prior = descriptions.get(metas[0]);
+    if (prior) fail('seo', `${url} reuses the meta description of ${prior}`);
+    else descriptions.set(metas[0], url);
+  }
+
+  for (const m of html.matchAll(/<img\b[^>]*>/g)) {
+    if (!/\balt=/.test(m[0])) fail('seo', `${url} has an image with no alt attribute: ${m[0].slice(0, 120)}`);
+  }
+
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  let business = 0;
+  for (const block of blocks) {
+    let data;
+    try {
+      data = JSON.parse(block);
+    } catch (err) {
+      fail('jsonld', `${url} has JSON-LD that does not parse: ${err.message}`);
+      continue;
+    }
+    const raw = JSON.stringify(data);
+    if (/"streetAddress"|"aggregateRating"|"reviewCount"|"@type":"Review"|"@type":"PostalAddress"/.test(raw)) {
+      fail('jsonld', `${url} JSON-LD includes a street address or review markup`);
+    }
+    const types = [].concat(data['@type'] || []);
+    if (types.includes('HomeAndConstructionBusiness') || types.includes('GeneralContractor')) business += 1;
+  }
+  if (business !== 1) fail('jsonld', `${url} has ${business} business entities; expected exactly one`);
+
+  const wantsCrumbs = url === '/services' || url.startsWith('/services/') || url === '/projects' || url.startsWith('/projects/');
+  if (wantsCrumbs && !html.includes('"@type": "BreadcrumbList"')) {
+    fail('jsonld', `${url} is missing a BreadcrumbList`);
+  }
+}
+
+/* 9. Estimate-form leads are one event, on the thank-you page only. Phone and
+ *    email taps share one contact_click listener. */
+const successHtml = existsSync(join(PUBLIC, 'success', 'index.html'))
+  ? readFileSync(join(PUBLIC, 'success', 'index.html'), 'utf8')
+  : '';
+const leadHits = successHtml.split("gtag('event', 'generate_lead'").length - 1;
+if (leadHits !== 1) fail('analytics', `/success/ fires generate_lead ${leadHits} time(s); expected 1`);
+for (const retired of ["gtag('event', 'form_submit'", "gtag('event', 'form_submission'", "gtag('event', 'phone_call_click'"]) {
+  if (successHtml.includes(retired)) fail('analytics', `/success/ still fires a retired event: ${retired}`);
+}
+for (const file of pages) {
+  const html = readFileSync(file, 'utf8');
+  const url = '/' + relative(PUBLIC, file).replace(/index\.html$/, '').replace(/\.html$/, '');
+  const clicks = html.split("gtag('event', 'contact_click'").length - 1;
+  if (clicks !== 1) fail('analytics', `${url} has ${clicks} contact_click listeners; expected 1`);
+  if (url !== '/success/' && html.includes("gtag('event', 'generate_lead'")) {
+    fail('analytics', `${url} fires generate_lead; that event belongs only on /success/`);
+  }
+  if (html.includes('netlify-honeypot') && !html.includes('name="website"')) {
+    fail('form', `${url} sets netlify-honeypot but has no matching website field`);
+  }
+}
+
 /* 8. Sitemap lastmod is the last edit, and thin room pages stay out of it. */
 if (contentDates.isShallowRepository()) {
   fail(
