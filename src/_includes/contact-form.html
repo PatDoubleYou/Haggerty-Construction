@@ -39,15 +39,14 @@
                 <div class="mb-3">
                     <label for="service_type" class="form-label">Service Type</label>
                     <select class="form-select" id="service_type" name="service_type">
-                        <option value="" selected>Select a service (optional)</option>
+                        <option value=""{% if not defaultService %} selected{% endif %}>Select a service (optional)</option>
                         <option value="Whole Home Renovation">Whole Home Renovation</option>
                         <option value="Kitchen Remodel">Kitchen Remodel</option>
                         <option value="Bathroom Remodel">Bathroom Remodel</option>
                         <option value="Custom Cabinets and Storage">Custom Cabinets &amp; Storage</option>
-                        {% if showRestoredServices %}
-                        <option value="Basement finishing">Basement finishing</option>
-                        <option value="Commercial work">Commercial work</option>
-                        {% endif %}
+                        <option value="Basement Finishing"{% if defaultService == 'Basement Finishing' %} selected{% endif %}>Basement Finishing</option>
+                        <option value="Commercial Remodeling"{% if defaultService == 'Commercial Remodeling' %} selected{% endif %}>Commercial Remodeling</option>
+                        <option value="Rental Turnover"{% if defaultService == 'Rental Turnover' %} selected{% endif %}>Rental Turnover</option>
                         <option value="Other">Other</option>
                     </select>
                 </div>

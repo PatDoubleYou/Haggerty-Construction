@@ -160,7 +160,7 @@ When `AGENTS.md` is on main, add a one-line pointer to this section.
 | `updated` | no | ISO date. When set, sitemap `lastmod` uses this instead of the git commit date. |
 | `heroImage` | yes | Lead image. A site path, `/assets/images/...`. Templates render it with `{% image %}`. Do not point at a generated `/images/...-850w.webp`. |
 | `heroImageAlt` | yes | What is in the photo. |
-| `tags` | yes | Room or type. One or more slugs from `src/_data/projectTypes.json`: `kitchen`, `bathroom`, `whole-home`, `built-ins`, `mudroom`, `outdoor`. Also include `project` (the collection tag `src/projects/projects.json` adds it too). A slug that is not in that file is ignored by the filters and does not get a page. Add the slug there first. The first room tag is the related service link. |
+| `tags` | yes | Room or type. One or more slugs from `src/_data/projectTypes.json`: `kitchen`, `bathroom`, `whole-home`, `built-ins`, `mudroom`, `outdoor`, `basement`, `commercial`, `rental-turnover`. Also include `project` (the collection tag `src/projects/projects.json` adds it too). A slug that is not in that file is ignored by the filters and does not get a page. Add the slug there first. A type with no published story does not get a URL. The first room tag is the related service link. |
 | `county` | yes | County only, such as `Washington County`. No city and no street. Shown beside the story and used as the only place in the article schema. |
 | `permission_confirmed` | yes | `true` or `false`. Anything other than `true` keeps the story unpublished. The three stories already on the site are `true`. |
 | `scope` | yes | Short plain bullets of what the job included. |

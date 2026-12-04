@@ -63,5 +63,35 @@
     "serviceHref": "/services/home-remodeling/",
     "serviceText": "home remodels",
     "gallery": "on-the-job"
+  },
+  {
+    "slug": "basement",
+    "label": "Basements",
+    "pageTitle": "Basement finishing we've done",
+    "metaTitle": "Basement Finishing in Washington County | Haggerty Construction",
+    "description": "Basement finishing we've done for homeowners in Washington County, Utah. See the rooms and read what changed.",
+    "lede": "Basements we've finished in Washington County, and what we changed in each one.",
+    "serviceHref": "/services/basement-finishing/",
+    "serviceText": "basement finishing"
+  },
+  {
+    "slug": "commercial",
+    "label": "Commercial",
+    "pageTitle": "Commercial remodels we've done",
+    "metaTitle": "Commercial Remodels in Washington County | Haggerty Construction",
+    "description": "Shop and office remodels we've finished in Washington County, Utah. See the space and read what changed.",
+    "lede": "Shops and offices we've remodeled in Washington County, including updates between tenants.",
+    "serviceHref": "/services/commercial-remodeling/",
+    "serviceText": "commercial remodeling"
+  },
+  {
+    "slug": "rental-turnover",
+    "label": "Rental turnovers",
+    "pageTitle": "Rental turnovers we've done",
+    "metaTitle": "Rental Turnovers in Washington County | Haggerty Construction",
+    "description": "Turnovers we've finished in Washington County for homes getting ready to rent, list, or welcome the next tenant.",
+    "lede": "Homes we've gotten ready in Washington County, for a next tenant or a listing.",
+    "serviceHref": "/services/rental-turnovers/",
+    "serviceText": "rental turnovers"
   }
 ]

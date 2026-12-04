@@ -208,7 +208,11 @@ theme: 'light'
 </section>
 {% endif %}
 
+{% if sharedProcess == false %}
+{% include "components/turnover-process.html" %}
+{% else %}
 {% include "components/how-it-works.html" %}
+{% endif %}
 
 <!-- ============================================ -->
 <!--                   The work                   -->

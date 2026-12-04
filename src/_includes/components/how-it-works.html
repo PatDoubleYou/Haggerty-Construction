@@ -1,7 +1,8 @@
-{#- The four-step process, shared by the homepage, every service page, and
+{#- The four-step process, shared by the homepage, the service pages, and
     /how-it-works/. The dedicated page sets omitStepIntro (it has its own
     headline) and omitStepFee (it does not repeat the pre-construction
-    percentage). Everywhere else, the percentage stays. -#}
+    percentage). Everywhere else, the percentage stays. Rental turnovers set
+    sharedProcess: false and use turnover-process.html instead. -#}
 <section class="section section-alt" id="how-it-works">
     <div class="container">
         {% if not omitStepIntro %}

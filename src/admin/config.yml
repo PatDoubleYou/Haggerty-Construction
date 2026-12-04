@@ -46,5 +46,5 @@ collections:
       - { label: 'The problem', name: 'problem', widget: 'text', required: false }
       - { label: 'What we did', name: 'whatWeDid', widget: 'text', required: false }
       - { label: 'Before and after', name: 'beforeAfter', widget: 'text', required: false }
-      - { label: 'Tags', name: 'tags', widget: 'list', default: ['project'], hint: 'Include project. Add a room slug from src/_data/projectTypes.json (kitchen, bathroom, whole-home, built-ins, mudroom, outdoor).' }
+      - { label: 'Tags', name: 'tags', widget: 'list', default: ['project'], hint: 'Include project. Add a room slug from src/_data/projectTypes.json (kitchen, bathroom, whole-home, built-ins, mudroom, outdoor, basement, commercial, rental-turnover). A slug with no published story does not get its own page.' }
       - { label: 'Body', name: 'body', widget: 'markdown', required: false }

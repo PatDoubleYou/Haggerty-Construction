@@ -12,12 +12,10 @@
 # Old success page path (was /pages/success/ before it got a permalink)
 /pages/success/  /success/  301
 
-# Niched down to residential remodels (2026-10-01). Neither page earned a
-# click in the prior 3 months of Search Console data.
-/services/commercial-remodeling/  /services/                 301
-/services/commercial-remodeling   /services/                 301
-/services/basement-finishing/     /services/home-remodeling/ 301
-/services/basement-finishing      /services/home-remodeling/ 301
+# Basement finishing and commercial remodeling are live service pages again
+# (src/services/basement-finishing.md, src/services/commercial-remodeling.md).
+# Do not 301 those URLs away. They were redirected on 2026-10-01 and restored
+# when the pages came back.
 
 # Bathroom sub-pages folded into the main bathroom page (2026-10-01). They
 # were old template copy with unverified prices and had ~0 impressions.
