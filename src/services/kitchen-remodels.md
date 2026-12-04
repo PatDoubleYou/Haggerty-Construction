@@ -4,7 +4,7 @@ title: 'Kitchen Remodeling in St. George'
 subtitle: 'Cabinets, counters, appliances, layout. Planned down to the outlet before anyone picks up a hammer.'
 eyebrow: 'Kitchen remodeling &middot; Washington County, Utah'
 tagTitle: 'Kitchen Remodeling in St. George'
-description: 'Kitchen remodeling in St. George. Cabinets, counters, appliances, and the layout, planned before work starts. A full kitchen usually takes 4-8 weeks.'
+description: 'Kitchen remodeling in St. George. New cabinets typically take about two months to arrive. Countertops are measured after the cabinets are in. A refresh that keeps the cabinets is faster.'
 metaTitle: 'Kitchen Remodeling in St. George | Haggerty Construction'
 heroImage: '/assets/images/projects/whole-home-kitchen-pantry-wall.jpg'
 heroImageAlt: 'A finished wall of floor-to-ceiling shaker cabinets around a built-in fridge, from a Haggerty Construction remodel in Washington, Utah'
@@ -14,7 +14,7 @@ summaryPoints:
   - title: "What's included"
     text: "New cabinets and appliances, and often new lights, outlets moved for the new layout, a backsplash, countertops, and paint. Some kitchens also get new flooring, or a wall opened up."
   - title: 'How long it takes'
-    text: 'A focused cabinet or appliance project may take 1-2 weeks. A full kitchen remodel usually runs 4-8 weeks. Cabinets can take six weeks, and that wait is on the schedule before the work starts.'
+    text: 'These are typical times, not a promise. If the job includes new cabinets, they usually take about two months to arrive after we order them. Countertops are measured after the cabinets are installed, and they go in about two weeks after that measurement. A quick refresh that keeps the cabinets you have, such as paint, hardware, a backsplash, lighting, and fixtures, is much faster, because there is no cabinet or countertop wait. The written estimate after a free walkthrough is the real schedule for your kitchen.'
   - title: 'Who runs it'
     text: "Blake walks the kitchen, writes the estimate, and runs the job from start to finish. If you have a question, he's the person you call."
 relatedProjectTags:
@@ -33,7 +33,7 @@ planFor:
   - title: 'Selections and sequencing'
     text: 'Disposal or not, and what size. Where the dishwasher, sink and drain go. Some of that has to be in the concrete at the right point in the schedule, so we settle selections early. The build order depends on them.'
   - title: 'Lead times'
-    text: "Cabinets can take six weeks. We order on a schedule, not the day we notice we need them, so you're not living with a torn-out kitchen while you wait."
+    text: "If the job includes new cabinets, they usually take about two months to arrive after we order them. We order them before the kitchen is torn out, so you are not waiting in a torn-out room. Countertops are measured after the cabinets are installed, and they go in about two weeks after that measurement."
 pricing:
   title: 'What a kitchen costs here.'
   text: "We give you a clear written estimate after a free walkthrough. Kitchens differ a lot, so the estimate lists the work and you can see what you're paying for before you decide anything."
@@ -94,7 +94,7 @@ faqs:
   - question: 'What does a kitchen remodel cost in St. George?'
     answer: 'We give you a clear written estimate after a free walkthrough. It lists the work, so you can see where the money goes before you decide anything.'
   - question: 'How long does a kitchen remodel take?'
-    answer: 'It depends on scope. A cabinet-and-countertop refresh can take a few weeks; a full remodel with layout changes takes longer. Lead times on cabinets and counters matter as much as the work itself, so you get a realistic schedule during pre-construction, before demo.'
+    answer: 'These are typical times, not a promise. If the job includes new cabinets, they usually take about two months to arrive after we order them. Countertops are measured after the cabinets are installed, and they go in about two weeks after that measurement. A quick refresh that keeps the cabinets you have, such as paint, hardware, a backsplash, lighting, and fixtures, is much faster, because there is no cabinet or countertop wait. The written estimate after a free walkthrough is the real schedule for your kitchen.'
   - question: 'Do you build the cabinets yourselves?'
     answer: 'We design them with a trusted local manufacturer who mills the boxes and doors to our specs. We handle the delivery and the installation, so everything fits the rest of your remodel.'
   - question: 'Can you keep my existing layout?'

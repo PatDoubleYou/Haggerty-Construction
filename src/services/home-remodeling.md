@@ -28,11 +28,11 @@ planForImages:
     caption: 'New flooring down and covered while the kitchen goes in.'
 planFor:
   - title: 'The order of operations'
-    text: "Flooring before the cabinets or after? Paint before the countertops get templated or after? On a whole-home job every trade's work depends on another's, so we build the sequence first and the schedule falls out of it."
+    text: "Flooring before the cabinets or after? Paint before the countertops are measured, or after? On a whole-home job every trade's work depends on another's, so we build the sequence first and the schedule falls out of it."
   - title: 'Living in it'
     text: "Most families stay in the house. We plan which rooms go down when, keep a bathroom and a way to make coffee working, and cover everything we're not touching."
   - title: 'Every lead time'
-    text: "Cabinets, countertops, tile, a special-order tub. On a whole-home job there are a dozen of them, and one late delivery can stall three rooms. They all go on the schedule before we start."
+    text: "New cabinets usually take about two months to arrive after we order them. Countertops are measured after the cabinets are installed, and they go in about two weeks after that measurement. Tile and a special-order tub have their own wait, and one late delivery can stall three rooms. Those waits go on the schedule before we start."
   - title: 'Selections before demo'
     text: "Every finish for every room, picked and written down. You can still change your mind later. You'll just see what it does to the budget and the schedule first."
   - title: 'The surprises'
@@ -103,7 +103,7 @@ faqs:
   - question: 'Can I stay in my home during the remodel?'
     answer: "Most families do. We plan which rooms go down when, keep a bathroom working, and cover everything we're not touching. If it's a full gut, we'll tell you up front that moving out for a stretch makes sense."
   - question: 'How long does a whole-home remodel take?'
-    answer: "It depends on scope, but a kitchen plus a couple of bathrooms usually runs a few months. Lead times on cabinets and counters drive the schedule as much as the work does, which is why they get planned before demo. You get a realistic schedule during pre-construction."
+    answer: "These are typical times, not a promise. When the job includes new cabinets, they usually take about two months to arrive after we order them. Countertops are measured after the cabinets are installed, and they go in about two weeks after that measurement. Bathrooms add a wait for tile, a tub, or fixtures that have to be ordered. A refresh that keeps the cabinets is much faster. The written estimate after a free walkthrough is the real schedule."
   - question: 'What if I only want to remodel one room?'
     answer: "That's fine. A single bathroom is a great place to start. This page is for people doing a few rooms at once, where one plan and one schedule matter most."
   - question: 'How do I know if I need a full remodel or just updates?'

@@ -62,7 +62,7 @@ capabilities:
     text: 'Fixtures, recessed lights and exhaust fans.'
 faqs:
   - question: 'How long does a bathroom remodel take?'
-    answer: 'A guest bath refresh with a new vanity, fixtures and paint typically takes 1-2 weeks. A full primary bathroom with custom tile and layout changes runs 3-6 weeks. You get a realistic schedule during pre-construction, before we start.'
+    answer: 'These are typical stages, not a promise. A refresh that keeps the layout, such as paint, hardware, lighting, and fixtures, is much faster, because nothing has to be ordered and waited on. A custom bathroom waits on the tile, tub, or fixtures after they are ordered, and on what we find behind the wall. The written estimate after a free walkthrough is the real schedule.'
   - question: 'What does a bathroom remodel cost in St. George?'
     answer: 'We give you a clear written estimate after a free walkthrough. It lists the work, so you can see where the money goes.'
   - question: 'How are you different from the one-day bathroom companies?'
