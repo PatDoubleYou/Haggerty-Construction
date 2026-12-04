@@ -40,5 +40,5 @@ collections:
       - { label: 'Hero Image', name: 'heroImage', widget: 'image' }
       - { label: 'Hero Image Alt', name: 'heroImageAlt', widget: 'string' }
       - { label: 'Summary', name: 'summary', widget: 'text', hint: 'Short description shown on the gallery card.' }
-      - { label: 'Tags', name: 'tags', widget: 'list', default: ['project'] }
+      - { label: 'Tags', name: 'tags', widget: 'list', default: ['project'], hint: 'Include project. Add a room slug from src/_data/projectTypes.json (kitchen, bathroom, whole-home, built-ins, mudroom, outdoor). Set draft to true to keep a story off the public index.' }
       - { label: 'Body', name: 'body', widget: 'markdown' }

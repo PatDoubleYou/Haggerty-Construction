@@ -20,7 +20,8 @@ photos:
     caption: Straight grain, no gaps, and drawers deep enough for the stuff that never gets put away.
 tags:
   - project
-  - cabinetry
+  - mudroom
+  - built-ins
 ---
 
 A mudroom gets abused. Wet boots, backpacks, hockey bags, the dog. So the wood matters more here than almost anywhere else in the house.

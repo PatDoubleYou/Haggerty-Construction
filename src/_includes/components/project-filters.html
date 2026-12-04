@@ -1,0 +1,14 @@
+{# currentType: slug of the active room, or empty on the all-projects page. #}
+<h2 class="visually-hidden" id="project-filter-label">Filter by room</h2>
+<nav class="project-filters" aria-labelledby="project-filter-label">
+    <ul>
+        <li>
+            <a href="/projects/" data-filter=""{% if not currentType %} aria-current="page"{% endif %}>All</a>
+        </li>
+        {% for type in collections.projectTypePages %}
+        <li>
+            <a href="/projects/{{ type.slug }}/" data-filter="{{ type.slug }}"{% if currentType == type.slug %} aria-current="page"{% endif %}>{{ type.label }}</a>
+        </li>
+        {% endfor %}
+    </ul>
+</nav>

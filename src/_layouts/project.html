@@ -5,19 +5,21 @@ eleventyComputed:
     description: '{{ summary }}'
     metaTitle: '{{ title }} | Haggerty Construction'
     tagTitle: '{{ title }}'
-    permalink: '/projects/{{ projectSlug | default: title | slug }}/index.html'
+    permalink: "{% if draft %}false{% else %}/projects/{{ projectSlug | default: title | slug }}/index.html{% endif %}"
 ---
 {#-
   A project write-up. Front matter it reads:
 
-    title, subtitle, summary   headline, the line under it, the gallery-card blurb
-    projectSlug                keeps the URL stable if the title changes
-    heroImage(Alt)             a /assets/images/... path
-    eyebrow                    small line above the headline
-    when                       plain text, e.g. 'Spring 2021' (date is only used for sorting)
+    title, summary, date       headline, the one-line card blurb, sort order
+    heroImage(Alt)             lead image, a /assets/images/... path
+    tags                       room slugs from src/_data/projectTypes.json
+    draft                      true hides the story from the site
+    subtitle, projectSlug      line under the headline, stable URL segment
+    eyebrow, when              small line above the headline; plain text like 'Spring 2021'
     facts[]                    { label, value }  the short list beside the story
-    photos[]                   { src, alt, caption }
+    photos[]                   optional { src, alt, caption }
     content                    the markdown body: the story, in our words
+  The public index is documented in OPERATIONS.md under "Project stories".
 -#}
 
 <section class="hero-section hero-home hero-short">
@@ -45,7 +47,7 @@ eleventyComputed:
                 <meta itemprop="position" content="1" />
             </li>
             <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a href="/gallery/" itemprop="item"><span itemprop="name">Gallery</span></a>
+                <a href="/projects/" itemprop="item"><span itemprop="name">Projects</span></a>
                 <meta itemprop="position" content="2" />
             </li>
             <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
@@ -95,7 +97,11 @@ eleventyComputed:
             </div>
             {% endeach %}
         </div>
-        <p class="mt-4 mb-0"><a href="/gallery/" class="text-link">Back to the gallery &rarr;</a></p>
+        <p class="mt-4 mb-0">
+            <a href="/projects/" class="text-link">All projects &rarr;</a>
+            <span class="text-muted mx-2" aria-hidden="true">&middot;</span>
+            <a href="/gallery/" class="text-link">Back to the gallery &rarr;</a>
+        </p>
     </div>
 </section>
 {% endif %}
