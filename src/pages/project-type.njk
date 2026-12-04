@@ -37,22 +37,19 @@ eleventyComputed:
 
 <nav class="breadcrumb-nav" aria-label="Breadcrumb">
     <div class="container">
-        <ol class="breadcrumb-trail" itemscope itemtype="https://schema.org/BreadcrumbList">
-            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a href="/" itemprop="item"><span itemprop="name">Home</span></a>
-                <meta itemprop="position" content="1" />
-            </li>
-            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a href="/projects/" itemprop="item"><span itemprop="name">Projects</span></a>
-                <meta itemprop="position" content="2" />
-            </li>
-            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
-                <span itemprop="name">{{ projectType.label }}</span>
-                <meta itemprop="position" content="3" />
-            </li>
+        <ol class="breadcrumb-trail">
+            <li><a href="/">Home</a></li>
+            <li><a href="/projects/">Projects</a></li>
+            <li aria-current="page">{{ projectType.label }}</li>
         </ol>
     </div>
 </nav>
+{% set crumbs = [
+    { name: "Home", url: "/" },
+    { name: "Projects", url: "/projects/" },
+    { name: projectType.label, url: page.url }
+] %}
+{% include "components/breadcrumb-json.html" %}
 
 <section class="section" id="projects">
     <div class="container">

@@ -1,0 +1,26 @@
+{# Slim phone bar for small screens. CSS hides it on desktop. The script hides it
+   while the estimate form is on screen so it does not cover the submit button. #}
+<nav class="sticky-cta-bar" aria-label="Call or request a free estimate">
+    <a class="sticky-cta-call" href="tel:+14354141974">
+        <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+        <span>Call</span>
+        <span class="visually-hidden"> {{ client.phoneFormatted }}</span>
+    </a>
+    <a class="sticky-cta-estimate" href="{% include 'components/estimate-href.njk' %}">Free estimate</a>
+</nav>
+<script>
+(function () {
+    var bar = document.querySelector('.sticky-cta-bar');
+    var form = document.getElementById('contact');
+    if (!bar || !form || !('IntersectionObserver' in window)) return;
+
+    // Hide for the whole form, including the submit button, not just the heading.
+    var observer = new IntersectionObserver(function (entries) {
+        var onForm = entries.some(function (entry) { return entry.isIntersecting; });
+        bar.classList.toggle('is-hidden', onForm);
+        if (onForm) bar.setAttribute('aria-hidden', 'true');
+        else bar.removeAttribute('aria-hidden');
+    }, { threshold: 0 });
+    observer.observe(form);
+})();
+</script>

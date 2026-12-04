@@ -1,0 +1,4 @@
+{#- Site-relative link to the estimate form. Pages that include the form use #contact; every other page goes to the form on the homepage.
+   page.url is not a string on unpublished pages (permalink: false), so guard the `in` test. -#}
+{%- set path = page.url if page.url is string else '' -%}
+{%- if path == '/' or path == '/about/' or path == '/gallery/' or '/services/' in path or '/projects/' in path -%}#contact{%- else -%}/#contact{%- endif -%}

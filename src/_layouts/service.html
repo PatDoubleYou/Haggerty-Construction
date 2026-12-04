@@ -53,28 +53,32 @@ theme: 'light'
 
 <nav class="breadcrumb-nav" aria-label="Breadcrumb">
     <div class="container">
-        <ol class="breadcrumb-trail" itemscope itemtype="https://schema.org/BreadcrumbList">
-            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a href="/" itemprop="item"><span itemprop="name">Home</span></a>
-                <meta itemprop="position" content="1" />
-            </li>
-            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a href="/services/" itemprop="item"><span itemprop="name">Services</span></a>
-                <meta itemprop="position" content="2" />
-            </li>
+        <ol class="breadcrumb-trail">
+            <li><a href="/">Home</a></li>
+            <li><a href="/services/">Services</a></li>
             {% if parentService %}
-            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a href="{{ parentService.url }}" itemprop="item"><span itemprop="name">{{ parentService.title }}</span></a>
-                <meta itemprop="position" content="3" />
-            </li>
+            <li><a href="{{ parentService.url }}">{{ parentService.title }}</a></li>
             {% endif %}
-            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
-                <span itemprop="name">{{ title }}</span>
-                <meta itemprop="position" content="{{ 4 if parentService else 3 }}" />
-            </li>
+            <li aria-current="page">{{ title }}</li>
         </ol>
     </div>
 </nav>
+{% if parentService %}
+{% set crumbs = [
+    { name: "Home", url: "/" },
+    { name: "Services", url: "/services/" },
+    { name: parentService.title, url: parentService.url },
+    { name: title, url: page.url }
+] %}
+{% include "components/breadcrumb-json.html" %}
+{% else %}
+{% set crumbs = [
+    { name: "Home", url: "/" },
+    { name: "Services", url: "/services/" },
+    { name: title, url: page.url }
+] %}
+{% include "components/breadcrumb-json.html" %}
+{% endif %}
 
 <!-- ============================================ -->
 <!--              The page's story                -->
@@ -412,13 +416,6 @@ theme: 'light'
     </div>
 </section>
 
-<div class="sticky-cta-bar d-lg-none" aria-label="Quick contact options">
-    <a href="tel:+14354141974" class="sticky-cta-call" id="sticky-cta-phone">
-        <i class="bi bi-telephone-fill me-2" aria-hidden="true"></i>Call
-    </a>
-    <a href="#contact" class="sticky-cta-estimate">Free estimate</a>
-</div>
-
 {% if serviceType %}
 <script type="application/ld+json">
 {
@@ -426,17 +423,7 @@ theme: 'light'
   "@type": "Service",
   "name": {{ serviceType | dump | safe }},
   "description": {{ description | dump | safe }},
-  "provider": {
-    "@type": "GeneralContractor",
-    "name": "Haggerty Construction",
-    "telephone": "+1-435-414-1974",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "St. George",
-      "addressRegion": "UT",
-      "postalCode": "84770"
-    }
-  },
+  "provider": { "@id": "https://{{ client.domain }}/#business" },
   "areaServed": {
     "@type": "AdministrativeArea",
     "name": "Washington County, Utah"

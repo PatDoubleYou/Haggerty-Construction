@@ -51,6 +51,15 @@ services:
     </div>
 </section>
 
+<nav class="breadcrumb-nav" aria-label="Breadcrumb">
+    <div class="container">
+        <ol class="breadcrumb-trail">
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">Services</li>
+        </ol>
+    </div>
+</nav>
+
 <section class="section">
     <div class="container">
         <div class="row g-4">
@@ -92,9 +101,8 @@ services:
     </div>
 </section>
 
-<div class="sticky-cta-bar d-lg-none" aria-label="Quick contact options">
-    <a href="tel:+14354141974" class="sticky-cta-call" id="sticky-cta-phone">
-        <i class="bi bi-telephone-fill me-2" aria-hidden="true"></i>Call
-    </a>
-    <a href="#contact" class="sticky-cta-estimate">Free estimate</a>
-</div>
+{% set crumbs = [
+    { name: "Home", url: "/" },
+    { name: "Services", url: "/services/" }
+] %}
+{% include "components/breadcrumb-json.html" %}

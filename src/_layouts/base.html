@@ -4,13 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <!--Swap our for actual link-->
     <link rel="canonical" href="https://{{ client.domain }}{{ page.url }}">
 
     <meta name="description" content="{{ description }}">
-
+    {% if noindex %}
+    <meta name="robots" content="noindex">
+    {% endif %}
 
     <!--Social Media Display-->
     <meta property="og:title" content="{{ metaTitle }}" />
@@ -85,18 +87,17 @@
         }
     </script>
 
-    <!-- Track tel: link clicks as GA4 events -->
+    <!-- One listener for every tel: and mailto: link. See OPERATIONS.md. -->
     <script defer>
-        document.addEventListener('click', function(e) {
-            var link = e.target.closest('a[href^="tel:"]');
-            if (link) {
-                gtag('event', 'phone_call_click', {
-                    'event_category': 'engagement',
-                    'event_label': link.id || link.textContent.trim(),
-                    'link_url': link.href,
-                    'page_location': window.location.pathname
-                });
-            }
+        document.addEventListener('click', function (e) {
+            var link = e.target && e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+            if (!link || typeof gtag !== 'function') return;
+            var href = (link.getAttribute('href') || '').toLowerCase();
+            gtag('event', 'contact_click', {
+                method: href.indexOf('mailto:') === 0 ? 'email' : 'phone',
+                page_location: window.location.href,
+                transport_type: 'beacon'
+            });
         });
     </script>
 
@@ -121,38 +122,51 @@
         })();
     </script>
 
-    <!-- Schema.org Structured Data -->
+    <!-- One business entity for the whole site. No street address and no review markup.
+         Hours are omitted because the site does not publish them. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "GeneralContractor",
-      "name": "{{ client.name }}",
-      "url": "https://{{ client.domain }}",
+      "@type": ["HomeAndConstructionBusiness", "GeneralContractor"],
+      "@id": "https://{{ client.domain }}/#business",
+      "name": {{ client.name | dump | safe }},
+      "url": "https://{{ client.domain }}/",
+      "telephone": {{ client.phoneFormatted | dump | safe }},
+      "email": {{ client.email | dump | safe }},
       "logo": "https://{{ client.domain }}/assets/images/FullName500pxDarkBlue.png",
       "image": "https://{{ client.domain }}/images/social.jpg",
-      "description": "{{ description }}",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "{{ client.address.city }}",
-        "addressRegion": "UT",
-        "postalCode": "{{ client.address.postcode }}",
-        "addressCountry": "US"
+      "description": "Custom home remodels in Washington County, Utah: kitchens, bathrooms, whole-home remodels and custom cabinetry, planned before demo.",
+      "foundingDate": "2021-04",
+      "founder": {
+        "@type": "Person",
+        "name": "William Haggerty",
+        "jobTitle": "Founder"
       },
-      "telephone": "{{ client.phone }}",
-      "email": "{{ client.email }}",
-      "priceRange": "$$",
+      "slogan": "The smoothest remodel in St. George.",
+      "knowsAbout": ["Kitchen Remodeling", "Bathroom Remodeling", "Whole-Home Remodeling", "Custom Cabinetry"],
       "areaServed": [
-        { "@type": "City", "name": "St. George" },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Washington County, Utah"
+        },
+        {
+          "@type": "City",
+          "name": "St. George",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Washington County, Utah"
+          }
+        },
         { "@type": "City", "name": "Washington" },
         { "@type": "City", "name": "Hurricane" },
         { "@type": "City", "name": "Ivins" },
         { "@type": "City", "name": "Santa Clara" },
         { "@type": "City", "name": "LaVerkin" },
         { "@type": "City", "name": "Leeds" },
-        { "@type": "City", "name": "Toquerville" },
-        { "@type": "AdministrativeArea", "name": "Washington County, Utah" }
+        { "@type": "City", "name": "Toquerville" }
       ],
       "sameAs": [
+        "https://g.page/r/CQp_Xl6bZPOoEBE",
         "https://www.facebook.com/HaggertyUtah/",
         "https://www.instagram.com/haggerty.construction/"
       ],
@@ -177,6 +191,7 @@
     {% include "header.html" %}
     <main id="main">{{ content | safe }}</main>
     {% include "footer.html" %}
+    {% include "components/call-bar.html" %}
 
     <script src="/assets/js/bootstrap.bundle.min.js" defer></script>
 
