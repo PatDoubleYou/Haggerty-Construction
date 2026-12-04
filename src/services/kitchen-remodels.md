@@ -36,7 +36,7 @@ planFor:
     text: "Cabinets can take six weeks. We order on a schedule, not the day we notice we need them, so you're not living with a torn-out kitchen while you wait."
 pricing:
   title: 'What a kitchen costs here.'
-  text: "A solid, middle-of-the-road kitchen remodel usually lands around $50,000, and it's easy to reach $100,000 or more. In higher-end homes you can spend that much on cabinets or appliances alone. The range is wide because kitchens are that different. Your free estimate gives you the real number for yours."
+  text: "We give you a clear written estimate after a free walkthrough. Kitchens differ a lot, so the estimate lists the work and you can see what you're paying for before you decide anything."
 feature:
   title: 'A kitchen, start to finish.'
   text: "From our most recent whole-home remodel, which took in the kitchen, the laundry room and two bathrooms. Cabinets to the ceiling, the fridge built into a full wall of pantry storage, a coffee bar with open shelves, and a farmhouse sink. One we're proud of."
@@ -92,7 +92,7 @@ galleryImages:
     alt: 'New kitchen cabinets being installed on site by Haggerty Construction'
 faqs:
   - question: 'What does a kitchen remodel cost in St. George?'
-    answer: 'A middle-of-the-road kitchen remodel usually runs around $50,000, and many reach $100,000 or more depending on cabinets, appliances and layout changes. Your free estimate is line-item, so you see where the money goes before deciding anything.'
+    answer: 'We give you a clear written estimate after a free walkthrough. It lists the work, so you can see where the money goes before you decide anything.'
   - question: 'How long does a kitchen remodel take?'
     answer: 'It depends on scope. A cabinet-and-countertop refresh can take a few weeks; a full remodel with layout changes takes longer. Lead times on cabinets and counters matter as much as the work itself, so you get a realistic schedule during pre-construction, before demo.'
   - question: 'Do you build the cabinets yourselves?'

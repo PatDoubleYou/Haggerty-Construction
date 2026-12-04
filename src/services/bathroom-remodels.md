@@ -61,11 +61,10 @@ capabilities:
   - title: 'Lighting and ventilation'
     text: 'Fixtures, recessed lights and exhaust fans.'
 faqs:
-  # Timeline and cost answers carried over from the old page; Blake to confirm.
   - question: 'How long does a bathroom remodel take?'
     answer: 'A guest bath refresh with a new vanity, fixtures and paint typically takes 1-2 weeks. A full primary bathroom with custom tile and layout changes runs 3-6 weeks. You get a realistic schedule during pre-construction, before we start.'
   - question: 'What does a bathroom remodel cost in St. George?'
-    answer: 'A guest bath refresh typically runs $8,000-$15,000. A full primary bathroom with custom tile and fixtures ranges from $20,000-$45,000 depending on materials and scope. Your free estimate is line-item, so you see where the money goes.'
+    answer: 'We give you a clear written estimate after a free walkthrough. It lists the work, so you can see where the money goes.'
   - question: 'How are you different from the one-day bathroom companies?'
     answer: 'If you just want a liner dropped over your old tub, those companies can do it fast. If you want anything custom (real tile, a new layout, a walk-in shower) that is our kind of job. We also plan for what is behind the wall, like water damage and mold, before we open it.'
   - question: 'Do I need to move out during the remodel?'

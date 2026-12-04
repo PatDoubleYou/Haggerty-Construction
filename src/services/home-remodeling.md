@@ -55,7 +55,7 @@ feature:
       caption: 'Uppers going in.'
 pricing:
   title: 'What a whole-home remodel costs here.'
-  text: "It adds up room by room. A solid, middle-of-the-road kitchen usually lands around $50,000 and can pass $100,000. A full primary bath with custom tile runs $20,000 to $45,000, and a guest bath refresh $8,000 to $15,000. Put a kitchen and two baths together and most whole-home remodels land well into six figures. Your free estimate is line-item, so you see where every dollar goes before you decide anything."
+  text: "We give you a clear written estimate after a free walkthrough. It adds up room by room and lists the work, so you can see where the money goes before you decide anything."
 capabilitiesTitle: 'What it can include.'
 capabilities:
   - title: 'The kitchen'
