@@ -42,8 +42,9 @@ silently, which is the dangerous kind.
    is how you get a loop.
 
 3. **`/success/` must exist.** It is the `action` target of the contact form
-   and the only place conversion events fire. If it 404s, leads still reach the
-   Netlify forms inbox but you are flying blind on where they came from.
+   and the only place the estimate form fires `generate_lead`. If it 404s,
+   leads still reach the Netlify forms inbox but you are flying blind on
+   where they came from.
 
 ## The checks
 
@@ -64,7 +65,11 @@ and fall back to the smallest image), `/contact` and `/contact-us` missing
 their 301 to the homepage estimate form (`/#contact`), a redirect onto an
 anchor that is not on the destination page, sitemap `lastmod` values that are
 not the page's last edit, and a project room page with fewer than two stories
-that is indexable or listed in the sitemap.
+that is indexable or listed in the sitemap. It also checks that every page has
+one title, one meta description, and one H1, that JSON-LD parses, that the
+business schema does not include a street address or review markup, that
+service and project pages have a breadcrumb list, and that `/success/` fires
+`generate_lead` once and not the old form events.
 
 `npm run smoke` (`scripts/smoke.mjs`) is the one that would have caught the
 July outage. The bug existed only in the interaction between this repo and a
@@ -97,6 +102,23 @@ switched off with `permalink: false`, and layouts or stylesheets only they use
 (the blog's `blog-post.html` and `blog.css`; `reviews.css`; `projects.css`),
 are skipped. Switch one back on, or add a blog post, and its stylesheet has to
 pass, so it gets moved onto the tokens at the moment it goes live.
+
+## Analytics events
+
+Mark these as key events in GA4 (Admin → Data display → Events → Mark as key event). Do not also mark the old names. Those were removed because they counted the same lead twice, or only some of the links.
+
+| Event | When it fires | Parameters |
+| --- | --- | --- |
+| `generate_lead` | Once, on `/success/`, after someone submits the estimate form. A reload or the back button does not fire it again. It does not also fire when they press the button. | `page_location` is the full thank-you URL. `form_id` is `request-quote`. |
+| `contact_click` | Once per tap on any `tel:` or `mailto:` link. One listener in the base layout covers the header, footer, call bar, and the form. | `method` is `phone` or `email`. `page_location` is the full URL of the page they were on. |
+
+`form_field_complete` still fires as someone moves through the estimate form. It sends the field name and the step number only, never what they typed. It shows where people drop off. Do not mark it as a key event.
+
+`lead_magnet_submit` still fires on `/plan-sent/` when someone asks for the example plan. That is a different form. It is not `generate_lead`.
+
+Removed: `form_submit`, `form_submission`, and `phone_call_click`. The Google Ads tag still loads on the first view of `/success/`. Point that conversion at `generate_lead`, not at `form_submit`.
+
+The estimate form keeps Netlify's built-in spam filter on, plus the honeypot (`netlify-honeypot="website"`). Do not add a captcha.
 
 ## Recommended, not yet done
 
