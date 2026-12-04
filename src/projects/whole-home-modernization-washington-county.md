@@ -5,6 +5,8 @@ projectSlug: whole-home-modernization-washington-county
 eyebrow: Whole-home remodel &middot; Washington County, Utah
 date: 2026-08-15
 when: Summer 2026
+draft: false
+templateEngineOverride: njk,md
 heroImage: /assets/images/projects/modernization-kitchen-wide.jpg
 heroImageAlt: Remodeled kitchen with pewter-gray shaker cabinets to the ceiling, a dark walnut island with a white top, glass-front upper cabinets and a farmhouse sink
 summary: A new kitchen island, two baths and the laundry in Washington County, with the selections settled before any work started.
@@ -12,9 +14,9 @@ facts:
   - label: What
     value: Kitchen, primary bath, guest bath and laundry
   - label: Kitchen
-    value: New island, pewter-gray shaker to the ceiling, walnut island, farmhouse sink
+    value: New island, pewter-gray shaker to the ceiling, walnut island, farmhouse sink, and a coffee bar
   - label: Baths
-    value: Freestanding tub and a curbless shower; guest bath in patterned tile
+    value: Freestanding tub, curbless shower, and a walnut vanity with two sinks; guest bath in patterned tile
   - label: Planned
     value: A paid planning phase in spring 2026, so the selections were settled before any work started
 photos:
@@ -62,13 +64,30 @@ tags:
   - project
   - kitchen
   - bathroom
+  - whole-home
 ---
 
 Planning started in the spring of 2026, as a paid planning phase. Cabinets, counters, tile, fixtures and the layout changes were all chosen before we opened a wall. By the time demolition started, the house had a plan. It was finished that summer.
 
 The kitchen changed shape. A new island went in, and the fridge cabinets got deeper so the refrigerator sits in the row of cabinets instead of sticking out past them. The wall cabinets are a pewter-gray modern shaker, up to the ceiling, with glass-front upper cabinets over the counters. The island is dark walnut, with a white top and a thick, folded edge. The counters along the walls are black, with a soft, textured matte finish. A farmhouse sink, a pro range and an open-shelf pantry wall finish the room.
 
-The primary bath got a freestanding tub and a curbless (no-step) walk-in shower, in large sand-tone tile. The vanity is walnut. Glass-block windows let the light in without opening the room to the yard.
+The open shelves are the coffee bar. They sit on a wall of narrow vertical boards, with a dark counter and cabinets below, right beside the tall pantry cabinets and the fridge.
+
+<figure class="my-4">
+<div class="photo-frame">
+{% image '/assets/images/projects/whole-home-kitchen-coffee-bar.jpg', 'Open shelves on a wall of narrow vertical boards, with a dark counter below and pewter-gray cabinets beside a built-in fridge', 'd-block', 'lazy', '(min-width: 992px) 700px, 100vw', 'img-fluid w-100' %}
+</div>
+<figcaption class="photo-caption">The coffee bar, at the end of the pantry wall.</figcaption>
+</figure>
+
+The primary bath got a freestanding tub and a curbless (no-step) walk-in shower, in large sand-tone tile. The vanity is walnut, with two sinks, and it sits beside the tub. Glass-block windows let the light in without opening the room to the yard.
+
+<figure class="my-4">
+<div class="photo-frame">
+{% image '/assets/images/projects/primary-bath-tub-and-vanity.jpg', 'A freestanding tub beside a walnut vanity with two sinks, window shades, a glass-block window, and a glass shower', 'd-block', 'lazy', '(min-width: 992px) 700px, 100vw', 'img-fluid w-100' %}
+</div>
+<figcaption class="photo-caption">The tub and the walnut vanity, side by side.</figcaption>
+</figure>
 
 The guest bath takes the same walnut and a black textured top. The shower goes its own way: terracotta patterned wall tile, and small black mosaic tile on the shower floor.
 
