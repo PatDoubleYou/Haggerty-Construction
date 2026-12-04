@@ -65,4 +65,4 @@ After: "The wall cabinets are a pewter-gray modern shaker, up to the ceiling, wi
 - Prices
 - A vendor or brand name, unless the owner has said yes
 
-Publish a client's project only after the owner confirms the client gave permission.
+Publish a client's project only after the owner confirms the client gave permission. How a story gets onto the site is in OPERATIONS.md under Project stories.

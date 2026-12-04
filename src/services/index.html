@@ -40,7 +40,7 @@ services:
     text: 'Shops, offices, and the update between tenants, planned around the day you need to open.'
   - title: 'Rental Turnovers'
     url: '/services/rental-turnovers/'
-    text: 'Paint, flooring, repairs and cleanup between tenants, for landlords and property managers.'
+    text: 'Paint, flooring, repairs and cleanup, so a home is ready to rent or to list.'
 ---
 
 <section class="hero-section hero-home hero-short">
@@ -64,6 +64,7 @@ services:
 {% set crumbs = [{ href: "/", name: "Home" }] %}
 {% set current = "Services" %}
 {% include "components/breadcrumbs.html" %}
+{% include "components/breadcrumb-json.html" %}
 
 <section class="section">
     <div class="container">
@@ -115,10 +116,3 @@ services:
         {% include "contact-form.html" %}
     </div>
 </section>
-
-<div class="sticky-cta-bar d-lg-none" aria-label="Quick contact options">
-    <a href="tel:+14354141974" class="sticky-cta-call" id="sticky-cta-phone">
-        <i class="bi bi-telephone-fill me-2" aria-hidden="true"></i>Call
-    </a>
-    <a href="#contact" class="sticky-cta-estimate">Free estimate</a>
-</div>

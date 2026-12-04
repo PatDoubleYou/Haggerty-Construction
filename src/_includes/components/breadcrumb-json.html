@@ -1,0 +1,23 @@
+{# Same crumbs and current as components/breadcrumbs.html. Emits one BreadcrumbList. #}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {% for crumb in crumbs %}
+    {
+      "@type": "ListItem",
+      "position": {{ loop.index }},
+      "name": {{ crumb.name | dump | safe }},
+      "item": "https://{{ client.domain }}{{ crumb.href }}"
+    },
+    {% endfor %}
+    {
+      "@type": "ListItem",
+      "position": {{ (crumbs | length) + 1 }},
+      "name": {{ current | dump | safe }},
+      "item": "https://{{ client.domain }}{{ page.url }}"
+    }
+  ]
+}
+</script>

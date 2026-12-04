@@ -60,6 +60,7 @@ theme: 'light'
 {% set crumbs = serviceCrumbs %}
 {% set current = title %}
 {% include "components/breadcrumbs.html" %}
+{% include "components/breadcrumb-json.html" %}
 
 {% if summaryPoints %}
 <section class="section section-alt">
@@ -207,7 +208,11 @@ theme: 'light'
 </section>
 {% endif %}
 
+{% if sharedProcess == false %}
+{% include "components/turnover-process.html" %}
+{% else %}
 {% include "components/how-it-works.html" %}
+{% endif %}
 
 <!-- ============================================ -->
 <!--                   The work                   -->
@@ -438,13 +443,6 @@ theme: 'light'
     </div>
 </section>
 
-<div class="sticky-cta-bar d-lg-none" aria-label="Quick contact options">
-    <a href="tel:+14354141974" class="sticky-cta-call" id="sticky-cta-phone">
-        <i class="bi bi-telephone-fill me-2" aria-hidden="true"></i>Call
-    </a>
-    <a href="#contact" class="sticky-cta-estimate">Free estimate</a>
-</div>
-
 {% if serviceType %}
 <script type="application/ld+json">
 {
@@ -452,17 +450,7 @@ theme: 'light'
   "@type": "Service",
   "name": {{ serviceType | dump | safe }},
   "description": {{ description | dump | safe }},
-  "provider": {
-    "@type": "GeneralContractor",
-    "name": "Haggerty Construction",
-    "telephone": "+1-435-414-1974",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "St. George",
-      "addressRegion": "UT",
-      "postalCode": "84770"
-    }
-  },
+  "provider": { "@id": "https://{{ client.domain }}/#business" },
   "areaServed": {
     "@type": "AdministrativeArea",
     "name": "Washington County, Utah"

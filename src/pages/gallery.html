@@ -1,7 +1,7 @@
 ---
 layout: 'base.html'
 theme: 'light'
-description: 'Kitchens, bathrooms, built-ins and whole-home remodels by Haggerty Construction around St. George, Utah. Finished rooms and the work in progress, mostly our own photos from the job.'
+description: 'Kitchens, bathrooms, built-ins and whole-home remodels by Haggerty Construction in Washington County, Utah. Finished rooms and the work in progress, mostly our own photos from the job.'
 metaTitle: 'Remodeling Gallery, St. George, UT | Haggerty Construction'
 tagTitle: 'Gallery'
 preloadImg: ''
@@ -14,31 +14,37 @@ eleventyNavigation:
 # matching `category`.
 groups:
   - key: kitchens
+    type: kitchen
+    stories: kitchen
     eyebrow: Kitchens
     title: 'Kitchens.'
     text: 'Cabinets to the ceiling, islands, pantry walls, and the days in between.'
   - key: bathrooms
+    type: bathroom
+    stories: bathroom
     eyebrow: Bathrooms
     title: 'Bathrooms.'
     text: 'Tile showers, freestanding tubs, and the waterproofing you never see once it is done.'
   - key: built-ins
+    type: built-ins
+    stories: built-in
     eyebrow: Built-ins
     title: 'Built-ins and cabinetry.'
     text: 'Bookcases, offices, mudrooms, a garage. Where we started.'
   - key: on-the-job
     eyebrow: On the job
     title: 'On the job.'
-    text: 'Floors covered, walls opened, and the rink. The part most people never see.'
+    text: 'Floors covered, walls opened, and the part most people never see.'
 ---
 
 <section class="hero-section hero-home hero-short">
-    {% image '/assets/images/gallery/Living Room.jpg', 'Green living room cabinets around a tile fireplace with wood floating shelves, built by Haggerty Construction', 'hero-bg', 'eager', '100vw' %}
+    {% image '/assets/images/gallery/living-room.jpg', 'Green living room cabinets around a tile fireplace, with wood shelves', 'hero-bg', 'eager', '100vw' %}
     <div class="container position-on-top">
         <div class="row">
             <div class="col-lg-9 col-xl-8">
                 <span class="eyebrow">Gallery &middot; Washington County, Utah</span>
                 <h1 class="hero-title">The work.</h1>
-                <p class="hero-body">Kitchens, bathrooms, built-ins and whole homes around St. George. Mostly our own phone photos, taken on the job, so you see it the way we do.</p>
+                <p class="hero-body">Kitchens, bathrooms, built-ins and whole homes around Washington County. Mostly our own phone photos, taken on the job, so you see it the way we do.</p>
                 <div class="hero-actions">
                     <a href="#contact" class="btn btn-primary">Get your free estimate</a>
                     <a href="tel:+14354141974" class="hero-phone" id="hero-phone-call">or call (435) 414-1974</a>
@@ -87,15 +93,26 @@ groups:
                 <span class="eyebrow">{{ group.eyebrow }}</span>
                 <h2 class="mb-2">{{ group.title }}</h2>
                 <p class="lede mb-0">{{ group.text }}</p>
+                {% if group.type %}
+                {% set tagged = collections.projects | projectsWithTag(group.type) %}
+                {% if tagged | length == 1 %}
+                <p class="mt-3 mb-0"><a href="{{ tagged[0].url }}" class="text-link">Read the story &rarr;</a></p>
+                {% elif tagged | length > 1 %}
+                <p class="mt-3 mb-0"><a href="/projects/{{ group.type }}/" class="text-link">See the {{ group.stories }} stories &rarr;</a></p>
+                {% endif %}
+                {% endif %}
             </div>
         </div>
         <div class="row g-3">
             {% asyncEach item in gallery %}
             {% if item.category == group.key %}
             <div class="col-6 col-md-4">
-                <div class="gallery-tile photo-frame">
-                    {% image item.path, item.alt, "gallery-img", "lazy", "(min-width: 768px) 33vw, 50vw" %}
-                </div>
+                <figure class="mb-0">
+                    <div class="gallery-tile photo-frame">
+                        {% image item.path, item.alt, "gallery-img", "lazy", "(min-width: 768px) 33vw, 50vw" %}
+                    </div>
+                    {% if item.caption %}<figcaption class="photo-caption">{{ item.caption }}</figcaption>{% endif %}
+                </figure>
             </div>
             {% endif %}
             {% endeach %}
@@ -121,10 +138,3 @@ groups:
         {% include "contact-form.html" %}
     </div>
 </section>
-
-<div class="sticky-cta-bar d-lg-none" aria-label="Quick contact options">
-    <a href="tel:+14354141974" class="sticky-cta-call" id="sticky-cta-phone">
-        <i class="bi bi-telephone-fill me-2" aria-hidden="true"></i>Call
-    </a>
-    <a href="#contact" class="sticky-cta-estimate">Free estimate</a>
-</div>

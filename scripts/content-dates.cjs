@@ -150,7 +150,8 @@ function latest(dates) {
   return dates.filter(Boolean).sort().at(-1) || '';
 }
 
-/** Published stories in src/projects. Drafts and permalink: false stay out. */
+/** Published stories in src/projects. Drafts, permalink: false, and stories
+ * without permission_confirmed: true stay out. */
 function publishedStories() {
   if (storiesCache) return storiesCache;
   const dir = join(repoRoot(), 'src/projects');
@@ -162,6 +163,7 @@ function publishedStories() {
       const fm = frontMatter(readFileSync(join(repoRoot(), file), 'utf8'));
       if (fmValue(fm, 'draft') === 'true') continue;
       if (fmValue(fm, 'permalink') === 'false') continue;
+      if (fmValue(fm, 'permission_confirmed') !== 'true') continue;
       stories.push({
         file,
         tags: fmTags(fm),

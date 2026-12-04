@@ -1,6 +1,8 @@
-<!-- Contact Us Form -->
+<!-- Contact Us Form. #contact wraps the heading and the fields so in-page links
+     land on the heading, and the mobile bar stays hidden for the whole form. -->
 
-    <div class="row justify-content-center text-center mb-4" id="contact">
+    <div id="contact">
+    <div class="row justify-content-center text-center mb-4">
         <div class="col">
             <h2 class="animated-underline">Tell Us About Your Project</h2>
         </div>
@@ -14,7 +16,8 @@
                 <input type="hidden" name="source_page" value="{{ page.url }}">
                 <input type="hidden" name="form_identifier" value="Request for Estimate">
 
-                <!-- Honeypot: hidden from humans, irresistible to link-spam bots. Real visitors leave it blank. -->
+                <!-- Honeypot: hidden from humans, irresistible to link-spam bots. Real visitors leave it blank.
+                     The input name must match netlify-honeypot on the form. Netlify's built-in spam filter stays on. Do not add a captcha. -->
                 <p class="visually-hidden" aria-hidden="true">
                     <label>Don't fill this out if you're human:
                         <input name="website" tabindex="-1" autocomplete="off">
@@ -78,6 +81,7 @@
             </div>
             </div>
         </div>
+    </div>
     </div>
 
     <!-- Form funnel tracking: fires one GA4 event the first time each field is

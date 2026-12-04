@@ -5,7 +5,6 @@ eleventyComputed:
     description: '{{ summary }}'
     metaTitle: '{{ title }} | Haggerty Construction'
     tagTitle: '{{ title }}'
-    permalink: "{% if draft %}false{% else %}/projects/{{ projectSlug | default: title | slug }}/index.html{% endif %}"
 ---
 {#-
   A project write-up. Front matter it reads:
@@ -13,17 +12,26 @@ eleventyComputed:
     title, summary, date       headline, the one-line card blurb, sort order
     heroImage(Alt)             lead image, a /assets/images/... path
     tags                       room slugs from src/_data/projectTypes.json
-    draft                      true hides the story from the site
+    county                     county only, for the page and the article schema
+    scope[]                    short plain bullets of what the job included
+    permission_confirmed       true publishes the story. Anything else keeps it
+                               off /projects/, the room pages, gallery links,
+                               and the sitemap, the same way draft: true does.
+    problem, whatWeDid         the story, in plain sentences
+    beforeAfter                what changed, shown with the photos
+    draft                      true hides the story even if permission is set
     subtitle, projectSlug      line under the headline, stable URL segment
     eyebrow, when              small line above the headline; plain text like 'Spring 2021'
-    facts[]                    { label, value }  the short list beside the story
+    facts[]                    { label, value }  optional extra lines beside the story
     photos[]                   optional { src, alt, caption, wide?, full? }
                                wide spans the row and keeps its own aspect
                                (a before/after strip). full keeps the half
                                column but does not crop to 4:3 (a tall photo).
-    content                    the markdown body: the story, in our words
+    content                    the markdown body, used when the story is not
+                               split into problem / whatWeDid / beforeAfter
   The public index is documented in OPERATIONS.md under "Project stories".
 -#}
+{% set service = tags | primaryService %}
 
 <section class="hero-section hero-home hero-short">
     {% image heroImage, heroImageAlt, 'hero-bg', 'eager', '100vw' %}
@@ -45,19 +53,45 @@ eleventyComputed:
 {% set crumbs = [{ href: "/", name: "Home" }, { href: "/projects/", name: "Projects" }] %}
 {% set current = title %}
 {% include "components/breadcrumbs.html" %}
+{% include "components/breadcrumb-json.html" %}
 
 <section class="section">
     <div class="container">
         <div class="row g-5">
             <div class="col-lg-7 prose service-content">
+                {% if problem %}
+                <h2>The problem</h2>
+                {{ problem | paragraphs | safe }}
+                {% endif %}
+                {% if whatWeDid %}
+                <h2>What we did</h2>
+                {{ whatWeDid | paragraphs | safe }}
+                {% endif %}
+                {% if content | hasText %}
                 {{ content | safe }}
+                {% endif %}
+                {% if service and not photos and not beforeAfter %}
+                <p class="mt-4 mb-0"><a href="{{ service.href }}" class="text-link">See our {{ service.text }} &rarr;</a></p>
+                {% endif %}
             </div>
-            {% if facts or when %}
+            {% if facts or when or scope or county %}
             <div class="col-lg-4 offset-lg-1">
                 <dl class="project-facts">
+                    {% if county %}
+                    <dt>Where</dt>
+                    <dd>{{ county }}</dd>
+                    {% endif %}
                     {% if when %}
                     <dt>When</dt>
                     <dd>{{ when }}</dd>
+                    {% endif %}
+                    {% if scope %}
+                    <dt>What it included</dt>
+                    <dd>
+                        {% for item in scope %}
+                        {{ item }}{% if not loop.last %}<br>{% endif %}
+                        {% endfor %}
+                    </dd>
                     {% endif %}
                     {% for f in facts %}
                     <dt>{{ f.label }}</dt>
@@ -70,9 +104,16 @@ eleventyComputed:
     </div>
 </section>
 
-{% if photos %}
+{% if photos or beforeAfter %}
 <section class="section section-alt">
     <div class="container">
+        <div class="row mb-4">
+            <div class="col-lg-8 prose service-content">
+                <h2>Before and after</h2>
+                {% if beforeAfter %}{{ beforeAfter | paragraphs | safe }}{% endif %}
+            </div>
+        </div>
+        {% if photos %}
         <div class="row g-4">
             {% asyncEach p in photos %}
             <div class="{% if p.wide %}col-12{% else %}col-md-6{% endif %}">
@@ -91,7 +132,12 @@ eleventyComputed:
             </div>
             {% endeach %}
         </div>
+        {% endif %}
         <p class="mt-4 mb-0">
+            {% if service %}
+            <a href="{{ service.href }}" class="text-link">See our {{ service.text }} &rarr;</a>
+            <span class="text-muted mx-2" aria-hidden="true">&middot;</span>
+            {% endif %}
             <a href="/projects/" class="text-link">All projects &rarr;</a>
             <span class="text-muted mx-2" aria-hidden="true">&middot;</span>
             <a href="/gallery/" class="text-link">Back to the gallery &rarr;</a>
@@ -117,10 +163,15 @@ eleventyComputed:
         {% include "contact-form.html" %}
     </div>
 </section>
-
-<div class="sticky-cta-bar d-lg-none" aria-label="Quick contact options">
-    <a href="tel:+14354141974" class="sticky-cta-call" id="sticky-cta-phone">
-        <i class="bi bi-telephone-fill me-2" aria-hidden="true"></i>Call
-    </a>
-    <a href="#contact" class="sticky-cta-estimate">Free estimate</a>
-</div>
+<script type="application/ld+json">
+{{ {
+  "title": title,
+  "summary": summary,
+  "county": county,
+  "date": page.date,
+  "url": page.url,
+  "heroImage": heroImage,
+  "heroImageAlt": heroImageAlt,
+  "photos": photos
+} | articleJson | safe }}
+</script>

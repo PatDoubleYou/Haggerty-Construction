@@ -5,6 +5,8 @@ projectSlug: whole-home-modernization-washington-county
 eyebrow: Whole-home remodel &middot; Washington County, Utah
 date: 2026-08-15
 when: Summer 2026
+county: Washington County
+permission_confirmed: true
 draft: false
 templateEngineOverride: njk,md
 heroImage: /assets/images/projects/modernization-kitchen-wide.jpg

@@ -1,7 +1,11 @@
-{#- The four-step process, shared by the homepage and every service page so
-    the steps (and the 3% pre-construction terms) can't drift apart. -#}
+{#- The four-step process, shared by the homepage, the service pages, and
+    /how-it-works/. The dedicated page sets omitStepIntro (it has its own
+    headline) and omitStepFee (it does not repeat the pre-construction
+    percentage). Everywhere else, the percentage stays. Rental turnovers set
+    sharedProcess: false and use turnover-process.html instead. -#}
 <section class="section section-alt" id="how-it-works">
     <div class="container">
+        {% if not omitStepIntro %}
         <div class="row mb-5">
             <div class="col-lg-8">
                 <span class="eyebrow">How it works</span>
@@ -9,6 +13,7 @@
                 <p class="lede mb-0">Four steps, and you always know which one you're on.</p>
             </div>
         </div>
+        {% endif %}
 
         <ol class="steps">
             <li>
@@ -19,7 +24,9 @@
             <li>
                 <h3>Pre-construction</h3>
                 <p>We sit down together and finish the plan: every selection, the lead times, the risks, a realistic schedule, and a budget dialed in close.</p>
+                {% if not omitStepFee %}
                 <span class="price">~3%, credited to your build</span>
+                {% endif %}
             </li>
             <li>
                 <h3>Your Project Success Plan</h3>
@@ -31,7 +38,7 @@
             </li>
         </ol>
 
-        <div class="row align-items-center g-5 mt-4">
+        <div class="row align-items-center g-5 mt-4" id="sample-plan">
             <div class="col-lg-6">
                 <h3 class="h4 mb-3">Want to see what you'd get?</h3>
                 <p class="lede mb-0">We'll send you a real example, so you can see exactly what the plan looks like before you commit to anything.</p>
@@ -40,5 +47,8 @@
                 {% include "components/lead-magnet.html" %}
             </div>
         </div>
+        {% if '/services/' in page.url %}
+        <p class="mt-4 mb-0"><a href="/how-it-works/" class="text-link">See how a remodel with us works &rarr;</a></p>
+        {% endif %}
     </div>
 </section>

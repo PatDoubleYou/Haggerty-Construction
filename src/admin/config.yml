@@ -40,5 +40,11 @@ collections:
       - { label: 'Hero Image', name: 'heroImage', widget: 'image' }
       - { label: 'Hero Image Alt', name: 'heroImageAlt', widget: 'string' }
       - { label: 'Summary', name: 'summary', widget: 'text', hint: 'Short description shown on the gallery card.' }
-      - { label: 'Tags', name: 'tags', widget: 'list', default: ['project'], hint: 'Include project. Add a room slug from src/_data/projectTypes.json (kitchen, bathroom, whole-home, built-ins, mudroom, outdoor, basement, commercial, rental-turnover). Set draft to true to keep a story off the public index. A slug with no published story does not get its own page.' }
-      - { label: 'Body', name: 'body', widget: 'markdown' }
+      - { label: 'County', name: 'county', widget: 'string', default: 'Washington County', hint: 'County only. No city, street, or homeowner name.' }
+      - { label: 'Permission confirmed', name: 'permission_confirmed', widget: 'boolean', default: false, hint: 'Leave off until the homeowner has agreed. The story stays off the site until this is on.' }
+      - { label: 'Scope', name: 'scope', widget: 'list', required: false, hint: 'Short plain bullets of what the job included.' }
+      - { label: 'The problem', name: 'problem', widget: 'text', required: false }
+      - { label: 'What we did', name: 'whatWeDid', widget: 'text', required: false }
+      - { label: 'Before and after', name: 'beforeAfter', widget: 'text', required: false }
+      - { label: 'Tags', name: 'tags', widget: 'list', default: ['project'], hint: 'Include project. Add a room slug from src/_data/projectTypes.json (kitchen, bathroom, whole-home, built-ins, mudroom, outdoor, basement, commercial, rental-turnover). A slug with no published story does not get its own page.' }
+      - { label: 'Body', name: 'body', widget: 'markdown', required: false }

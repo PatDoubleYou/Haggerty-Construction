@@ -1,0 +1,150 @@
+---
+layout: 'base.html'
+theme: 'light'
+description: 'Four steps from a free estimate to a finished remodel. We plan every selection, the schedule and the budget before we build, and you get a Project Success Plan.'
+metaTitle: 'How a Remodel Works in St. George | Haggerty Construction'
+tagTitle: 'How It Works'
+preloadImg: ''
+preloadCSS: ''
+permalink: 'how-it-works/'
+showRestoredServices: true
+---
+
+<!-- The pre-construction percentage stays on the homepage and service pages.
+     This page does not repeat it. -->
+{% set omitStepIntro = true %}
+{% set omitStepFee = true %}
+
+<!-- ============================================ -->
+<!--                    Hero                      -->
+<!-- ============================================ -->
+
+<section class="hero-section hero-home hero-short">
+    {% image '/assets/images/projects/kitchen-cabinet-install-crew.jpg', 'A Haggerty Construction crew member on a stepladder hanging an upper kitchen cabinet', 'hero-bg', 'eager', '100vw' %}
+    <div class="container position-on-top">
+        <div class="row">
+            <div class="col-lg-9 col-xl-8">
+                <span class="eyebrow">How it works</span>
+                <h1 class="hero-title">We plan it before we build it.</h1>
+                <p class="hero-body">Four steps, and you always know which one you're on. Plan it slow. Build it smooth.</p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn btn-primary">Get your free estimate</a>
+                    <a href="tel:+14354141974" class="hero-phone" id="how-it-works-phone">or call (435) 414-1974</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% include "components/how-it-works.html" %}
+
+<!-- ============================================ -->
+<!--          What smooth looks like              -->
+<!-- ============================================ -->
+
+<section class="section">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <span class="eyebrow">The promise</span>
+                <h2 class="mb-4">What "smooth" actually looks like.</h2>
+                <ul class="smooth-list">
+                    <li>
+                        <h3>A real contract</h3>
+                        <p>Every big job starts with one. It's come in handy more than once.</p>
+                    </li>
+                    <li>
+                        <h3>The wait is planned in</h3>
+                        <p>If your cabinets take six weeks, we know before we take anything apart, not halfway through.</p>
+                    </li>
+                    <li>
+                        <h3>Changes in writing</h3>
+                        <p>Want to change something mid-project? You'll see what it does to the schedule and budget before it happens.</p>
+                    </li>
+                    <li>
+                        <h3>One person running it</h3>
+                        <p>Blake builds the schedule, keeps you and everyone on the job updated, and has the tough conversations early. On one job he stuck notes on the walls marking exactly what the electrician was there to do, so nothing got missed on the days he couldn't be there.</p>
+                    </li>
+                    <li>
+                        <h3>A real closeout</h3>
+                        <p>A list of the last fixes, plus a written list of anything still open. On our last big remodel, a countertop issue took a couple of months to sort out. It stayed on the list until we delivered.</p>
+                    </li>
+                </ul>
+                <p class="proof-note mb-0">Our last big remodel, a whole-home refresh, finished on schedule. The only extensions were changes the owners asked for, and every one of them was written down.</p>
+            </div>
+            <div class="col-lg-5">
+                <div class="smooth-photo">
+                    <div class="photo-frame">
+                        {% image '/assets/images/projects/home-bedroom-protected.jpg', 'A bedroom during a remodel, with the floor covered and the furniture wrapped, before work starts', '', 'lazy', '(max-width: 992px) 100vw, 40vw' %}
+                    </div>
+                    <p class="photo-caption">A client's bedroom mid-remodel. Floors covered, furniture wrapped, before anyone starts working.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!--                  Services                    -->
+<!-- ============================================ -->
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <span class="eyebrow">What we take on</span>
+                <h2 class="mb-4">The same steps, for any of this work.</h2>
+                {% include "components/offered-services.html" %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!--                  Estimate                    -->
+<!-- ============================================ -->
+
+<section class="section band-dark">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <span class="eyebrow">Free estimate</span>
+                <h2 class="mb-4">Let's plan your remodel.</h2>
+                <p class="lede mb-0">We'll walk your space and send a detailed, line-item estimate. Licensed &amp; insured in Utah, license #12338912-5501.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        {% include "contact-form.html" %}
+    </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Home remodeling",
+  "serviceType": "Home remodeling",
+  "provider": {
+    "@type": "GeneralContractor",
+    "name": {{ client.name | dump | safe }},
+    "url": "https://{{ client.domain }}/"
+  },
+  "areaServed": {
+    "@type": "AdministrativeArea",
+    "name": "{{ client.serviceArea.county }}, {{ client.serviceArea.state }}"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Services",
+    "itemListElement": [
+      {% for service in client.offeredServices %}
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": {{ service | dump | safe }} } }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ]
+  }
+}
+</script>

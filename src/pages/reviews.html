@@ -1,132 +1,77 @@
 ---
 layout: 'base.html'
-description: 'Meta description for the page'
-metaTitle: 'Title that shows up on OG social Media Title Tag'
+theme: 'light'
+description: 'Four homeowners, in their own words, on Haggerty Construction in St. George. Read them here, then see the rest on Google.'
+metaTitle: 'Client Reviews in St. George, UT | Haggerty Construction'
 tagTitle: 'Reviews'
-preloadImg: '/images/cabinets2-1920w.webp'
-preloadCSS: '/css/reviews.css'
-permalink: false
-eleventyExcludeFromCollections: true
-eleventyNavigation:
-    key: Reviews
-    order: 400
+preloadImg: ''
+preloadCSS: ''
+permalink: 'reviews/'
 ---
-<!-- Enter html code below -->
 
 <!-- ============================================ -->
-<!--                    LANDING                   -->
+<!--                    Hero                      -->
 <!-- ============================================ -->
 
-<section id="int-hero">
-  <h1 id="home-h">Our Reviews</h1>
-  {% image './src/images/cabinets2.jpg', 'cabinets', '', 'lazy', '(max-width: 400px) 400px, (max-width: 850px) 850px, 1920px'%}
+<section class="hero-section hero-home hero-short">
+    {% image '/assets/images/projects/guest-bath-finished.jpg', 'A finished guest bathroom with a walk-in shower by Haggerty Construction', 'hero-bg', 'eager', '100vw' %}
+    <div class="container position-on-top">
+        <div class="row">
+            <div class="col-lg-9 col-xl-8">
+                <span class="eyebrow">Reviews</span>
+                <h1 class="hero-title">What clients say.</h1>
+                <p class="hero-body">Four homeowners, in their own words. The rest are on our Google profile.</p>
+                <div class="hero-actions">
+                    <a href="{{ client.googleReviews.profileUrl }}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">See our Google profile</a>
+                    <a href="tel:+14354141974" class="hero-phone" id="reviews-phone">or call (435) 414-1974</a>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
 
 <!-- ============================================ -->
 <!--                  Reviews                     -->
 <!-- ============================================ -->
 
-<section id="reviews">
-  <div class="container">
-    <div class="review">
-      <picture>
-        <img class="profile" loading="lazy" decoding="async" src="/assets/svgs/profile.svg" alt="" width="99" height="99">
-      </picture>
-      <p>
-                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Sed recusandae rerum unde similique ratione sapiente necessitatibus natus mollitia nam iusto.
-                </p>
-      <div class="star-group">
-        <span class="name">B Miller<span class="desc">Homeowner</span></span>
-        <picture>
-          <img aria-hidden="true" loading="lazy" decoding="async" src="/assets/svgs/stars.svg" alt="stars" width="91" height="15">
-        </picture>
-      </div>
+<section class="section">
+    <div class="container">
+        <div class="row g-4">
+            {% for review in client.testimonials %}
+            <div class="col-md-6">
+                <div class="review-card h-100">
+                    <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+                    <p class="review-text">"{{ review.quote }}"</p>
+                    <p class="client-name mb-0 mt-3">&mdash; {{ review.name }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% if client.googleReviews.showRating %}
+        <p class="lede mt-5 mb-3">{{ client.googleReviews.rating }} on Google, {{ client.googleReviews.count }} reviews</p>
+        {% endif %}
+        <p class="{% if client.googleReviews.showRating %}mb-0{% else %}mt-5 mb-0{% endif %}"><a href="{{ client.googleReviews.profileUrl }}" class="text-link" target="_blank" rel="noopener noreferrer">Read our reviews on Google</a></p>
     </div>
-    <div class="review">
-      <picture>
-        <img class="profile" loading="lazy" decoding="async" src="/assets/svgs/profile.svg" alt="" width="99" height="99">
-      </picture>
-      <p>
-                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Sed recusandae rerum unde similique ratione sapiente necessitatibus natus mollitia nam iusto.
-                </p>
-      <div class="star-group">
-        <span class="name">Vincent M.<span class="desc">Homeowner</span></span>
-        <picture>
-          <img aria-hidden="true" loading="lazy" decoding="async" src="/assets/svgs/stars.svg" alt="stars" width="91" height="15">
-        </picture>
-      </div>
-    </div>
-    <div class="review">
-      <picture>
-        <img class="profile" loading="lazy" decoding="async" src="/assets/svgs/profile.svg" alt="" width="99" height="99">
-      </picture>
-      <p>
-                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Sed recusandae rerum unde similique ratione sapiente necessitatibus natus mollitia nam iusto.
-                </p>
-      <div class="star-group">
-        <span class="name">Alex L.<span class="desc">Homeowner</span></span>
-        <picture>
-          <img aria-hidden="true" loading="lazy" decoding="async" src="/assets/svgs/stars.svg" alt="stars" width="91" height="15">
-        </picture>
-      </div>
-    </div>
-    <div class="review">
-      <picture>
-        <img class="profile" loading="lazy" decoding="async" src="/assets/svgs/profile-woman.svg" alt="" width="99" height="99">
-      </picture>
-      <p>
-                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Sed recusandae rerum unde similique ratione sapiente necessitatibus natus mollitia nam iusto.
-                </p>
-      <div class="star-group">
-        <span class="name">Arrieana M.<span class="desc">Homeowner</span></span>
-        <picture>
-          <img aria-hidden="true" loading="lazy" decoding="async" src="/assets/svgs/stars.svg" alt="stars" width="91" height="15">
-        </picture>
-      </div>
-    </div>
-    <div class="review">
-      <picture>
-        <img class="profile" loading="lazy" decoding="async" src="/assets/svgs/profile.svg" alt="" width="99" height="99">
-      </picture>
-      <p>
-                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Sed recusandae rerum unde similique ratione sapiente necessitatibus natus mollitia nam iusto.
-                </p>
-      <div class="star-group">
-        <span class="name">Leo N.<span class="desc">Homeowner</span></span>
-        <picture>
-          <img aria-hidden="true" loading="lazy" decoding="async" src="/assets/svgs/stars.svg" alt="stars" width="91" height="15">
-        </picture>
-      </div>
-    </div>
-    <div class="review">
-      <picture>
-        <img class="profile" loading="lazy" decoding="async" src="/assets/svgs/profile.svg" alt="" width="99" height="99">
-      </picture>
-      <p>
-                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Sed recusandae rerum unde similique ratione sapiente necessitatibus natus mollitia nam iusto.
-                </p>
-      <div class="star-group">
-        <span class="name">Brian A.<span class="desc">Homeowner</span></span>
-        <picture>
-          <img aria-hidden="true" loading="lazy" decoding="async" src="/assets/svgs/stars.svg" alt="stars" width="91" height="15">
-        </picture>
-      </div>
-    </div>
-  </div>
 </section>
 
 <!-- ============================================ -->
-<!--             Final Call to Action             -->
+<!--                  Estimate                    -->
 <!-- ============================================ -->
 
-<section id="cta">
-  <div class="container">
-    <h2 class="title">Get It Done <br> With Us Today</h2>
-    <p>
-            Say something catchy, informative, and encouraging to click the button to go to the contact page.  I like to add these to the bottom of all pages.
-        </p>
-    <a href="/#contact" class="button-solid">Free Estimate</a>
-  </div>
-  {% image './src/images/cabinets2.jpg', 'kitchen cabinets', '', 'lazy', '(max-width: 400px) 400px, (max-width: 850px) 850px, 1920px'%}
+<section class="section band-dark">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <span class="eyebrow">Free estimate</span>
+                <h2 class="mb-4">Let's plan your remodel.</h2>
+                <p class="lede mb-0">We'll walk your space and send a detailed, line-item estimate. Licensed &amp; insured in Utah, license #12338912-5501.</p>
+            </div>
+        </div>
+    </div>
+</section>
 
+<section class="section section-alt">
+    <div class="container">
+        {% include "contact-form.html" %}
+    </div>
 </section>

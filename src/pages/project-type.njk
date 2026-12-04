@@ -38,6 +38,7 @@ eleventyComputed:
 {% set crumbs = [{ href: "/", name: "Home" }, { href: "/projects/", name: "Projects" }] %}
 {% set current = projectType.label %}
 {% include "components/breadcrumbs.html" %}
+{% include "components/breadcrumb-json.html" %}
 
 <section class="section" id="projects">
     <div class="container">

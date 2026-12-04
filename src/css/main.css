@@ -676,6 +676,11 @@ footer a:hover {
     background-color: var(--surface-card) !important;
 }
 
+/* Fixed header. Hash links (the call bar's Free estimate, #contact) land below it. */
+html {
+    scroll-padding-top: 5.5rem;
+}
+
 /* ============================================
    FAQ Accordion
    ============================================ */
@@ -1064,7 +1069,8 @@ footer a:hover {
     aspect-ratio: 4 / 3;
 }
 
-/* Sticky mobile CTA bar */
+/* Slim sticky bar: Call and Free estimate. Hidden on desktop, and hidden
+   (via .is-hidden) while the estimate form is on screen. */
 .sticky-cta-bar {
     position: fixed;
     bottom: 0;
@@ -1073,18 +1079,22 @@ footer a:hover {
     z-index: 1040;
     display: flex;
     box-shadow: var(--shadow-up);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 .sticky-cta-bar a {
     flex: 1 1 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0.95rem 0.5rem;
-    font-size: 1.05rem;
-    font-weight: 700;
+    gap: 0.4rem;
+    padding: 0.45rem 0.75rem;
+    min-height: 2.75rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
     text-decoration: none;
     border: none;
-    min-height: 56px;
 }
 .sticky-cta-bar .sticky-cta-call {
     background-color: var(--accent-warm);
@@ -1095,13 +1105,33 @@ footer a:hover {
     color: var(--on-accent);
 }
 .sticky-cta-bar a:active {
-    filter: brightness(0.9);
+    filter: brightness(0.92);
+}
+.sticky-cta-bar a:focus-visible {
+    outline: 2px solid var(--on-accent);
+    outline-offset: -3px;
+}
+.sticky-cta-bar.is-hidden {
+    display: none;
 }
 
-/* Keep the sticky bar from covering page content on mobile */
+@media (min-width: 992px) {
+    .sticky-cta-bar {
+        display: none;
+    }
+}
+
+/* Keep the bar from covering the end of the page on a phone. */
 @media (max-width: 991.98px) {
     body:has(.sticky-cta-bar) {
-        padding-bottom: 64px;
+        padding-bottom: calc(2.75rem + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sticky-cta-bar,
+    .sticky-cta-bar a {
+        transition: none;
     }
 }
 
