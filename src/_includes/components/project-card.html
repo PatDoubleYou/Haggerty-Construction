@@ -1,0 +1,13 @@
+{% set rooms = project.data.tags | roomTags %}
+<div class="col-md-6 col-lg-4 project-card" data-project-tags="{{ rooms | join(' ') }}">
+    <a href="{{ project.url }}" class="text-decoration-none">
+        <div class="card service h-100 border-0">
+            {% image project.data.heroImage, project.data.heroImageAlt, 'card-img-top', 'lazy', '(min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw' %}
+            <div class="card-body p-4">
+                <h3 class="h4 card-title fw-bold mb-2">{{ project.data.title }}</h3>
+                <p class="card-text text-muted mb-3">{{ project.data.summary }}</p>
+                <span class="text-link">Read the story &rarr;</span>
+            </div>
+        </div>
+    </a>
+</div>

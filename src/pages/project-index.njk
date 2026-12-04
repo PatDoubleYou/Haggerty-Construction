@@ -1,0 +1,64 @@
+---
+layout: base.html
+theme: light
+description: "Remodels we've finished for homeowners in Washington County, Utah: kitchens, mudrooms, and built-ins, each with a short story of the job."
+metaTitle: 'Remodeling Projects in Washington County | Haggerty Construction'
+tagTitle: Projects
+permalink: /projects/
+eleventyNavigation:
+  key: Projects
+  order: 280
+---
+{% set lead = collections.projects[0] %}
+{% set currentType = '' %}
+
+<section class="hero-section hero-home hero-short">
+    {% if lead %}
+    {% image lead.data.heroImage, lead.data.heroImageAlt, 'hero-bg', 'eager', '100vw' %}
+    {% endif %}
+    <div class="container position-on-top">
+        <div class="row">
+            <div class="col-lg-9 col-xl-8">
+                <span class="eyebrow">Our work &middot; Washington County, Utah</span>
+                <h1 class="hero-title">Recent projects.</h1>
+                <p class="hero-body">Rooms we've remodeled for homeowners in Washington County, and the short version of each job. Pick a room to narrow the list.</p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn btn-primary">Get your free estimate</a>
+                    <a href="tel:+14354141974" class="hero-phone" id="hero-phone-call">or call (435) 414-1974</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<nav class="breadcrumb-nav" aria-label="Breadcrumb">
+    <div class="container">
+        <ol class="breadcrumb-trail" itemscope itemtype="https://schema.org/BreadcrumbList">
+            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <a href="/" itemprop="item"><span itemprop="name">Home</span></a>
+                <meta itemprop="position" content="1" />
+            </li>
+            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+                <span itemprop="name">Projects</span>
+                <meta itemprop="position" content="2" />
+            </li>
+        </ol>
+    </div>
+</nav>
+
+<section class="section" id="projects">
+    <div class="container" data-project-index>
+        {% include "components/project-filters.html" %}
+        <p class="visually-hidden" role="status" data-filter-status></p>
+        <div class="row g-4">
+            {% asyncEach project in collections.projects %}
+            {% include "components/project-card.html" %}
+            {% endeach %}
+        </div>
+        <p data-filter-empty hidden>No projects in that category yet.</p>
+    </div>
+</section>
+
+{% include "components/project-closing.html" %}
+
+<script src="/assets/js/project-filters.js" defer></script>

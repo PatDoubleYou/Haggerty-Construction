@@ -4,6 +4,26 @@ const { DateTime } = require('luxon');
 // eleventy-img v7 is ESM-only; Node 22 can require() it, and the function is the default export.
 const Image = require('@11ty/eleventy-img').default;
 const path = require('path');
+const projectTypes = require('./src/_data/projectTypes.json');
+
+const PROJECT_TYPE_SLUGS = new Set(projectTypes.map((type) => type.slug));
+
+// Room/type slugs only. The "project" tag marks a story for the collection
+// and is not a filter.
+function roomTagsOf(tags) {
+  const list = Array.isArray(tags) ? tags : tags ? [tags] : [];
+  return list.filter((tag) => PROJECT_TYPE_SLUGS.has(String(tag)));
+}
+
+// Published stories in src/projects/*.md. Drafts and files that do not
+// emit a URL (permalink switched off) stay out of /projects/, the tag
+// pages, and the gallery strip.
+function publishedProjects(collectionApi) {
+  return collectionApi
+    .getFilteredByGlob('./src/projects/*.md')
+    .filter((item) => item.data.draft !== true && item.url)
+    .sort((a, b) => b.date - a.date);
+}
 
 // allows the use of {% image... %} to create responsive, optimised images
 // CHANGE DEFAULT MEDIA QUERIES AND WIDTHS
@@ -78,6 +98,22 @@ module.exports = function (eleventyConfig) {
 
   // allows the {% image %} shortcode to be used for optimised iamges (in webp if possible)
   eleventyConfig.addNunjucksAsyncShortcode('image', imageShortcode);
+
+  eleventyConfig.addFilter('roomTags', roomTagsOf);
+  eleventyConfig.addFilter('projectsWithTag', (projects, slug) => {
+    return (projects || []).filter((item) => roomTagsOf(item.data && item.data.tags).includes(slug));
+  });
+
+  eleventyConfig.addCollection('projects', publishedProjects);
+  // One entry per room type that has at least one published story, in
+  // vocabulary order. Tag pages are paginated from this, so an empty type
+  // does not get a thin URL.
+  eleventyConfig.addCollection('projectTypePages', (collectionApi) => {
+    const projects = publishedProjects(collectionApi);
+    return projectTypes.filter((type) =>
+      projects.some((item) => roomTagsOf(item.data.tags).includes(type.slug))
+    );
+  });
 
   // normally, 11ty will render dates on blog posts in full JSDate format (Fri Dec 02 18:00:00 GMT-0600). That's ugly
   // this filter allows dates to be converted into a normal, locale format. view the docs to learn more (https://moment.github.io/luxon/api-docs/index.html#datetime)

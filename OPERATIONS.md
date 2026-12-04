@@ -103,6 +103,63 @@ pass, so it gets moved onto the tokens at the moment it goes live.
 - **Netlify deploy notifications** to email or SMS, so a failed build is
   visible without opening the dashboard.
 
+## Project stories
+
+`/projects/` lists every published story, and each room that has one gets
+its own page (`/projects/kitchen/` and so on). The cards are not typed in by
+hand. A new `src/projects/*.md` shows up on its own.
+
+The list is `collections.projects`: every `src/projects/*.md` that publishes.
+A file with `draft: true`, or `permalink: false`, is not on that list, so it
+stays off `/projects/`, the room pages, the gallery strip, and the sitemap.
+The old switched-off template at `src/pages/projects.html` is not a story and
+is not listed.
+
+### Front matter
+
+| Field | Required | What a generator must emit |
+| --- | --- | --- |
+| `title` | yes | Story headline. |
+| `summary` | yes | One line. Used on the card and, via the layout, as the meta description. |
+| `date` | yes | ISO date (`2026-01-15`). Newest first. |
+| `heroImage` | yes | Lead image. A site path, `/assets/images/...`. Templates render it with `{% image %}`. Do not point at a generated `/images/...-850w.webp`. |
+| `heroImageAlt` | yes | What is in the photo. |
+| `tags` | yes | Room or type. One or more slugs from `src/_data/projectTypes.json`: `kitchen`, `bathroom`, `whole-home`, `built-ins`, `mudroom`, `outdoor`. Also include `project` (the collection tag `src/projects/projects.json` adds it too). A slug that is not in that file is ignored by the filters and does not get a page. Add the slug there first. |
+| `photos` | no | `[{ src, alt, caption }]`. Shown on the story page only. `caption` is optional. |
+| `draft` | no | `true` keeps the file in the repo and off the public site. |
+| `projectSlug` | no | URL segment under `/projects/`. Defaults to a slug of the title. Do not reuse a room slug (`kitchen`, `built-ins`, …) or the story and the room page collide. |
+| `subtitle`, `eyebrow`, `when`, `facts` | no | Story page only. `facts` is `{ label, value }`. `when` is plain text such as `Spring 2021`. |
+
+`src/projects/projects.json` sets the layout and the `project` tag for the
+whole folder. Room pages are generated only for slugs that at least one
+published story uses, so an empty room does not get a thin URL. The chips on
+`/projects/` link to those pages. A small script (`src/assets/js/project-filters.js`)
+also filters the cards in place and records the room in the hash
+(`/projects/#kitchen`) or accepts `?type=kitchen`. With JavaScript off, the
+chips are ordinary links and every card is in the HTML.
+
+### Gallery photos
+
+Gallery tiles are a separate list, `src/_data/gallery.json`. Each entry is
+`{ path, alt, category }`. `path` is the original under `src/` (the gallery
+template runs it through `{% image %}`). `category` is one of `kitchens`,
+`bathrooms`, `built-ins`, `on-the-job`. That vocabulary is not the project
+room slugs. A feed that fills both should write each shape as it is, and map
+rooms across, rather than inventing a third one.
+
+### Privacy
+
+Story front matter, story body, photo captions, and gallery `alt` text must
+not include a client name, a street address, a city more specific than
+Washington County, a price, or a vendor or brand name.
+
+### Later, from the ops app
+
+Do not hand-build a sync. When the internal app can emit files, it should
+write `src/projects/<slug>.md` in the front matter above and, for the photo
+grid, append to `src/_data/gallery.json`. The site already turns those files
+into pages. Until that exists, the markdown and the JSON are the source.
+
 ## Gotchas
 
 - `public/` is the build output and is gitignored; nothing in it is committed.
