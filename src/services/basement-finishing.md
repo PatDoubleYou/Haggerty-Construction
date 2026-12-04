@@ -9,6 +9,8 @@ metaTitle: 'Basement Finishing in St. George, UT | Haggerty Construction'
 permalink: '/services/basement-finishing/'
 serviceType: 'Basement Finishing'
 defaultService: 'Basement Finishing'
+relatedProjectTags:
+  - basement
 eleventyNavigation:
     key: Basement Finishing
     parent: Services
@@ -55,7 +57,7 @@ relatedServices:
   - title: 'Bathroom Remodels'
     url: '/services/bathroom-remodels/'
     description: 'The same planning, if the basement bath needs real tile and a new layout.'
-  - title: 'Whole-Home Remodels'
+  - title: 'Home Remodeling'
     url: '/services/home-remodeling/'
     description: 'When the basement is one part of a bigger remodel.'
   - title: 'Rental Turnovers'

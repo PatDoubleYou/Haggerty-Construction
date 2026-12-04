@@ -3,7 +3,7 @@ layout: 'base.html'
 theme: 'light'
 title: 'Our Services'
 tagTitle: 'Remodeling Services'
-description: 'Remodeling in Washington County, Utah: kitchens, bathrooms, basements, whole homes, cabinetry, shops and offices, and rental turnovers. Planned before we start. Free detailed estimates.'
+description: 'Remodeling services in St. George and Washington County: kitchens, bathrooms, basements, whole homes, built-in cabinets, shops and offices, and rental turnovers. Family-owned. Free detailed estimates.'
 metaTitle: 'Remodeling Services in St. George, UT | Haggerty Construction'
 preloadCSS: ''
 preloadImg: ''
@@ -22,7 +22,7 @@ services:
     image: '/assets/images/projects/guest-bath-finished.jpg'
     alt: 'Finished guest bathroom with a patterned-tile walk-in shower by Haggerty Construction'
     text: "Custom tile, walk-in showers and vanities. We plan for what's behind the wall before we open it."
-  - title: 'Whole-Home Remodels'
+  - title: 'Home Remodeling'
     url: '/services/home-remodeling/'
     image: '/assets/images/projects/whole-home-kitchen-finished.jpg'
     alt: 'Finished kitchen from a whole-home remodel by Haggerty Construction'
@@ -49,8 +49,9 @@ services:
         <div class="row">
             <div class="col-lg-9 col-xl-8">
                 <span class="eyebrow">Our services</span>
-                <h1 class="hero-title">We do one thing.</h1>
-                <p class="hero-body">Remodels in Washington County, planned before we start. Kitchens, bathrooms, basements and whole homes. Shops and offices. Rentals between tenants.</p>
+                <h1 class="hero-title">Remodeling services in St. George</h1>
+                <p class="hero-tagline">We do one thing.</p>
+                <p class="hero-body">Kitchens, bathrooms, basements, and whole homes in Washington County, plus the cabinetry that ties a house together. We also remodel shops and offices, and get rentals ready between tenants.</p>
                 <div class="hero-actions">
                     <a href="#contact" class="btn btn-primary">Get your free estimate</a>
                     <a href="tel:+14354141974" class="hero-phone" id="hero-phone-call">or call (435) 414-1974</a>
@@ -60,8 +61,18 @@ services:
     </div>
 </section>
 
+{% set crumbs = [{ href: "/", name: "Home" }] %}
+{% set current = "Services" %}
+{% include "components/breadcrumbs.html" %}
+
 <section class="section">
     <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8 prose">
+                <p>Remodeling services in St. George start with one room or take in the whole house. A kitchen, a bathroom, a basement, and cabinets built for a mudroom, an office, or a living-room wall each have a page below. So do shops and offices, and the work between tenants in a rental.</p>
+                <p class="mb-0">When the job is several rooms at once, that is <a href="/services/home-remodeling/" class="text-link">home remodeling</a>: one plan, one schedule, and one person to call. We plan the choices, the schedule, and the budget before the work starts. If you aren't sure which page fits, tell us about the house anyway.</p>
+            </div>
+        </div>
         <div class="row g-4">
             {% asyncEach svc in services %}
             <div class="col-md-6">

@@ -9,6 +9,8 @@ metaTitle: 'Commercial Remodeling in St. George | Haggerty Construction'
 permalink: '/services/commercial-remodeling/'
 serviceType: 'Commercial Remodeling'
 defaultService: 'Commercial Remodeling'
+relatedProjectTags:
+  - commercial
 eleventyNavigation:
     key: Commercial Remodeling
     parent: Services
@@ -55,7 +57,7 @@ relatedServices:
   - title: 'Rental Turnovers'
     url: '/services/rental-turnovers/'
     description: 'The same idea for a home: paint, flooring and repairs between tenants.'
-  - title: 'Whole-Home Remodels'
+  - title: 'Home Remodeling'
     url: '/services/home-remodeling/'
     description: 'Several rooms in a house, one plan, one schedule.'
   - title: 'Basement Finishing'

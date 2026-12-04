@@ -1,15 +1,24 @@
 ---
 layout: 'service.html'
-title: 'Kitchen Remodels'
+title: 'Kitchen Remodeling in St. George'
 subtitle: 'Cabinets, counters, appliances, layout. Planned down to the outlet before anyone picks up a hammer.'
-eyebrow: 'Kitchen remodels &middot; Washington County, Utah'
-tagTitle: 'Kitchen Remodeling in St. George, Utah'
-description: 'Kitchen remodels in St. George, planned before demo: appliance specs, lead times and layout settled up front. Most run $50K to $100K+. Free detailed estimate.'
-metaTitle: 'Kitchen Remodeling in St. George, UT | Haggerty Construction'
+eyebrow: 'Kitchen remodeling &middot; Washington County, Utah'
+tagTitle: 'Kitchen Remodeling in St. George'
+description: 'Kitchen remodeling in St. George. New cabinets typically take about two months to arrive. Countertops are measured after the cabinets are in. A refresh that keeps the cabinets is faster.'
+metaTitle: 'Kitchen Remodeling in St. George | Haggerty Construction'
 heroImage: '/assets/images/projects/whole-home-kitchen-pantry-wall.jpg'
 heroImageAlt: 'A finished wall of floor-to-ceiling shaker cabinets around a built-in fridge, from a Haggerty Construction remodel in Washington, Utah'
 permalink: '/services/kitchen-remodels/'
 serviceType: 'Kitchen Remodeling'
+summaryPoints:
+  - title: "What's included"
+    text: "New cabinets and appliances, and often new lights, outlets moved for the new layout, a backsplash, countertops, and paint. Some kitchens also get new flooring, or a wall opened up."
+  - title: 'How long it takes'
+    text: 'These are typical times, not a promise. If the job includes new cabinets, they usually take about two months to arrive after we order them. Countertops are measured after the cabinets are installed, and they go in about two weeks after that measurement. A quick refresh that keeps the cabinets you have, such as paint, hardware, a backsplash, lighting, and fixtures, is much faster, because there is no cabinet or countertop wait. The written estimate after a free walkthrough is the real schedule for your kitchen.'
+  - title: 'Who runs it'
+    text: "Blake walks the kitchen, writes the estimate, and runs the job from start to finish. If you have a question, he's the person you call."
+relatedProjectTags:
+  - kitchen
 eleventyNavigation:
     key: Kitchen Remodels
     parent: Services
@@ -24,10 +33,10 @@ planFor:
   - title: 'Selections and sequencing'
     text: 'Disposal or not, and what size. Where the dishwasher, sink and drain go. Some of that has to be in the concrete at the right point in the schedule, so we settle selections early. The build order depends on them.'
   - title: 'Lead times'
-    text: "Cabinets can take six weeks. We order on a schedule, not the day we notice we need them, so you're not living with a torn-out kitchen while you wait."
+    text: "If the job includes new cabinets, they usually take about two months to arrive after we order them. We order them before the kitchen is torn out, so you are not waiting in a torn-out room. Countertops are measured after the cabinets are installed, and they go in about two weeks after that measurement."
 pricing:
   title: 'What a kitchen costs here.'
-  text: "A solid, middle-of-the-road kitchen remodel usually lands around $50,000, and it's easy to reach $100,000 or more. In higher-end homes you can spend that much on cabinets or appliances alone. The range is wide because kitchens are that different. Your free estimate gives you the real number for yours."
+  text: "We give you a clear written estimate after a free walkthrough. Kitchens differ a lot, so the estimate lists the work and you can see what you're paying for before you decide anything."
 feature:
   title: 'A kitchen, start to finish.'
   text: "From our most recent whole-home remodel, which took in the kitchen, the laundry room and two bathrooms. Cabinets to the ceiling, the fridge built into a full wall of pantry storage, a coffee bar with open shelves, and a farmhouse sink. One we're proud of."
@@ -57,7 +66,7 @@ capabilities:
   - title: 'Flooring and paint'
     text: 'When the kitchen needs it, so the room looks finished, not patched.'
 galleryTitle: 'Kitchens we have done.'
-gallerySubtitle: 'Real kitchen projects around St. George, from demo to finished.'
+gallerySubtitle: 'Real kitchen projects around St. George, from the start of the job to the finished room.'
 galleryImages:
   - src: '/assets/images/projects/whole-home-kitchen-farmhouse-sink.jpg'
     alt: 'White farmhouse sink set into shaker base cabinets with black countertops and a stainless dishwasher'
@@ -83,9 +92,9 @@ galleryImages:
     alt: 'New kitchen cabinets being installed on site by Haggerty Construction'
 faqs:
   - question: 'What does a kitchen remodel cost in St. George?'
-    answer: 'A middle-of-the-road kitchen remodel usually runs around $50,000, and many reach $100,000 or more depending on cabinets, appliances and layout changes. Your free estimate is line-item, so you see where the money goes before deciding anything.'
+    answer: 'We give you a clear written estimate after a free walkthrough. It lists the work, so you can see where the money goes before you decide anything.'
   - question: 'How long does a kitchen remodel take?'
-    answer: 'It depends on scope. A cabinet-and-countertop refresh can take a few weeks; a full remodel with layout changes takes longer. Lead times on cabinets and counters matter as much as the work itself, so you get a realistic schedule during pre-construction, before demo.'
+    answer: 'These are typical times, not a promise. If the job includes new cabinets, they usually take about two months to arrive after we order them. Countertops are measured after the cabinets are installed, and they go in about two weeks after that measurement. A quick refresh that keeps the cabinets you have, such as paint, hardware, a backsplash, lighting, and fixtures, is much faster, because there is no cabinet or countertop wait. The written estimate after a free walkthrough is the real schedule for your kitchen.'
   - question: 'Do you build the cabinets yourselves?'
     answer: 'We design them with a trusted local manufacturer who mills the boxes and doors to our specs. We handle the delivery and the installation, so everything fits the rest of your remodel.'
   - question: 'Can you keep my existing layout?'
@@ -103,13 +112,11 @@ relatedServices:
   - title: 'Custom Cabinetry'
     url: '/services/custom-cabinetry/'
     description: 'Built-ins, closets and storage designed for your home.'
-  - title: 'Whole-Home Remodels'
+  - title: 'Home Remodeling'
     url: '/services/home-remodeling/'
     description: 'Several rooms, one plan, one schedule.'
 ---
 
-A kitchen remodel usually means new cabinets and appliances, and often a lot more: lighting changes, moved outlets, backsplash and countertops, paint. Sometimes flooring. Sometimes reframing for a new layout, or running a vent hood out through the roof.
+Kitchen remodeling in St. George usually means new cabinets and appliances, and often more: new lights, outlets moved to where the new layout needs them, a backsplash, countertops, and paint. Sometimes new flooring. Sometimes a wall comes out so the room opens up, or a fan over the stove is vented out through the roof.
 
-It can get complicated fast. Every one of those pieces depends on another one, and the order matters.
-
-That's why we plan it slow. Before demo, we settle your selections, check every appliance spec against the cabinet openings and the power, and put the lead times on the schedule. Then the build runs smooth.
+Every one of those pieces depends on another, and the order matters. Before any work starts, we settle your choices, check each appliance against the cabinet openings and the power, and put the wait times on the schedule. Then the build runs smooth.

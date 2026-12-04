@@ -9,6 +9,8 @@ metaTitle: 'Rental Turnovers in St. George, UT | Haggerty Construction'
 permalink: '/services/rental-turnovers/'
 serviceType: 'Rental Property Turnover'
 defaultService: 'Rental Turnover'
+relatedProjectTags:
+  - rental-turnover
 eleventyNavigation:
     key: Rental Turnovers
     parent: Services
