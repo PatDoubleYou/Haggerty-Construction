@@ -17,6 +17,7 @@ should understand every sentence without having to ask what a word means.
   in plain words in that same sentence. "A curbless (no-step) shower" is the
   pattern.
 - This applies to headlines, body, captions, and image descriptions.
+- Never overstate what happened on a project. Only claim what is verified; when unsure, soften ("most", "usually") or leave it out.
 
 ## Shop word to plain wording
 
