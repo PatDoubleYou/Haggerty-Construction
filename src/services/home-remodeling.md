@@ -115,6 +115,9 @@ testimonial2:
   text: 'These gentlemen have done two jobs for me now and I will not hesitate to contact them in the future. They are fast, clean, friendly, and professional... 5 stars, I highly recommend Haggerty Construction!'
   name: 'Mark Z.'
 relatedServices:
+  - title: 'Custom Homes'
+    url: '/services/custom-homes/'
+    description: 'Now booking for 2027. A home built for you, planned the way we plan a remodel.'
   - title: 'Kitchen Remodels'
     url: '/services/kitchen-remodels/'
     description: 'The kitchen on its own, planned down to the outlet.'

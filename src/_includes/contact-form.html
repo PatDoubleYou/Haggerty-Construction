@@ -47,6 +47,7 @@
                         <option value="Basement Finishing"{% if defaultService == 'Basement Finishing' %} selected{% endif %}>Basement Finishing</option>
                         <option value="Commercial Remodeling"{% if defaultService == 'Commercial Remodeling' %} selected{% endif %}>Commercial Remodeling</option>
                         <option value="Rental Turnover"{% if defaultService == 'Rental Turnover' %} selected{% endif %}>Rental Turnover</option>
+                        <option value="Custom home"{% if defaultService == 'Custom home' %} selected{% endif %}>Custom home</option>
                         <option value="Other">Other</option>
                     </select>
                 </div>
@@ -70,7 +71,7 @@
                 </div>
                 <p class="form-required">* Required fields. We reply within one business day.</p>
                 <div class="d-grid gap-2 mt-4">
-                    <button type="submit" class="btn btn-primary btn-lg mb-2">Request an Estimate</button>
+                    <button type="submit" class="btn btn-primary btn-lg mb-2">{% if submitLabel %}{{ submitLabel }}{% else %}Request an Estimate{% endif %}</button>
                 </div>
             </form>
             <div class="text-center mt-3">
