@@ -24,7 +24,8 @@ merging to `main` deploys.
 | `src/index.html` | Homepage |
 | `src/services/*.md` | Service pages — content in front matter, rendered by `src/_layouts/service.html` |
 | `src/projects/*.md` | Project write-ups, rendered by `src/_layouts/project.html` |
-| `src/pages/` | About, gallery, success (form thank-you page) |
+| `src/pages/` | About, gallery, success (form thank-you page), Work With Us |
+| `src/_data/jobs.json` | Job postings. `published: false` stays off the site |
 | `src/_includes/` | Header, footer, contact form, lead-magnet card |
 | `src/_data/client.json` | Business name, phone, email, **canonical domain** |
 | `src/css/main.css` | Design tokens (`:root`) and site styles |

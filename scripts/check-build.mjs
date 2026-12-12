@@ -25,6 +25,7 @@ import { join, relative } from 'node:path';
 
 const require = createRequire(import.meta.url);
 const contentDates = require('./content-dates.cjs');
+const { jobPosting, validateJobPosting } = require('./job-posting.cjs');
 
 const PUBLIC = 'public';
 const CANONICAL_HOST = JSON.parse(readFileSync('src/_data/client.json', 'utf8')).domain;
@@ -32,6 +33,17 @@ const GA_ID = 'G-JCE28PJHNE';
 
 const failures = [];
 const fail = (check, msg) => failures.push({ check, msg });
+
+/* PostalAddress is refused on the business. A JobPosting may use one for its
+ * county, and still may not name a street. */
+function jobLocationAddressOnly(data) {
+  const types = [].concat(data['@type'] || []);
+  if (!types.includes('JobPosting')) return false;
+  const address = data.jobLocation && data.jobLocation.address;
+  if (!address || address['@type'] !== 'PostalAddress' || address.streetAddress) return false;
+  const rest = JSON.stringify(data).split(JSON.stringify(address)).join('');
+  return !rest.includes('"@type":"PostalAddress"');
+}
 
 const ATTRIBUTION_FIELDS = [
   'first_source',
@@ -307,8 +319,11 @@ for (const file of pages) {
       continue;
     }
     const raw = JSON.stringify(data);
-    if (/"streetAddress"|"aggregateRating"|"reviewCount"|"@type":"Review"|"@type":"PostalAddress"/.test(raw)) {
+    if (/"streetAddress"|"aggregateRating"|"reviewCount"|"@type":"Review"/.test(raw)) {
       fail('jsonld', `${url} JSON-LD includes a street address or review markup`);
+    }
+    if (raw.includes('"@type":"PostalAddress"') && !jobLocationAddressOnly(data)) {
+      fail('jsonld', `${url} JSON-LD uses PostalAddress outside a job location`);
     }
     const types = [].concat(data['@type'] || []);
     if (types.includes('HomeAndConstructionBusiness') || types.includes('GeneralContractor')) business += 1;
@@ -496,6 +511,196 @@ if (!sitemapXml) {
       if (!listed) fail('thin-tag', `${url} has ${count} published stories and is missing from the sitemap`);
     }
   }
+
+  const latestOf = (files) => files.map(fileLastmod).filter(Boolean).sort().at(-1) || '';
+  const workExpected = latestOf(['src/pages/work-with-us.njk', 'src/_data/jobs.json']);
+  const workEntry = byPath.get('/work-with-us/');
+  if (!workEntry) fail('sitemap', '/work-with-us/ is missing from the sitemap');
+  else if (workEntry.lastmod !== workExpected) {
+    fail('sitemap', `/work-with-us/ lastmod is ${workEntry.lastmod || '(missing)'}, expected ${workExpected} (latest of the page and jobs.json)`);
+  }
+  if (byPath.has('/work-with-us/thanks/')) {
+    fail('sitemap', '/work-with-us/thanks/ is a form receipt and should stay out of the sitemap');
+  }
+  let jobsForSitemap = [];
+  try {
+    jobsForSitemap = JSON.parse(readFileSync('src/_data/jobs.json', 'utf8'));
+  } catch (err) {
+    fail('sitemap', `src/_data/jobs.json did not parse: ${err.message}`);
+  }
+  if (Array.isArray(jobsForSitemap)) {
+    for (const job of jobsForSitemap) {
+      const urlPath = `/work-with-us/${job.slug}/`;
+      if (job.published === true) {
+        const expected = latestOf(['src/pages/job-posting.njk', 'src/_data/jobs.json']);
+        const entry = byPath.get(urlPath);
+        if (!entry) fail('sitemap', `${urlPath} is published but missing from the sitemap`);
+        else if (entry.lastmod !== expected) {
+          fail('sitemap', `${urlPath} lastmod is ${entry.lastmod || '(missing)'}, expected ${expected}`);
+        }
+      } else if (byPath.has(urlPath)) {
+        fail('sitemap', `${urlPath} is unpublished but still in the sitemap`);
+      }
+    }
+  }
+}
+
+/* 10. Work-with-us notes are not customer leads. Jobs render, with
+ *     JobPosting markup, only when published is true. */
+const PARTNER_FORMS = ['trade-partner', 'supplier', 'job-interest'];
+const clientData = JSON.parse(readFileSync('src/_data/client.json', 'utf8'));
+const todayIso = new Date().toISOString().slice(0, 10);
+
+function namesCity(text, town) {
+  const escaped = String(town).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  if (String(town).toLowerCase() === 'washington') {
+    return /\bwashington\b(?!\s+county)/i.test(text);
+  }
+  return new RegExp(`\\b${escaped}\\b`, 'i').test(text);
+}
+
+let jobs = null;
+try {
+  jobs = JSON.parse(readFileSync('src/_data/jobs.json', 'utf8'));
+} catch (err) {
+  fail('jobs', `src/_data/jobs.json did not parse: ${err.message}`);
+}
+if (!Array.isArray(jobs)) {
+  fail('jobs', 'src/_data/jobs.json must be an array');
+  jobs = [];
+}
+
+const slugs = new Set();
+const publishedJobs = [];
+for (const job of jobs) {
+  const slug = job && job.slug;
+  if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    fail('jobs', `slug ${JSON.stringify(slug)} must be lowercase words separated by hyphens`);
+    continue;
+  }
+  if (slugs.has(slug)) fail('jobs', `duplicate slug ${slug}`);
+  slugs.add(slug);
+  if (slug === 'thanks') fail('jobs', 'slug "thanks" is the form receipt');
+  if (typeof job.published !== 'boolean') fail('jobs', `${slug} published must be true or false`);
+  const built = jobPosting(job, clientData);
+  const errors = validateJobPosting(built);
+  if (errors.length) fail('jobs', `${slug}: ${errors.join(', ')}`);
+  const postingText = JSON.stringify(built);
+  for (const town of clientData.serviceArea?.towns || []) {
+    if (namesCity(postingText, town)) fail('jobs', `${slug} names a city (${town}). Use Washington County only.`);
+  }
+  if (job.ownerNote && postingText.includes(job.ownerNote)) {
+    fail('jobs', `${slug} ownerNote would be published`);
+  }
+  if (job.published === true && job.validThrough < todayIso) {
+    fail('jobs', `${slug} validThrough ${job.validThrough} is in the past, so Google will not show it`);
+  }
+  const pageFile = join(PUBLIC, 'work-with-us', slug, 'index.html');
+  if (job.published === true) {
+    publishedJobs.push(job);
+    if (!existsSync(pageFile)) {
+      fail('jobs', `${slug} is published but /work-with-us/${slug}/ was not built`);
+    } else {
+      const html = readFileSync(pageFile, 'utf8');
+      const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+      const found = blocks.some((block) => {
+        try {
+          return JSON.parse(block)['@type'] === 'JobPosting';
+        } catch {
+          return false;
+        }
+      });
+      if (!found) fail('jobs', `/work-with-us/${slug}/ is missing JobPosting JSON-LD`);
+      if (job.ownerNote && html.includes(job.ownerNote)) fail('jobs', `${slug} ownerNote is in the built page`);
+    }
+  } else if (existsSync(pageFile)) {
+    fail('jobs', `${slug} is unpublished but /work-with-us/${slug}/ was built`);
+  }
+}
+
+const workFile = join(PUBLIC, 'work-with-us', 'index.html');
+if (!existsSync(workFile)) {
+  fail('jobs', '/work-with-us/ was not built');
+} else {
+  const html = readFileSync(workFile, 'utf8');
+  if (!html.includes('"@type": "ContactPage"') && !html.includes('"@type":"ContactPage"')) {
+    fail('jobs', '/work-with-us/ is missing ContactPage JSON-LD');
+  }
+  const hasPosting = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].some((m) => {
+    try {
+      return JSON.parse(m[1])['@type'] === 'JobPosting';
+    } catch {
+      return false;
+    }
+  });
+  if (publishedJobs.length === 0) {
+    if (hasPosting || html.includes('JobPosting')) {
+      fail('jobs', '/work-with-us/ emits JobPosting markup with nothing published');
+    }
+    if (!html.includes('No openings right now, but we')) {
+      fail('jobs', '/work-with-us/ is missing the no-openings line');
+    }
+  } else if (!hasPosting) {
+    fail('jobs', '/work-with-us/ has a published job but no JobPosting JSON-LD');
+  }
+  for (const job of publishedJobs) {
+    if (!html.includes(`/work-with-us/${job.slug}/`)) {
+      fail('jobs', `/work-with-us/ does not link the published job ${job.slug}`);
+    }
+  }
+  for (const note of jobs.map((job) => job.ownerNote).filter(Boolean)) {
+    if (html.includes(note)) fail('jobs', 'ownerNote is visible on /work-with-us/');
+  }
+  if (html.includes('name="request-quote"')) {
+    fail('jobs', '/work-with-us/ includes the estimate form');
+  }
+  for (const name of PARTNER_FORMS) {
+    const form = html.match(new RegExp(`<form\\b[^>]*\\bname="${name}"[^>]*>`, 'i'));
+    if (!form) fail('jobs', `/work-with-us/ is missing the ${name} form`);
+    else if (!/action="\/work-with-us\/thanks\/"/.test(form[0])) {
+      fail('jobs', `${name} must post to /work-with-us/thanks/`);
+    }
+  }
+}
+
+const thanksFile = join(PUBLIC, 'work-with-us', 'thanks', 'index.html');
+if (!existsSync(thanksFile)) {
+  fail('jobs', '/work-with-us/thanks/ was not built');
+} else {
+  const html = readFileSync(thanksFile, 'utf8');
+  const hits = html.split("gtag('event', 'partner_form_submit'").length - 1;
+  if (hits !== 1) fail('jobs', `/work-with-us/thanks/ fires partner_form_submit ${hits} time(s); expected 1`);
+  if (!html.includes("sessionStorage.getItem('hc_partner_submit')")) {
+    fail('jobs', '/work-with-us/thanks/ must read hc_partner_submit before the event');
+  }
+  if (!html.includes("sessionStorage.removeItem('hc_partner_submit')")) {
+    fail('jobs', '/work-with-us/thanks/ must clear hc_partner_submit so a reload does not count again');
+  }
+  for (const name of PARTNER_FORMS) {
+    if (!html.includes(`'${name}'`)) fail('jobs', `/work-with-us/thanks/ does not accept ${name}`);
+  }
+  if (html.includes("gtag('event', 'generate_lead'")) {
+    fail('jobs', '/work-with-us/thanks/ fires generate_lead. Partner notes are not customer leads.');
+  }
+  if (html.includes('hc_form_submit')) {
+    fail('jobs', '/work-with-us/thanks/ touches the customer-lead flag');
+  }
+}
+
+if (existsSync(analyticsPath)) {
+  const analytics = readFileSync(analyticsPath, 'utf8');
+  if (!analytics.includes('hc_partner_submit')) {
+    fail('jobs', 'analytics.js does not set hc_partner_submit');
+  }
+  if (!analytics.includes('postsToPartnerThanks')) {
+    fail('jobs', 'analytics.js does not keep partner notes off the customer-lead flag');
+  }
+}
+
+const llmsFile = join(PUBLIC, 'llms.txt');
+if (!existsSync(llmsFile)) fail('jobs', '/llms.txt was not built');
+else if (!readFileSync(llmsFile, 'utf8').includes('https://haggertyutah.com/work-with-us/')) {
+  fail('jobs', '/llms.txt does not link /work-with-us/');
 }
 
 /* ------------------------------------------------------------------ */

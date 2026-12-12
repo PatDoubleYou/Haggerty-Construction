@@ -1,0 +1,62 @@
+{# Netlify form for people who might work with us. Not the estimate form.
+   Set formName, formHeading, submitLabel, subject, roleLabel, and roleHint
+   before including. companyRequired true asks for a company. #}
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+        <h3 id="{{ formName }}-heading" class="h4 mb-3">{{ formHeading }}</h3>
+        <div class="bg-surface-card rounded-4 shadow-lg p-4 p-md-5 border border-secondary mb-5">
+            <form name="{{ formName }}" data-netlify="true" netlify-honeypot="website" method="POST" action="/work-with-us/thanks/" aria-labelledby="{{ formName }}-heading">
+                <input type="hidden" name="form-name" value="{{ formName }}">
+                <input type="hidden" name="form_type" value="{{ formName }}">
+                <input type="hidden" name="subject" value="{{ subject }}">
+                <input type="hidden" name="source_page" value="{{ page.url }}">
+                {% include "components/attribution-fields.html" %}
+
+                <p class="visually-hidden" aria-hidden="true">
+                    <label>Don't fill this out if you're human:
+                        <input name="website" tabindex="-1" autocomplete="off">
+                    </label>
+                </p>
+
+                <div class="mb-3">
+                    <label for="{{ formName }}-name" class="form-label">Name *</label>
+                    <input type="text" class="form-control" id="{{ formName }}-name" name="name" autocomplete="name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="{{ formName }}-company" class="form-label">{{ companyLabel }}{% if companyRequired %} *{% endif %}</label>
+                    <input type="text" class="form-control" id="{{ formName }}-company" name="company" autocomplete="organization"{% if companyRequired %} required{% endif %}>
+                </div>
+                <div class="mb-3">
+                    <label for="{{ formName }}-role" class="form-label">{{ roleLabel }} *</label>
+                    <input type="text" class="form-control" id="{{ formName }}-role" name="role" autocomplete="organization-title" required aria-describedby="{{ formName }}-role-hint">
+                    <p id="{{ formName }}-role-hint" class="text-muted small mt-2 mb-0">{{ roleHint }}</p>
+                </div>
+                <div class="mb-3">
+                    <label for="{{ formName }}-email" class="form-label">Email *</label>
+                    <input type="email" class="form-control" id="{{ formName }}-email" name="email" autocomplete="email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="{{ formName }}-phone" class="form-label">Phone *</label>
+                    <input type="tel" class="form-control" id="{{ formName }}-phone" name="phone" autocomplete="tel" required>
+                </div>
+                <div class="mb-3">
+                    <label for="{{ formName }}-area" class="form-label">Where you can work</label>
+                    <input type="text" class="form-control" id="{{ formName }}-area" name="service_area" autocomplete="off">
+                </div>
+                <div class="mb-3">
+                    <label for="{{ formName }}-message" class="form-label">Message</label>
+                    <textarea class="form-control" id="{{ formName }}-message" name="message" rows="4"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="{{ formName }}-link" class="form-label">A link</label>
+                    <input type="url" class="form-control" id="{{ formName }}-link" name="link" placeholder="https://" autocomplete="url">
+                    <p class="text-muted small mt-2 mb-0">Optional. A page that shows your work, or your company's site.</p>
+                </div>
+                <p class="form-required">* Required. If this fits work we have, we will write back. This is not a request for an estimate.</p>
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg mb-2">{{ submitLabel }}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

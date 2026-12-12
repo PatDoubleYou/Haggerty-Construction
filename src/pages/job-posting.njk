@@ -1,0 +1,41 @@
+---
+layout: base.html
+theme: light
+pagination:
+  data: openJobs
+  size: 1
+  alias: job
+permalink: "work-with-us/{{ job.slug }}/"
+eleventyComputed:
+  metaTitle: "{{ job.title }} job in Washington County | Haggerty Construction"
+  description: "{{ job.summary }}"
+  tagTitle: "{{ job.title }}"
+---
+
+<section class="hero-section">
+    <div class="container">
+        <p class="mb-3"><a href="/work-with-us/#jobs" class="link-light">All jobs</a></p>
+        <h1 class="hero-title">{{ job.title }}</h1>
+        <p class="hero-body mb-0">{{ job.summary }}</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8">
+                {% include "components/job-body.html" %}
+                <p class="mt-4">If this is not the right fit, you can still send a note. If it fits work we have, we will write back.</p>
+            </div>
+        </div>
+        {% set formName = "job-interest" %}
+        {% set formHeading = "Tell us about yourself" %}
+        {% set submitLabel = "Send your note" %}
+        {% set subject = "Job interest note from the website" %}
+        {% set roleLabel = "The work you do" %}
+        {% set roleHint = "Your trade or the role you want, in a few words." %}
+        {% set companyLabel = "Company, if you have one" %}
+        {% set companyRequired = false %}
+        {% include "components/partner-form.html" %}
+    </div>
+</section>
