@@ -118,7 +118,7 @@ eleventyComputed:
             {% asyncEach p in photos %}
             <div class="{% if p.wide %}col-12{% else %}col-md-6{% endif %}">
                 <figure class="mb-0">
-                    <div class="photo-frame">
+                    <div class="photo-frame project-photo">
                         {% if p.wide %}
                         {% image p.src, p.alt, 'd-block', 'lazy', '100vw', 'img-fluid w-100' %}
                         {% elif p.full %}
