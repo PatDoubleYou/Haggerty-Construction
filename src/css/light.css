@@ -137,6 +137,14 @@
     background: var(--scrim-hero);
 }
 
+/* On a phone the type sits on the bright part of the photo. The solid scrim
+   is an existing token, used only at this width so the words stay readable. */
+@media (max-width: 767.98px) {
+    .theme-light .hero-on-photo::before {
+        background: var(--scrim-solid);
+    }
+}
+
 .theme-light .hero-home .container {
     padding-top: 120px;
     padding-bottom: 80px;
