@@ -374,6 +374,13 @@ for (const file of pages) {
   }
   const scriptHits = html.split('/assets/js/analytics.js').length - 1;
   if (scriptHits !== 1) fail('analytics', `${url} loads analytics.js ${scriptHits} time(s); expected 1`);
+  const internalSet = html.indexOf("gtag('set', { traffic_type: 'internal' })");
+  const gaConfig = html.indexOf("gtag('config', 'G-JCE28PJHNE')");
+  if (internalSet === -1 || !html.includes('hc_internal') || !html.includes('replaceState')) {
+    fail('analytics', `${url} is missing the internal-traffic opt-out (?internal=1)`);
+  } else if (gaConfig !== -1 && internalSet > gaConfig) {
+    fail('analytics', `${url} sets traffic_type after the GA4 config`);
+  }
   if (html.includes('netlify-honeypot') && !html.includes('name="website"')) {
     fail('form', `${url} sets netlify-honeypot but has no matching website field`);
   }

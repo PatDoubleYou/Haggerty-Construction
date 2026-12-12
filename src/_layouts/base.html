@@ -80,6 +80,55 @@
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
+
+        // Owner and crew opt this browser out of public reports. ?internal=1
+        // sets a first-party cookie and localStorage for about two years.
+        // ?internal=0 clears both. The param is then removed from the address
+        // bar. See OPERATIONS.md. This runs before config so the page view
+        // and every later event carry traffic_type.
+        var internalTraffic = false;
+        (function () {
+            var KEY = 'hc_internal';
+            var TWO_YEARS = 63072000;
+            function writeFlag() {
+                try { localStorage.setItem(KEY, String(Date.now() + TWO_YEARS * 1000)); } catch (e) {}
+                var secure = location.protocol === 'https:' ? '; Secure' : '';
+                document.cookie = KEY + '=1; Path=/; Max-Age=' + TWO_YEARS + '; SameSite=Lax' + secure;
+            }
+            function clearFlag() {
+                try { localStorage.removeItem(KEY); } catch (e) {}
+                var secure = location.protocol === 'https:' ? '; Secure' : '';
+                document.cookie = KEY + '=; Path=/; Max-Age=0; SameSite=Lax' + secure;
+            }
+            function flagged() {
+                try {
+                    var raw = localStorage.getItem(KEY);
+                    if (raw) {
+                        if (Number(raw) > Date.now()) return true;
+                        localStorage.removeItem(KEY);
+                    }
+                } catch (e) {}
+                return /(?:^|;)\s*hc_internal=1(?:;|$)/.test(document.cookie);
+            }
+            var choice = null;
+            try {
+                var params = new URLSearchParams(location.search);
+                if (params.has('internal')) {
+                    choice = params.get('internal');
+                    if (choice === '1') writeFlag();
+                    else if (choice === '0') clearFlag();
+                    params.delete('internal');
+                    var query = params.toString();
+                    history.replaceState(history.state, '', location.pathname + (query ? '?' + query : '') + location.hash);
+                }
+            } catch (e) {}
+            if (choice !== '0' && (choice === '1' || flagged())) {
+                if (choice !== '1') writeFlag();
+                internalTraffic = true;
+            }
+        })();
+        if (internalTraffic) gtag('set', { traffic_type: 'internal' });
+
         if (['haggertyutah.com', 'www.haggertyutah.com'].indexOf(window.location.hostname) !== -1) {
             var gtagScript = document.createElement('script');
             gtagScript.async = true;
@@ -87,7 +136,8 @@
             document.head.appendChild(gtagScript);
 
             gtag('js', new Date());
-            gtag('config', 'G-JCE28PJHNE');
+            if (internalTraffic) gtag('config', 'G-JCE28PJHNE', { traffic_type: 'internal' });
+            else gtag('config', 'G-JCE28PJHNE');
         }
     </script>
     <script src="/assets/js/analytics.js" defer data-ga="G-JCE28PJHNE"></script>

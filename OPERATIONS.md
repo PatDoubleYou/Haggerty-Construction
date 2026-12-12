@@ -76,7 +76,8 @@ business schema does not include a street address or review markup, that
 service and project pages have a breadcrumb list, and that `/success/` fires
 `generate_lead` once, only after a real submit, and not the old form events.
 It also checks that every page's canonical is the path with no query string,
-and that every Netlify form includes the attribution fields.
+that every Netlify form includes the attribution fields, and that
+`traffic_type` is set before the GA4 config.
 
 `npm run smoke` (`scripts/smoke.mjs`) is the one that would have caught the
 July outage. The bug existed only in the interaction between this repo and a
@@ -173,6 +174,18 @@ Both Netlify forms (`request-quote` and `lead-magnet`) include these inputs in t
 | `ga_client_id` | GA4 client id |
 
 `utm_content` is stored on the first touch. It is not a form field.
+
+### Internal traffic
+
+Share this link with the owner and the crew, once per browser:
+
+[https://haggertyutah.com/?internal=1](https://haggertyutah.com/?internal=1)
+
+Any page works. `https://haggertyutah.com/gallery/?internal=1` does the same thing. The visit sets a first-party cookie `hc_internal` and a `localStorage` value of the same name for about two years (a browser may keep the cookie for about 400 days; each later visit from that browser refreshes both). From then on, the page calls `gtag('set', { traffic_type: 'internal' })` before `gtag('config', ...)`, and the config itself includes `traffic_type: 'internal'`. Later events on that page inherit it. In GA4, add an internal-traffic data filter on `traffic_type` equals `internal` (Admin → Data collection and modification → Data filters) so those hits stay out of reports.
+
+To turn it off on that browser, open [https://haggertyutah.com/?internal=0](https://haggertyutah.com/?internal=0).
+
+The script removes `internal` from the address bar with `history.replaceState` and leaves any other query parameters in place. The canonical tag is still the path only, so `?internal=1` is not a second indexed URL.
 
 ## Recommended, not yet done
 
