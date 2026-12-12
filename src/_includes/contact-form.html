@@ -15,6 +15,7 @@
                 <input type="hidden" name="form-name" value="request-quote" />
                 <input type="hidden" name="source_page" value="{{ page.url }}">
                 <input type="hidden" name="form_identifier" value="Request for Estimate">
+                {% include "components/attribution-fields.html" %}
 
                 <!-- Honeypot: hidden from humans, irresistible to link-spam bots. Real visitors leave it blank.
                      The input name must match netlify-honeypot on the form. Netlify's built-in spam filter stays on. Do not add a captcha. -->
@@ -75,7 +76,7 @@
             </form>
             <div class="text-center mt-3">
                 <p class="text-muted mb-1" style="font-size: 0.9rem;">Prefer to talk? Just give us a call.</p>
-                <a href="tel:+14354141974" class="btn btn-outline-light btn-lg px-4 ga-phone-link" id="cta-phone-call">
+                <a href="tel:+14354141974" class="btn btn-outline-light btn-lg px-4 ga-phone-link" id="cta-phone-call" data-cta-location="form">
                     <i class="bi bi-telephone-fill me-2"></i>(435) 414-1974
                 </a>
             </div>

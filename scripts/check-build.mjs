@@ -33,6 +33,27 @@ const GA_ID = 'G-JCE28PJHNE';
 const failures = [];
 const fail = (check, msg) => failures.push({ check, msg });
 
+const ATTRIBUTION_FIELDS = [
+  'first_source',
+  'first_medium',
+  'first_campaign',
+  'first_term',
+  'gclid',
+  'landing_page',
+  'referrer',
+  'last_source',
+  'last_medium',
+  'ga_client_id',
+];
+
+/* Built file → the path visitors request. index.html is the directory URL. */
+function outputPath(file) {
+  const rel = relative(PUBLIC, file).split('\\').join('/');
+  if (rel === 'index.html') return '/';
+  if (rel.endsWith('/index.html')) return `/${rel.slice(0, -'index.html'.length)}`;
+  return `/${rel}`;
+}
+
 /* ------------------------------------------------------------------ */
 /* Collect built pages                                                 */
 /* ------------------------------------------------------------------ */
@@ -166,15 +187,14 @@ for (const file of pages) {
   const html = readFileSync(file, 'utf8');
   const url = '/' + relative(PUBLIC, file).replace(/index\.html$/, '').replace(/\.html$/, '');
 
-  /* 3. Exactly one canonical, absolute, on the canonical host. */
+  /* 3. Exactly one canonical: https://<canonical host><path>, no query or hash.
+   *    A Business Profile URL with ?utm_* must not be a second indexed page. */
   const canonicals = [...html.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)"/g)].map((m) => m[1]);
+  const expectedCanonical = `https://${CANONICAL_HOST}${outputPath(file)}`;
   if (canonicals.length !== 1) {
     fail('canonical', `${url} has ${canonicals.length} canonical tags (expected exactly 1)`);
-  } else {
-    const href = canonicals[0];
-    if (!href.startsWith('https://')) fail('canonical', `${url} canonical is not absolute https: ${href}`);
-    else if (new URL(href).host !== CANONICAL_HOST)
-      fail('canonical', `${url} canonical points at ${new URL(href).host}, expected ${CANONICAL_HOST}`);
+  } else if (canonicals[0] !== expectedCanonical) {
+    fail('canonical', `${url} canonical is ${canonicals[0]}, expected ${expectedCanonical} with no query string`);
   }
 
   /* 4. Analytics must be present on every page. Losing the tag silently is how
@@ -188,6 +208,16 @@ for (const file of pages) {
     const action = m[1];
     if (action.startsWith('/') && !resolves(action) && !matchesRedirect(action)) {
       fail('form-action', `${url} posts to ${action}, which does not exist in the build`);
+    }
+  }
+
+  /* 5b. Netlify only registers inputs that are in the built HTML. The
+   *     attribution fields have to be there even though JavaScript fills them. */
+  for (const m of html.matchAll(/<form\b[^>]*\bdata-netlify="true"[^>]*>[\s\S]*?<\/form>/gi)) {
+    for (const name of ATTRIBUTION_FIELDS) {
+      if (!m[0].includes(`name="${name}"`)) {
+        fail('form', `${url} Netlify form is missing hidden field ${name}`);
+      }
     }
   }
 
@@ -291,15 +321,48 @@ for (const file of pages) {
   }
 }
 
-/* 9. Estimate-form leads are one event, on the thank-you page only. Phone and
- *    email taps share one contact_click listener. */
+/* 9. Estimate-form leads are one event, on the thank-you page only, and only
+ *    after an on-site submit set the session flag. Phone and email taps share
+ *    one contact_click listener. Attribution and the other events live in
+ *    analytics.js, loaded once on every page. */
 const successHtml = existsSync(join(PUBLIC, 'success', 'index.html'))
   ? readFileSync(join(PUBLIC, 'success', 'index.html'), 'utf8')
   : '';
 const leadHits = successHtml.split("gtag('event', 'generate_lead'").length - 1;
 if (leadHits !== 1) fail('analytics', `/success/ fires generate_lead ${leadHits} time(s); expected 1`);
+if (!successHtml.includes("sessionStorage.getItem('hc_form_submit')")) {
+  fail('analytics', '/success/ must read the form-submit flag before generate_lead');
+}
+if (!successHtml.includes("sessionStorage.removeItem('hc_form_submit')")) {
+  fail('analytics', '/success/ must clear the form-submit flag so a reload does not count again');
+}
+if (!successHtml.includes("data.form_name !== 'request-quote'")) {
+  fail('analytics', '/success/ must only count a request-quote submit');
+}
 for (const retired of ["gtag('event', 'form_submit'", "gtag('event', 'form_submission'", "gtag('event', 'phone_call_click'"]) {
   if (successHtml.includes(retired)) fail('analytics', `/success/ still fires a retired event: ${retired}`);
+}
+const analyticsPath = join(PUBLIC, 'assets', 'js', 'analytics.js');
+if (!existsSync(analyticsPath)) {
+  fail('analytics', 'public/assets/js/analytics.js is missing');
+} else {
+  const analytics = readFileSync(analyticsPath, 'utf8');
+  for (const piece of [
+    'hc_first_touch',
+    'hc_last_touch',
+    'hc_form_submit',
+    'cta_click',
+    'form_start',
+    'photo_view',
+    'scroll_depth',
+    '25, 50, 75, 90',
+    'first_source',
+    'ga_client_id',
+    'sticky_bottom_bar',
+    'service_card',
+  ]) {
+    if (!analytics.includes(piece)) fail('analytics', `analytics.js is missing ${piece}`);
+  }
 }
 for (const file of pages) {
   const html = readFileSync(file, 'utf8');
@@ -309,6 +372,8 @@ for (const file of pages) {
   if (url !== '/success/' && html.includes("gtag('event', 'generate_lead'")) {
     fail('analytics', `${url} fires generate_lead; that event belongs only on /success/`);
   }
+  const scriptHits = html.split('/assets/js/analytics.js').length - 1;
+  if (scriptHits !== 1) fail('analytics', `${url} loads analytics.js ${scriptHits} time(s); expected 1`);
   if (html.includes('netlify-honeypot') && !html.includes('name="website"')) {
     fail('form', `${url} sets netlify-honeypot but has no matching website field`);
   }

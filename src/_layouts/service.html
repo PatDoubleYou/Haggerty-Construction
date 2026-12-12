@@ -387,7 +387,7 @@ theme: 'light'
         <div class="row g-4 mb-5">
             {% for spoke in spokeServices %}
             <div class="col-md-6 col-lg-4">
-                <a href="{{ spoke.url }}" class="text-decoration-none">
+                <a href="{{ spoke.url }}" class="text-decoration-none" data-cta-location="service_card">
                     <div class="card service h-100 border-0 p-4">
                         <h3 class="h5 card-title fw-bold mb-2">{{ spoke.title }}</h3>
                         <p class="card-text text-muted mb-0">{{ spoke.description }}</p>
@@ -407,7 +407,7 @@ theme: 'light'
         <div class="row g-4">
             {% for svc in relatedServices %}
             <div class="col-md-4">
-                <a href="{{ svc.url }}" class="text-decoration-none">
+                <a href="{{ svc.url }}" class="text-decoration-none" data-cta-location="service_card">
                     <div class="card service h-100 border-0 p-4">
                         <h3 class="h5 card-title fw-bold mb-2">{{ svc.title }}</h3>
                         <p class="card-text text-muted mb-0">{{ svc.description }}</p>

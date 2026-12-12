@@ -6,8 +6,8 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    <!--Swap our for actual link-->
-    <link rel="canonical" href="https://{{ client.domain }}{{ page.url }}">
+    <!-- Path only. Campaign query strings are not part of the indexed URL. -->
+    <link rel="canonical" href="{{ page.url | canonicalUrl }}">
     {# A room page with one story stays reachable. It is not indexed until a second story is published. #}
     {% if page.url | isThinProjectPage %}
     <meta name="robots" content="noindex,follow">
@@ -22,7 +22,7 @@
     <meta property="og:title" content="{{ metaTitle }}" />
     <meta property="og:description" content="{{ description }}" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://{{ client.domain }}{{ page.url }}" />
+    <meta property="og:url" content="{{ page.url | canonicalUrl }}" />
     <meta property="og:image" content="https://{{ client.domain }}/images/social.jpg" />
     <meta property="og:image:secure_url" content="https://{{ client.domain }}/images/social.jpg" />
 
@@ -90,6 +90,7 @@
             gtag('config', 'G-JCE28PJHNE');
         }
     </script>
+    <script src="/assets/js/analytics.js" defer data-ga="G-JCE28PJHNE"></script>
 
     <!-- One listener for every tel: and mailto: link. See OPERATIONS.md. -->
     <script defer>

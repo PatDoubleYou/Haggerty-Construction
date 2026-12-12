@@ -183,6 +183,13 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter('isThinProjectPage', (url) => contentDates.isThinProjectPage(url));
   eleventyConfig.addFilter('inSitemap', (page) => contentDates.inSitemap(page));
   eleventyConfig.addFilter('contentLastmod', (page) => contentDates.contentLastmod(page));
+  // Absolute canonical with the path only. Query strings (Business Profile
+  // UTMs and the like) must not become a second indexed URL.
+  eleventyConfig.addFilter('canonicalUrl', (url) => {
+    const pathOnly = String(url == null || url === '' ? '/' : url).split('?')[0].split('#')[0];
+    const path = pathOnly.startsWith('/') ? pathOnly : `/${pathOnly}`;
+    return `https://${client.domain}${path}`;
+  });
   eleventyConfig.addFilter('projectsWithTag', (projects, slug) => {
     return (projects || []).filter((item) => roomTagsOf(item.data && item.data.tags).includes(slug));
   });

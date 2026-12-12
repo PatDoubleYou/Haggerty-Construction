@@ -3,6 +3,7 @@
                  <p class="text-muted small mb-4">{{ leadMagnetDescription | default("Our 12-page example estimate and Project Success Plan, the same paperwork every client gets. Enter your email and we'll send it within one business day.") }}</p>
                  <form name="lead-magnet" data-netlify="true" netlify-honeypot="website" method="POST" action="/plan-sent/">
                      <input type="hidden" name="form-name" value="lead-magnet" />
+                     {% include "components/attribution-fields.html" %}
                      <!-- Honeypot: hidden from humans, irresistible to link-spam bots. Real visitors leave it blank. -->
                      <p class="visually-hidden" aria-hidden="true">
                          <label>Don't fill this out if you're human:

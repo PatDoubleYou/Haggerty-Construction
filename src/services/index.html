@@ -77,7 +77,7 @@ services:
         <div class="row g-4">
             {% asyncEach svc in services %}
             <div class="col-md-6">
-                <a href="{{ svc.url }}" class="text-decoration-none">
+                <a href="{{ svc.url }}" class="text-decoration-none" data-cta-location="service_card">
                     <div class="card service h-100 border-0">
                         {% if svc.image %}
                         {% image svc.image, svc.alt, 'card-img-top', 'lazy', '(min-width: 768px) 50vw, 100vw' %}

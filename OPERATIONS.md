@@ -35,16 +35,21 @@ silently, which is the dangerous kind.
    → `domain` feeds the canonical tag, `og:url`, the sitemap, and the schema
    block. It must match Netlify's **primary domain** setting. If you want to
    switch between apex and www, change *both*, or neither. Changing one
-   recreates the outage.
+   recreates the outage. The tag is that host plus the page path, with no
+   query string (`{{ page.url | canonicalUrl }}` in the base layout). A
+   Business Profile link such as
+   `/?utm_source=gbp&utm_medium=organic&utm_campaign=local-listing` still
+   canonicalizes to `https://haggertyutah.com/`.
 
 2. **`_redirects` must never redirect the canonical host away from itself.**
    Netlify already handles the non-canonical host. Adding your own rule for it
    is how you get a loop.
 
 3. **`/success/` must exist.** It is the `action` target of the contact form
-   and the only place the estimate form fires `generate_lead`. If it 404s,
-   leads still reach the Netlify forms inbox but you are flying blind on
-   where they came from.
+   and the only place the estimate form fires `generate_lead`. The event
+   fires only after an on-site submit set a session flag. A direct hit does
+   not count. If the page 404s, leads still reach the Netlify forms inbox
+   but you are flying blind on where they came from.
 
 ## The checks
 
@@ -69,7 +74,9 @@ that is indexable or listed in the sitemap. It also checks that every page has
 one title, one meta description, and one H1, that JSON-LD parses, that the
 business schema does not include a street address or review markup, that
 service and project pages have a breadcrumb list, and that `/success/` fires
-`generate_lead` once and not the old form events.
+`generate_lead` once, only after a real submit, and not the old form events.
+It also checks that every page's canonical is the path with no query string,
+and that every Netlify form includes the attribution fields.
 
 `npm run smoke` (`scripts/smoke.mjs`) is the one that would have caught the
 July outage. The bug existed only in the interaction between this repo and a
@@ -105,20 +112,67 @@ pass, so it gets moved onto the tokens at the moment it goes live.
 
 ## Analytics events
 
-Mark these as key events in GA4 (Admin → Data display → Events → Mark as key event). Do not also mark the old names. Those were removed because they counted the same lead twice, or only some of the links.
+`src/assets/js/analytics.js` loads on every page from the base layout. It stores attribution, fills the hidden form fields, and sends the behavior events below. If `gtag` is missing or blocked, the script still stores attribution and the events are skipped. Nothing on the page throws.
+
+Mark `generate_lead` and `contact_click` as key events in GA4 (Admin → Data display → Events → Mark as key event). Do not also mark the old names. Those were removed because they counted the same lead twice, or only some of the links. Do not mark the behavior events below as key events. They describe the path. They are not leads.
 
 | Event | When it fires | Parameters |
 | --- | --- | --- |
-| `generate_lead` | Once, on `/success/`, after someone submits the estimate form. A reload or the back button does not fire it again. It does not also fire when they press the button. | `page_location` is the full thank-you URL. `form_id` is `request-quote`. |
+| `generate_lead` | On `/success/`, only when this browser just submitted the estimate form. The script sets `sessionStorage` key `hc_form_submit` on submit and `/success/` reads it, then deletes it. A direct hit, a reload, or the back button does not fire it. It does not fire when they press the button. The honeypot does not set the flag. | `form_id` and `form_name` are `request-quote`. `form_location` is the path of the page with the form. `page_location` is the full thank-you URL. |
 | `contact_click` | Once per tap on any `tel:` or `mailto:` link. One listener in the base layout covers the header, footer, call bar, and the form. | `method` is `phone` or `email`. `page_location` is the full URL of the page they were on. |
+| `cta_click` | A tap on a main call to action. Phone and email taps also fire `contact_click`. | `cta_location` is where it sat: `hero`, `sticky_bottom_bar`, `header`, `service_card`, `spotlight` (the featured project), `closing` (the dark band), `footer`, `form` (the phone link under the estimate form), `thank_you`. `cta_type` is `call`, `email`, `quote_form`, or `link`. |
+| `form_start` | The first time someone focuses a Netlify form on that page. | `form_name` (`request-quote` or `lead-magnet`). `page_path` is the path. |
+| `photo_view` | A click on a gallery tile, a home-page bento photo, a service gallery, before-and-after, plan, or feature photo, or a project story photo. Once per photo per page. There is no lightbox. The click is the view. | `image_name` is the alt text, or the file name. `page_path` is the path. |
+| `scroll_depth` | The first time that page view reaches 25%, 50%, 75%, and 90% of the scrollable page. A short page that does not scroll does not fire. | `percent_scrolled` is `25`, `50`, `75`, or `90`. |
+
+`page_view` already covers opening a project or a service. Do not add `project_view` or `service_view`.
 
 `form_field_complete` still fires as someone moves through the estimate form. It sends the field name and the step number only, never what they typed. It shows where people drop off. Do not mark it as a key event.
 
 `lead_magnet_submit` still fires on `/plan-sent/` when someone asks for the example plan. That is a different form. It is not `generate_lead`.
 
-Removed: `form_submit`, `form_submission`, and `phone_call_click`. The Google Ads tag still loads on the first view of `/success/`. Point that conversion at `generate_lead`, not at `form_submit`.
+Removed: `form_submit`, `form_submission`, and `phone_call_click`. The Google Ads tag loads with the real `generate_lead`, not on a bare view of `/success/`. Point that conversion at `generate_lead`, not at `form_submit`.
 
 The estimate form keeps Netlify's built-in spam filter on, plus the honeypot (`netlify-honeypot="website"`). Do not add a captcha.
+
+### First touch and last touch
+
+On the first landing, if nothing is stored yet, the script saves one record in `localStorage` under `hc_first_touch`. If `localStorage` is blocked, it uses a cookie of the same name. It does not overwrite that record.
+
+The record is `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `gclid`, the landing page path (no query string), `document.referrer`, and an ISO timestamp.
+
+`hc_last_touch` holds the latest source, medium, and `gclid`. It updates when this landing has a campaign tag, a `gclid`, or a referrer from another site. Moving between our own pages does not replace it. A later direct visit leaves the previous last touch in place. The first visit with nothing stored is `(direct)` / `(none)`.
+
+When the URL has no UTM tags:
+
+| What we see | Source | Medium |
+| --- | --- | --- |
+| `gclid` and no source or medium | `google` | `cpc` |
+| Google, Bing, Yahoo, DuckDuckGo, Ecosia, Baidu, Yandex | that site | `organic` |
+| Facebook, Instagram, X, LinkedIn, Pinterest, YouTube, TikTok, Nextdoor | that site | `social` |
+| Any other outside site | the hostname | `referral` |
+| No outside referrer | `(direct)` | `(none)` |
+
+UTM tags win over the referrer. A `gclid` with no medium is `cpc`.
+
+### Hidden form fields
+
+Both Netlify forms (`request-quote` and `lead-magnet`) include these inputs in the HTML, so Netlify's form detection registers them. The script fills them on load and again on submit. `ga_client_id` comes from the `_ga` cookie, or from `gtag('get', 'G-JCE28PJHNE', 'client_id')` when that cookie is not there yet. On a deploy preview the real tag does not load, so the client id stays empty unless a `_ga` cookie is already present.
+
+| Field | Value |
+| --- | --- |
+| `first_source` | First-touch source |
+| `first_medium` | First-touch medium |
+| `first_campaign` | First-touch campaign |
+| `first_term` | First-touch term |
+| `gclid` | The latest Google click id, or the first-touch one |
+| `landing_page` | Path of the first landing |
+| `referrer` | `document.referrer` on that first landing |
+| `last_source` | Last-touch source |
+| `last_medium` | Last-touch medium |
+| `ga_client_id` | GA4 client id |
+
+`utm_content` is stored on the first touch. It is not a form field.
 
 ## Recommended, not yet done
 

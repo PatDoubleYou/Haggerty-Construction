@@ -1,12 +1,12 @@
 {# Slim phone bar for small screens. CSS hides it on desktop. The script hides it
    while the estimate form is on screen so it does not cover the submit button. #}
 <nav class="sticky-cta-bar" aria-label="Call or request a free estimate">
-    <a class="sticky-cta-call" href="tel:+14354141974">
+    <a class="sticky-cta-call" href="tel:+14354141974" data-cta-location="sticky_bottom_bar">
         <i class="bi bi-telephone-fill" aria-hidden="true"></i>
         <span>Call</span>
         <span class="visually-hidden"> {{ client.phoneFormatted }}</span>
     </a>
-    <a class="sticky-cta-estimate" href="{% include 'components/estimate-href.njk' %}">Free estimate</a>
+    <a class="sticky-cta-estimate" href="{% include 'components/estimate-href.njk' %}" data-cta-location="sticky_bottom_bar">Free estimate</a>
 </nav>
 <script>
 (function () {
