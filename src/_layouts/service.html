@@ -10,6 +10,7 @@ theme: 'light'
     heroImage(Alt)        hero photo, a /assets/images/... path
     content               the markdown body: the page's story, in our words
     planFor[]             { title, text }  "What we plan for up front"
+    planForEyebrow        small line above that list. Defaults to "Plan it slow".
     planForImages[]       { src, alt, caption }  real photos shown beside that list
     feature               { eyebrow, title, text, images[{ src, alt, caption }] }  a showcase
     pricing               { title, text }  "What it costs"
@@ -106,7 +107,7 @@ theme: 'light'
     <div class="container">
         <div class="row g-5">
             <div class="col-lg-4">
-                <span class="eyebrow">Plan it slow</span>
+                <span class="eyebrow">{{ planForEyebrow or "Plan it slow" }}</span>
                 <h2 class="mb-3">{{ planForTitle or "What we plan for up front." }}</h2>
                 {% if planForIntro %}<p class="lede mb-0">{{ planForIntro }}</p>{% endif %}
                 {% if planForImages %}

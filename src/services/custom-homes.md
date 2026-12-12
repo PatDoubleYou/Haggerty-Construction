@@ -24,12 +24,13 @@ eleventyNavigation:
 summaryPoints:
   - title: 'Who it is for'
     text: 'Families who own a lot, or who are looking at one, and want a home built for them.'
-  - title: 'How a build would run'
+  - title: 'How the build runs'
     text: 'The lot, the design, the budget and the schedule are agreed in writing before any work starts. One person to call. Every change written down.'
   - title: 'Booking for 2027'
-    text: 'A limited number of homes, so each one gets our full attention. We have not built a new home yet.'
-planForTitle: 'How we would run your build.'
-planForIntro: 'The same habits we already use on a remodel. Nothing starts until the plan is written down.'
+    text: 'A limited number of homes, with the plan, the budget and the schedule written down before any work starts.'
+planForEyebrow: 'Plan it all up front'
+planForTitle: 'How we run your build.'
+planForIntro: 'The lot, the design, the budget and the schedule are written down before any work starts.'
 planFor:
   - title: 'The lot and the design, first'
     text: 'If you own a lot, we start with where the house sits and the rooms you need. If you are still looking, we talk about the home first, and what the lot has to allow. Those choices are agreed before any work starts.'
@@ -43,15 +44,15 @@ planFor:
     text: 'You hear how the job is going while the work is underway, not only when something is wrong.'
 feature:
   eyebrow: 'From a remodel'
-  title: 'This is a remodel, not a new house.'
-  text: 'The rooms in these photos are from our last whole-home remodel. It covered the kitchen, the laundry room and two bathrooms. It finished on schedule. The only extensions were changes the owners asked for, and every one of them was written down.'
+  title: 'A whole-home remodel, planned up front.'
+  text: 'These rooms are from a whole-home remodel: the kitchen, the laundry room and two bathrooms. It finished on schedule. The only extensions were changes the owners asked for, and every one of them was written down.'
   images:
     - src: '/assets/images/projects/whole-home-kitchen-finished.jpg'
       alt: 'Finished kitchen from a whole-home remodel, with white cabinets to the ceiling and a dark island'
-      caption: 'The kitchen, from a remodel.'
+      caption: 'The kitchen from a whole-home remodel.'
     - src: '/assets/images/projects/primary-bath-tub-and-vanity.jpg'
       alt: 'Primary bathroom from the same whole-home remodel, with a freestanding tub and a double vanity'
-      caption: 'The primary bathroom, from the same remodel.'
+      caption: 'The primary bathroom from the same remodel.'
 capabilitiesEyebrow: 'First conversation'
 capabilitiesTitle: 'What to bring.'
 capabilities:
@@ -65,15 +66,15 @@ capabilities:
     text: 'When you hope to move in. We are booking builds for 2027, and we will tell you honestly if that fits.'
 faqs:
   - question: 'Have you built a custom home before?'
-    answer: 'Not yet. We are booking a limited number for 2027, and this is the first time we are taking on a new home. Our last whole-home remodel finished on schedule. The only extensions were changes the owners asked for, and every one of them was written down. A custom home would be planned the same way.'
+    answer: 'Not yet. Your home would be our first new build, which means it gets our full attention, with the same planning, crew and follow-through behind every remodel we''ve done.'
   - question: 'Do I need to own a lot already?'
     answer: 'No. If you own one, bring what you know about it. If you are still looking, we can talk about the home you want and what to look for in a lot.'
   - question: 'When could a home be built?'
-    answer: 'We are booking now for 2027. The first conversation is where we see if that timing works for you. We are keeping the number of homes small so each one gets our full attention.'
+    answer: 'We are booking now for 2027. The first conversation is where we see if that timing works for you.'
   - question: 'Do you handle the permits?'
-    answer: 'On a remodel, we are a licensed general contractor, and we pull the permits and schedule the inspections. A new home needs that same paperwork. If a job needs a license we do not hold, we say so before you hire us.'
+    answer: 'Yes. We are a licensed general contractor, so we pull the permits and schedule the inspections, the same as on a remodel. You do not touch the paperwork.'
   - question: 'What if I want a remodel instead?'
-    answer: 'Then start with a kitchen, a bathroom, or a whole-home remodel. Those are the jobs we do now. Tell us about the house anyway, and we will point you to the right page.'
+    answer: 'A kitchen, a bathroom, or a whole-home remodel is planned the same way. Tell us about the house, and we will point you to the right page.'
 relatedServices:
   - title: 'Home Remodeling'
     url: '/services/home-remodeling/'
@@ -90,11 +91,11 @@ If you want to build a custom home in Washington County, we are now booking a li
 
 This is for a family that owns a lot, or is looking at one, and wants a home built for them. The rooms, the kitchen, and how you live in the house day to day are chosen for your family. It is not a house that was already started for someone else.
 
-We are booking this work as a custom home builder in St. George. We have not built a new home yet. We are keeping the number small so each home gets our full attention.
+The build is planned the way we plan every remodel. You get a written plan, a budget, and a schedule before any work starts. Blake runs the job, so you have one person to call. Every change is written down. You get regular updates while the work is going.
 
-What we already know is how to plan a remodel and then finish it. Our last whole-home remodel finished on schedule. The only extensions were changes the owners asked for, and every one of them was written down. A custom home would be run the same way. You get a written plan, a budget, and a schedule before any work starts. You have one person to call. Every change is written down. You get regular updates while the work is going.
+Our last whole-home remodel finished on schedule. The only extensions were changes the owners asked for, and every one of them was written down.
 
-The photo at the top of this page is a kitchen from that remodel. It is not a new house.
+The photo at the top of this page is the kitchen from that remodel.
 
 [Read that whole-home remodel](/projects/whole-home-modernization-washington-county/).
 
