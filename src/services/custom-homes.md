@@ -45,7 +45,7 @@ planFor:
 feature:
   eyebrow: 'From a remodel'
   title: 'A whole-home remodel, planned up front.'
-  text: 'These rooms are from a whole-home remodel: the kitchen, the laundry room and two bathrooms. It finished on schedule. The only extensions were changes the owners asked for, and every one of them was written down.'
+  text: 'These rooms are from a whole-home remodel: the kitchen, the laundry room and two bathrooms. Most of the selections were planned up front. It was finished that summer.'
   images:
     - src: '/assets/images/projects/whole-home-kitchen-finished.jpg'
       alt: 'Finished kitchen from a whole-home remodel, with white cabinets to the ceiling and a dark island'
@@ -93,7 +93,7 @@ This is for a family that owns a lot, or is looking at one, and wants a home bui
 
 The build is planned the way we plan every remodel. You get a written plan, a budget, and a schedule before any work starts. Blake runs the job, so you have one person to call. Every change is written down. You get regular updates while the work is going.
 
-Our last whole-home remodel finished on schedule. The only extensions were changes the owners asked for, and every one of them was written down.
+On our last whole-home remodel, most of the selections were planned up front. It was finished that summer.
 
 The photo at the top of this page is the kitchen from that remodel.
 
