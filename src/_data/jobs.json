@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Carpenter",
+    "slug": "carpenter",
+    "published": false,
+    "datePosted": "2026-12-12",
+    "validThrough": "2027-06-30",
+    "employmentType": "FULL_TIME",
+    "summary": "Hands-on carpentry on remodels and on homes we get ready between tenants, in Washington County.",
+    "description": [
+      "You would build and install the woodwork on our remodels and on homes we get ready between tenants. That includes cabinets, trim, and the other carpentry a house needs.",
+      "We are a small crew. Blake runs each job, and he would be the person you work with.",
+      "Pay, hours, and benefits are not listed here. Ask when you write, and we will tell you."
+    ],
+    "ownerNote": "SAMPLE. Rewrite the title, summary, description, datePosted, validThrough, and employmentType before you set published to true. Leave pay, hours, and benefits out until you have decided the real ones. This note is never shown on the site."
+  }
+]

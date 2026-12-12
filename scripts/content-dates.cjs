@@ -205,6 +205,15 @@ function inSitemap(page) {
 function contentLastmod(page) {
   if (!page || !page.url) return '';
   const dates = [lastmodOfFile(page.inputPath)];
+  // Publishing a job is an edit of jobs.json. The page and any open posting
+  // take that date, the same way a story edit updates its room page.
+  if (
+    typeof page.url === 'string' &&
+    /^\/work-with-us\/(?:[^/]+\/)?$/.test(page.url) &&
+    page.url !== '/work-with-us/thanks/'
+  ) {
+    dates.push(lastmodOfFile('src/_data/jobs.json'));
+  }
   const slug = typeSlug(page.url);
   if (slug || page.url === '/projects/') {
     dates.push(lastmodOfFile('src/_data/projectTypes.json'));

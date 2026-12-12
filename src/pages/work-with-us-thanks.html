@@ -1,0 +1,50 @@
+---
+layout: base.html
+theme: light
+description: 'Haggerty Construction has your note. If it fits work we have, we will write back. This was not an estimate request.'
+metaTitle: 'We Have Your Note | Haggerty Construction'
+tagTitle: 'We Have Your Note'
+preloadImg: ''
+preloadCSS: ''
+permalink: work-with-us/thanks/
+eleventyExcludeFromCollections: true
+noindex: true
+---
+
+<section class="hero-section">
+    <div class="container">
+        <h1 class="hero-title">We have your note.</h1>
+        <p class="hero-body">If it fits work we have, we will write back.</p>
+        <p class="hero-body">This was not a request for an estimate. For a remodel on your own house, start there.</p>
+        <div class="hero-actions justify-content-center">
+            <a href="tel:+14354141974" class="btn btn-primary" data-cta-location="thank_you">
+                <i class="bi bi-telephone-fill me-2" aria-hidden="true"></i>(435) 414-1974
+            </a>
+            <a href="/#contact" class="btn btn-outline-light" data-cta-location="thank_you">Request an estimate</a>
+        </div>
+    </div>
+</section>
+
+<!-- Counts a real submit of a trade, supplier, or job note. A direct hit,
+     a reload, or the back button does not count. A filled honeypot never
+     sets the flag. This is not a customer lead. -->
+<script>
+    (function () {
+        var raw = null;
+        try { raw = sessionStorage.getItem('hc_partner_submit'); } catch (e) { return; }
+        try { sessionStorage.removeItem('hc_partner_submit'); } catch (e) {}
+        if (!raw || typeof gtag !== 'function') return;
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        if (nav && nav.type && nav.type !== 'navigate') return;
+        var data = {};
+        try { data = JSON.parse(raw) || {}; } catch (e) { return; }
+        var allowed = ['trade-partner', 'supplier', 'job-interest'];
+        if (!data || allowed.indexOf(data.form_type) === -1) return;
+        gtag('event', 'partner_form_submit', {
+            form_type: data.form_type,
+            form_name: data.form_type,
+            form_location: data.form_location || '',
+            page_location: window.location.href
+        });
+    })();
+</script>
