@@ -1,0 +1,9 @@
+{# Facts, description, and JobPosting markup for one open job. Expects `job`. #}
+<p>The work is in Washington County, Utah. {{ job.employmentType | employmentLabel }}.</p>
+<p>Posted {{ job.datePosted | jobDate }}. Open through {{ job.validThrough | jobDate }}.</p>
+<div class="prose">
+    {% for paragraph in job.description %}
+    <p>{{ paragraph }}</p>
+    {% endfor %}
+</div>
+<script type="application/ld+json">{{ job | jobPostingJson | safe }}</script>

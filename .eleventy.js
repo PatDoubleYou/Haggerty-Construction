@@ -5,6 +5,7 @@ const { makeResponsive, readDimensions, escapeAttr } = require('./scripts/image-
 const projectTypes = require('./src/_data/projectTypes.json');
 const client = require('./src/_data/client.json');
 const contentDates = require('./scripts/content-dates.cjs');
+const { jobPostingJson, employmentLabel } = require('./scripts/job-posting.cjs');
 
 const PROJECT_TYPE_SLUGS = new Set(projectTypes.map((type) => type.slug));
 
@@ -180,6 +181,14 @@ module.exports = function (eleventyConfig) {
   });
   eleventyConfig.addFilter('hasText', (value) => String(value || '').replace(/<[^>]*>/g, '').trim().length > 0);
   eleventyConfig.addFilter('articleJson', (story) => articleJson(story));
+  eleventyConfig.addFilter('jobPostingJson', (job) => jobPostingJson(job, client));
+  eleventyConfig.addFilter('employmentLabel', employmentLabel);
+  eleventyConfig.addFilter('jobDate', (value) => {
+    const match = String(value || '').match(/\d{4}-\d{2}-\d{2}/);
+    if (!match) return '';
+    const formatted = DateTime.fromISO(match[0], { zone: 'utc' });
+    return formatted.isValid ? formatted.toLocaleString(DateTime.DATE_FULL) : '';
+  });
   eleventyConfig.addFilter('isThinProjectPage', (url) => contentDates.isThinProjectPage(url));
   eleventyConfig.addFilter('inSitemap', (page) => contentDates.inSitemap(page));
   eleventyConfig.addFilter('contentLastmod', (page) => contentDates.contentLastmod(page));

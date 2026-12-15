@@ -77,7 +77,11 @@ service and project pages have a breadcrumb list, and that `/success/` fires
 `generate_lead` once, only after a real submit, and not the old form events.
 It also checks that every page's canonical is the path with no query string,
 that every Netlify form includes the attribution fields, and that
-`traffic_type` is set before the GA4 config.
+`traffic_type` is set before the GA4 config. It checks that `/work-with-us/`
+is in the sitemap, that the trade, supplier, and job forms post to
+`/work-with-us/thanks/` and fire `partner_form_submit` only after a real
+submit (never `generate_lead`), and that a job emits JobPosting markup only
+when `published` is true.
 
 `npm run smoke` (`scripts/smoke.mjs`) is the one that would have caught the
 July outage. The bug existed only in the interaction between this repo and a
@@ -122,7 +126,8 @@ Mark `generate_lead` and `contact_click` as key events in GA4 (Admin → Data di
 | `generate_lead` | On `/success/`, only when this browser just submitted the estimate form. The script sets `sessionStorage` key `hc_form_submit` on submit and `/success/` reads it, then deletes it. A direct hit, a reload, or the back button does not fire it. It does not fire when they press the button. The honeypot does not set the flag. | `form_id` and `form_name` are `request-quote`. `form_location` is the path of the page with the form. `page_location` is the full thank-you URL. |
 | `contact_click` | Once per tap on any `tel:` or `mailto:` link. One listener in the base layout covers the header, footer, call bar, and the form. | `method` is `phone` or `email`. `page_location` is the full URL of the page they were on. |
 | `cta_click` | A tap on a main call to action. Phone and email taps also fire `contact_click`. | `cta_location` is where it sat: `hero`, `sticky_bottom_bar`, `header`, `service_card`, `spotlight` (the featured project), `closing` (the dark band), `footer`, `form` (the phone link under the estimate form), `thank_you`. `cta_type` is `call`, `email`, `quote_form`, or `link`. |
-| `form_start` | The first time someone focuses a Netlify form on that page. | `form_name` (`request-quote` or `lead-magnet`). `page_path` is the path. |
+| `form_start` | The first time someone focuses a Netlify form on that page. | `form_name` (`request-quote`, `lead-magnet`, `trade-partner`, `supplier`, or `job-interest`). `page_path` is the path. |
+| `partner_form_submit` | On `/work-with-us/thanks/`, only when this browser just submitted a trade, supplier, or job note. The script sets `sessionStorage` key `hc_partner_submit` on submit and the thanks page reads it, then deletes it. A direct hit, a reload, or the back button does not fire it. The honeypot does not set the flag. It does not set `hc_form_submit` and it does not fire `generate_lead`. Do not mark it as a key event. It is not a customer lead. | `form_type` and `form_name` are the form name: `trade-partner`, `supplier`, or `job-interest`. `form_location` is the path of the page with the form. `page_location` is the full thank-you URL. |
 | `photo_view` | A click on a gallery tile, a home-page bento photo, a service gallery, before-and-after, plan, or feature photo, or a project story photo. Once per photo per page. There is no lightbox. The click is the view. | `image_name` is the alt text, or the file name. `page_path` is the path. |
 | `scroll_depth` | The first time that page view reaches 25%, 50%, 75%, and 90% of the scrollable page. A short page that does not scroll does not fire. | `percent_scrolled` is `25`, `50`, `75`, or `90`. |
 
@@ -158,7 +163,7 @@ UTM tags win over the referrer. A `gclid` with no medium is `cpc`.
 
 ### Hidden form fields
 
-Both Netlify forms (`request-quote` and `lead-magnet`) include these inputs in the HTML, so Netlify's form detection registers them. The script fills them on load and again on submit. `ga_client_id` comes from the `_ga` cookie, or from `gtag('get', 'G-JCE28PJHNE', 'client_id')` when that cookie is not there yet. On a deploy preview the real tag does not load, so the client id stays empty unless a `_ga` cookie is already present.
+Every Netlify form (`request-quote`, `lead-magnet`, `trade-partner`, `supplier`, and `job-interest`) includes these inputs in the HTML, so Netlify's form detection registers them. The script fills them on load and again on submit. `ga_client_id` comes from the `_ga` cookie, or from `gtag('get', 'G-JCE28PJHNE', 'client_id')` when that cookie is not there yet. On a deploy preview the real tag does not load, so the client id stays empty unless a `_ga` cookie is already present.
 
 | Field | Value |
 | --- | --- |
@@ -317,6 +322,46 @@ Do not hand-build a sync. When the internal app can emit files, it should
 write `src/projects/<slug>.md` in the front matter above and, for the photo
 grid, append to `src/_data/gallery.json`. The site already turns those files
 into pages. Until that exists, the markdown and the JSON are the source.
+
+## Jobs
+
+`/work-with-us/` is for trade partners, suppliers, and people looking for a job. It is linked from the footer. It is not in the top nav. The three notes are separate Netlify forms (`trade-partner`, `supplier`, `job-interest`). They post to `/work-with-us/thanks/` and fire `partner_form_submit`. They are not estimate requests and they do not fire `generate_lead`.
+
+The page does not state pay timing, insurance minimums, supplier payment terms, pay, hours, or benefits. Those facts are not invented. Comments marked `TODO(owner)` in `src/pages/work-with-us.njk` are the spots to add them after the owner writes the real answer. The sample job's `ownerNote` is the same kind of note. It is never rendered.
+
+After this deploys, the three new forms show up under
+[Netlify Forms](https://app.netlify.com/projects/mellow-stardust-1b26e1/forms).
+Add a notification email there if these notes should reach the inbox. Form
+detection is already on for the estimate form. A new form is picked up on the
+next production deploy.
+
+### Publish or unpublish a job
+
+One edit, in `src/_data/jobs.json`.
+
+Set `"published": true` to put the posting on `/work-with-us/` and at
+`/work-with-us/<slug>/`, with schema.org `JobPosting` markup. Set it back to
+`false` to take the posting and the markup off the site. `false` is the
+boolean, not the word in quotes. Anything other than `true` stays unpublished.
+When no row is published, the jobs section says there are no openings and the
+build emits no `JobPosting` markup.
+
+Before you set `published` to `true` on a row, rewrite it. The carpenter row
+is a sample. Change `title`, `summary`, `description`, `datePosted`,
+`validThrough`, and `employmentType`. `validThrough` has to be today or later
+or the build check fails, because Google will not show an expired posting.
+`datePosted` and `validThrough` are `YYYY-MM-DD`. `employmentType` is one of
+`FULL_TIME`, `PART_TIME`, `CONTRACTOR`, `TEMPORARY`, `INTERN`, `VOLUNTEER`,
+`PER_DIEM`, `OTHER`.
+
+`slug` is the URL segment. Lowercase letters, numbers, and hyphens. Do not use
+`thanks` (that URL is the form receipt). Do not reuse a slug. `ownerNote` is
+for you. It is not shown on the site.
+
+The posting's place is Washington County, Utah. Do not add a street, a city,
+a pay rate, or a benefit. `description` is a list of plain sentences.
+
+Then run `npm run verify`.
 
 ## Gotchas
 

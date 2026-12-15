@@ -32,6 +32,7 @@ const PATHS = [
   '/services/bathroom-remodels/',
   '/gallery/',
   '/about/',
+  '/work-with-us/',
   '/success/',
   '/sitemap.xml',
   '/robots.txt',

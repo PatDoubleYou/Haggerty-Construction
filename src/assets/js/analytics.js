@@ -6,6 +6,7 @@
   var FIRST_KEY = 'hc_first_touch';
   var LAST_KEY = 'hc_last_touch';
   var LEAD_FLAG = 'hc_form_submit';
+  var PARTNER_FLAG = 'hc_partner_submit';
   var COOKIE_AGE = 34560000; // 400 days, the longest a browser will keep it
 
   function track(name, params) {
@@ -203,24 +204,43 @@
     } catch (e) { /* get is a no-op until gtag.js loads */ }
   }
 
+  function formAction(form) {
+    return (form.getAttribute('action') || '').split('?')[0].split('#')[0];
+  }
+
   function postsToSuccess(form) {
-    var action = (form.getAttribute('action') || '').split('?')[0].split('#')[0];
-    return /\/success\/?$/.test(action);
+    return /\/success\/?$/.test(formAction(form));
+  }
+
+  // Trade, supplier, and job notes. Never a customer lead.
+  function postsToPartnerThanks(form) {
+    return /\/work-with-us\/thanks\/?$/.test(formAction(form));
   }
 
   function onSubmit(e) {
     var form = e.target;
     if (!form || !form.getAttribute || form.getAttribute('data-netlify') == null) return;
     try { fillForm(form); } catch (err) { /* still let the form post */ }
-    if (!postsToSuccess(form)) return;
     var trap = form.elements.website;
     if (trap && String(trap.value || '').trim()) return;
-    try {
-      sessionStorage.setItem(LEAD_FLAG, JSON.stringify({
-        form_name: form.getAttribute('name') || '',
-        form_location: location.pathname || '/'
-      }));
-    } catch (err) { /* sessionStorage blocked: /success/ will not count this view */ }
+    var payload = {
+      form_name: form.getAttribute('name') || '',
+      form_location: location.pathname || '/'
+    };
+    if (postsToSuccess(form)) {
+      try {
+        sessionStorage.setItem(LEAD_FLAG, JSON.stringify(payload));
+      } catch (err) { /* sessionStorage blocked: /success/ will not count this view */ }
+      return;
+    }
+    if (postsToPartnerThanks(form)) {
+      try {
+        sessionStorage.setItem(PARTNER_FLAG, JSON.stringify({
+          form_type: payload.form_name,
+          form_location: payload.form_location
+        }));
+      } catch (err) { /* thanks page will not count this view */ }
+    }
   }
 
   function onFocus(e) {
