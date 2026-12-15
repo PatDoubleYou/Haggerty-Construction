@@ -15,7 +15,7 @@ permalink: work-with-us/
 {# TODO(owner): The sample job in src/_data/jobs.json is unpublished. Rewrite its title, summary, description, datePosted, validThrough, and employmentType before you set published to true. Do not add pay, hours, or benefits until you have decided the real ones. #}
 
 <section class="hero-section hero-home hero-short hero-on-photo">
-    {% image '/assets/images/projects/kitchen-cabinet-install-crew.jpg', 'A crew member on a ladder, installing an upper kitchen cabinet', 'hero-bg', 'eager', '100vw' %}
+    {% image '/assets/images/projects/modernization-kitchen-wide.jpg', 'A finished kitchen with light cabinets, a dark island, and a white sink', 'hero-bg', 'eager', '100vw' %}
     <div class="container position-on-top">
         <div class="row">
             <div class="col-lg-9 col-xl-8">
@@ -39,21 +39,22 @@ permalink: work-with-us/
         <div class="row justify-content-center mb-5">
             <div class="col-lg-8">
                 <span class="eyebrow">On the job</span>
-                <h2 id="trade-partners-heading" class="mb-4">Trade partners and subs</h2>
+                <h2 id="trade-partners-heading" class="mb-4">Trade partners</h2>
                 <div class="prose">
                     <p>A sub is a crew we hire for one kind of work on a job, such as tile, electrical, plumbing, paint, or flooring. If that is you, tell us what you do and where you work.</p>
                     <p>Blake runs each job. He is the person who calls, says when to be there, and says what changed. We settle the plan before we start, including how long materials take to arrive, so the schedule is set before anyone is standing in the house.</p>
                     <p>When something on the job changes, we write it down.</p>
-                    <p>We have not put pay timing or insurance minimums on this page. Ask in your note, and we will tell you how a job with us works.</p>
+                    <p>We have not listed when we pay, or what insurance we ask a crew to carry. Ask in your note, and we will tell you how a job with us works.</p>
                 </div>
             </div>
         </div>
         {% set formName = "trade-partner" %}
-        {% set formHeading = "Tell us about your trade" %}
-        {% set submitLabel = "Send your note" %}
+        {% set formHeading = "Tell us about your work" %}
+        {% set submitLabel = "Send your work note" %}
         {% set subject = "Trade partner note from the website" %}
-        {% set roleLabel = "Your trade" %}
+        {% set roleLabel = "Kind of work" %}
         {% set roleHint = "The kind of work you do, such as tile, electrical, plumbing, paint, or flooring." %}
+        {% set areaLabel = "Where you can work" %}
         {% set companyLabel = "Company" %}
         {% set companyRequired = true %}
         {% include "components/partner-form.html" %}
@@ -70,14 +71,15 @@ permalink: work-with-us/
                     <p>If you sell materials we use, tell us what you carry and where you deliver. Cabinets, counters, tile, flooring, and fixtures are the usual ones. Other materials are fine to mention too.</p>
                     <p>We plan materials before we take a kitchen or a bathroom apart. A long wait belongs in the schedule from the start.</p>
                     <p>We are a small company. You will talk to us directly.</p>
-                    <p>We have not listed payment terms, or how to set up an account. Ask in your note.</p>
+                    <p>We have not listed how we pay, or how to set up an account. Ask in your note.</p>
                 </div>
             </div>
         </div>
         {% set formName = "supplier" %}
         {% set formHeading = "Tell us what you supply" %}
-        {% set submitLabel = "Send your note" %}
+        {% set submitLabel = "Send your supply note" %}
         {% set subject = "Supplier note from the website" %}
+        {% set areaLabel = "Where you deliver" %}
         {% set roleLabel = "What you supply" %}
         {% set roleHint = "The materials you sell, in a few words." %}
         {% set companyLabel = "Company" %}
@@ -113,10 +115,11 @@ permalink: work-with-us/
         </div>
         {% set formName = "job-interest" %}
         {% set formHeading = "Tell us about yourself" %}
-        {% set submitLabel = "Send your note" %}
+        {% set submitLabel = "Send your job note" %}
         {% set subject = "Job interest note from the website" %}
+        {% set areaLabel = "Where you can work" %}
         {% set roleLabel = "The work you do" %}
-        {% set roleHint = "Your trade or the role you want, in a few words." %}
+        {% set roleHint = "The kind of work you do, in a few words." %}
         {% set companyLabel = "Company, if you have one" %}
         {% set companyRequired = false %}
         {% include "components/partner-form.html" %}

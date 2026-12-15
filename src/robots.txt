@@ -3,3 +3,6 @@ Disallow: /admin/
 Allow: /
 
 Sitemap: https://haggertyutah.com/sitemap.xml
+
+# A short summary of this site for language models:
+# https://haggertyutah.com/llms.txt

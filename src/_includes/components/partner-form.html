@@ -40,7 +40,7 @@
                     <input type="tel" class="form-control" id="{{ formName }}-phone" name="phone" autocomplete="tel" required>
                 </div>
                 <div class="mb-3">
-                    <label for="{{ formName }}-area" class="form-label">Where you can work</label>
+                    <label for="{{ formName }}-area" class="form-label">{{ areaLabel | default("Where you can work") }}</label>
                     <input type="text" class="form-control" id="{{ formName }}-area" name="service_area" autocomplete="off">
                 </div>
                 <div class="mb-3">
@@ -49,8 +49,8 @@
                 </div>
                 <div class="mb-3">
                     <label for="{{ formName }}-link" class="form-label">A link</label>
-                    <input type="url" class="form-control" id="{{ formName }}-link" name="link" placeholder="https://" autocomplete="url">
-                    <p class="text-muted small mt-2 mb-0">Optional. A page that shows your work, or your company's site.</p>
+                    <input type="url" class="form-control" id="{{ formName }}-link" name="link" placeholder="https://" autocomplete="url" aria-describedby="{{ formName }}-link-hint">
+                    <p id="{{ formName }}-link-hint" class="text-muted small mt-2 mb-0">Optional. A page that shows your work, or your company's site.</p>
                 </div>
                 <p class="form-required">* Required. If this fits work we have, we will write back. This is not a request for an estimate.</p>
                 <div class="d-grid gap-2 mt-4">

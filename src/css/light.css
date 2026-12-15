@@ -137,8 +137,21 @@
     background: var(--scrim-hero);
 }
 
-/* On a phone the type sits on the bright part of the photo. The solid scrim
-   is an existing token, used only at this width so the words stay readable. */
+/* Same photo scrim as every other hero, with an extra darkening on the left
+   where the words sit. Both layers are existing scrim tokens. The room stays
+   visible on the right. */
+.theme-light .hero-on-photo::before {
+    background:
+        linear-gradient(90deg, var(--scrim-bottom) 0%, transparent 68%),
+        var(--scrim-hero);
+}
+
+.theme-light .hero-on-photo .hero-trust {
+    color: var(--text-secondary);
+}
+
+/* On a phone the words cross the bright window. A flat existing scrim keeps
+   them readable. The room still shows through. */
 @media (max-width: 767.98px) {
     .theme-light .hero-on-photo::before {
         background: var(--scrim-solid);
