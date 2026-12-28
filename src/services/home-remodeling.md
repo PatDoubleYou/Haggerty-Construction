@@ -134,3 +134,5 @@ Home remodeling in St. George usually means a kitchen, a bathroom or two, and th
 The cabinets can't go in until the floor is down. The floor can't go down until the wood underneath is solid. The counters can't be measured until the cabinets are in, and the painter needs to be finished before any of that. One late delivery and three rooms wait.
 
 That's the job. Not any one trade, but the order of all of them. So we plan it slow: every choice for every room, how long each order takes to arrive, the sequence, and the surprises we're likely to find. Then one person, Blake, runs the whole thing on one schedule, and you have one number to call.
+
+If you are still gathering bids, read <a href="/guides/how-to-pick-a-remodeling-contractor-st-george/" class="text-link">how to pick a remodeling contractor</a>. Compare the written scopes line by line before you look at the bottom number.
