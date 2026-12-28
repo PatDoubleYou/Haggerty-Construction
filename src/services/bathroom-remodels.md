@@ -1,13 +1,13 @@
 ---
 layout: 'service.html'
-title: 'Bathroom Remodeling in St. George'
-subtitle: "For homes in St. George, Washington, Santa Clara, Ivins, and Hurricane. If you just want a liner dropped over your old tub, there are companies that will do it in a day. Custom tile, a new layout, or a walk-in shower is our kind of job."
+title: 'Custom Bathroom Remodeling in St. George'
+subtitle: "Custom tile showers, vanities, and freestanding tubs, built to fit your home in St. George, Washington, Santa Clara, Ivins, and Hurricane. Not a one-day plastic liner."
 eyebrow: 'Bathroom remodeling &middot; Washington County, Utah'
-tagTitle: 'Bathroom Remodeling in St. George'
-description: 'Bathroom remodeling in St. George, Washington, Santa Clara, Ivins, and Hurricane. Custom tile, not a one-day tub liner. Free detailed estimate.'
-metaTitle: 'Bathroom Remodeling in St. George | Haggerty Construction'
+tagTitle: 'Custom Bathroom Remodel in St. George'
+description: 'Custom bathroom remodel in St. George, Utah. Tile showers, custom vanities, freestanding tubs, and full primary baths. Built to fit your home, not a liner.'
+metaTitle: 'Custom Bathroom Remodel in St. George, UT | Haggerty'
 heroImage: '/assets/images/projects/primary-bath-tub-and-vanity.jpg'
-heroImageAlt: 'Remodeled primary bathroom with a freestanding tub, double vanity and frameless glass shower by Haggerty Construction'
+heroImageAlt: 'A freestanding tub beside a walnut vanity with two sinks, round globe lights on the wall, a glass-block window, and a glass shower'
 permalink: '/services/bathroom-remodels/'
 serviceType: 'Bathroom Remodeling'
 relatedProjectTags:
@@ -16,88 +16,60 @@ eleventyNavigation:
     key: Bathroom Remodels
     parent: Services
     order: 300
+templateEngineOverride: njk,md
 planForTitle: "What's behind the wall."
 planForIntro: "You never really know what's behind a shower wall until it's open. You can still plan for it."
-planForImages:
-  - src: '/assets/images/projects/shower-wall-tearout.jpg'
-    alt: 'Haggerty Construction pulling old plaster and lath off a bathroom wall during a remodel'
-    caption: 'Old plaster and lath coming off a bathroom wall.'
-  - src: '/assets/images/projects/bathroom-subfloor-repair.jpg'
-    alt: 'Bathroom floor opened up to the joists, with new plumbing going in'
-    caption: 'Floor opened up to the joists for new plumbing.'
 planFor:
   - title: 'Water damage and mold'
     text: "If there's a good chance of it, we tell you before we start, along with roughly what fixing it costs. If we open the wall and it's there, it's not a surprise. We already talked about it, and we fix it the way we agreed."
-  - title: 'The subfloor'
-    text: 'Same idea under the floor. Years of leaks (or a dog) can soak through to the subfloor. We price the likely fix up front: replace it, or prime and seal it if that does the job.'
-  - title: 'Selections that change the build'
-    text: "Which shower system, which tile and what size, which fixtures and hardware. Those decide how the walls and plumbing get built, so we settle them before demo instead of mid-project."
+  - title: 'Under the floor'
+    text: 'Same idea under the floor. Years of leaks (or a dog) can soak through to the plywood under the finished floor. We price the likely fix up front: replace it, or prime and seal it if that does the job.'
+  - title: 'Tile, vanity, and layout'
+    text: 'Which shower, which tile and what size, which fixtures and hardware. Those decide how the walls and plumbing get built, so we write them into your Project Success Plan before we tear anything out. If you change one during the job, you see what it does to the budget and the schedule first.'
 feature:
-  title: 'A guest bath, start to finish.'
-  text: 'From our most recent whole-home remodel: patterned tile floor to ceiling, a dark mosaic shower floor, a frameless glass door and brass fixtures, plus a new vanity to match.'
+  title: 'Two custom baths, built for the house.'
+  text: 'From a Washington County whole-home remodel. The primary bath has a freestanding tub, a walnut vanity with two sinks, and a walk-in shower with no step. The guest bath has a walnut vanity and a shower in patterned wall tile.'
   images:
-    - src: '/assets/images/projects/bathroom-patterned-tile-shower.jpg'
-      alt: 'Patterned wall tile going up in a guest shower, before fixtures and glass'
-      caption: 'Tile going up.'
-    - src: '/assets/images/projects/guest-bath-finished.jpg'
-      alt: 'Finished guest bathroom with a patterned-tile walk-in shower, frameless glass door and brass fixtures'
-      caption: 'Same shower, finished.'
-    - src: '/assets/images/projects/guest-bath-shower-closeup.jpg'
-      alt: 'Close-up of patterned shower tile with a brass shower head and valve behind frameless glass'
-    - src: '/assets/images/projects/guest-bath-vanity.jpg'
-      alt: 'New walnut-tone vanity with a black countertop and brass faucet in a remodeled guest bathroom'
+    - src: '/assets/images/projects/primary-bath-tub-and-vanity.jpg'
+      alt: 'A freestanding tub beside a walnut vanity with two sinks, round globe lights on the wall, a glass-block window, and a glass shower'
+      caption: 'The primary bath. Freestanding tub and walnut vanity.'
+    - src: '/assets/images/projects/modernization-guest-bath-shower.jpg'
+      alt: 'Guest shower lined in imported handmade terracotta patterned wall tile, with small black mosaic tile on the shower floor and brass fixtures'
+      caption: 'The guest shower, in patterned wall tile.'
 capabilitiesTitle: 'What it can include.'
 capabilities:
   - title: 'Showers and tubs'
-    text: 'Walk-in tile showers, tub-to-shower conversions, tiled tub surrounds, niches and glass.'
+    text: 'Walk-in tile showers, a tub replaced with a shower, tiled walls around a tub, a shelf in the shower, and glass.'
   - title: 'Waterproofing'
-    text: "The part you never see once it's tiled. You can see ours in the photos below."
+    text: 'The layer under the tile that keeps water in the shower. It goes on before the tile, so the finished photos show the tile, not that layer.'
   - title: 'Vanities and storage'
-    text: 'Custom or pre-built vanities, linen storage and built-ins.'
+    text: 'A vanity made for the room or a pre-built one, plus linen storage and cabinets built into the wall.'
   - title: 'Tile and flooring'
-    text: 'Floor and wall tile, from simple to floor-to-ceiling patterns.'
+    text: 'Floor and wall tile, from a simple field of tile to a pattern that covers the wall.'
   - title: 'Plumbing and fixtures'
-    text: 'Moved plumbing for new layouts, new fixtures and faucets.'
+    text: 'Moved plumbing for a new layout, new fixtures, and faucets.'
   - title: 'Lighting and ventilation'
-    text: 'Fixtures, recessed lights and exhaust fans.'
+    text: 'Light fixtures, recessed lights, and a fan that vents the room.'
 faqs:
-  - question: 'How long does a bathroom remodel take?'
-    answer: 'These are typical stages, not a promise. A refresh that keeps the layout, such as paint, hardware, lighting, and fixtures, is much faster, because nothing has to be ordered and waited on. A custom bathroom waits on the tile, tub, or fixtures after they are ordered, and on what we find behind the wall. The written estimate after a free walkthrough is the real schedule.'
-  - question: 'What does a bathroom remodel cost in St. George?'
-    answer: 'We give you a clear written estimate after a free walkthrough. It lists the work, so you can see where the money goes.'
-  - question: 'How are you different from the one-day bathroom companies?'
-    answer: 'If you just want a liner dropped over your old tub, those companies can do it fast. If you want anything custom (real tile, a new layout, a walk-in shower) that is our kind of job. We also plan for what is behind the wall, like water damage and mold, before we open it.'
-  - question: 'Do I need to move out during the remodel?'
-    answer: 'Usually not. If we are working on your only bathroom, we plan the schedule around that and tell you up front what to expect.'
-galleryTitle: 'Bathrooms we have done.'
-gallerySubtitle: 'Real bathroom projects around St. George, including the waterproofing most people never see.'
+  - question: 'What makes a custom bathroom remodel different from a one-day tub liner?'
+    answer: 'A one-day tub liner is a plastic shell set over the tub you already have. A custom bathroom remodel is built to fit your home. Tile goes on the walls, the vanity is sized to the room, and the shower or tub is laid out for how you use it. A walk-in tile shower, a freestanding tub, or a vanity with two sinks is that kind of work. We also talk through what may be behind the wall, such as an old leak, before we open it. If a liner is all you want, other companies in town will do that in a day.'
+  - question: 'Can you replace an old tub with a custom walk-in tile shower?'
+    answer: 'Yes. We can take out an old tub and build a walk-in shower in tile, sized to the room. On a Washington County whole-home remodel, the primary bath had a corner tub and a framed shower. Those came out. A freestanding tub and a walk-in shower with no step went in, in large sand-tone tile. Whether the tub stays or goes depends on the room and how you want to use it.'
+  - question: 'How do we plan out the tile, vanity, and layout before work starts?'
+    answer: 'We walk the bathroom with you, then write the tile, the vanity, and the layout into a Project Success Plan before any work starts. The plan also has the scope, the budget, and the schedule. It is yours to keep, even if you do not build with us. On our last whole-home remodel, most of the selections were planned up front. The guest shower tile was chosen during the job. If you change something after we start, you see what it does to the budget and the schedule before it happens.'
+  - question: 'Do you handle permits and inspections in St. George and Washington County?'
+    answer: 'Yes. We are a licensed general contractor, so we pull the permits and schedule the inspections for work in St. George and the rest of Washington County. You do not handle that paperwork.'
+  - question: 'Can you remodel just one bathroom, or do you only do whole homes?'
+    answer: 'One bathroom is a normal job. You do not have to remodel the whole house. The primary bath and guest bath in our Washington County story were part of a larger whole-home remodel, and a single bathroom is the same kind of custom work. If it is your only bathroom, we plan the schedule around that and tell you up front what to expect while it is underway.'
+galleryTitle: 'Finished bathrooms.'
+gallerySubtitle: 'The primary bath and guest bath from a Washington County whole-home remodel.'
 galleryImages:
-  - src: '/assets/images/projects/primary-bath-tub-and-vanity.jpg'
-    alt: 'Remodeled primary bathroom with a freestanding tub, double vanity and frameless glass shower'
-  - src: '/assets/images/projects/primary-bath-freestanding-tub.jpg'
-    alt: 'Freestanding soaking tub with a floor-mounted tub filler in a remodeled primary bathroom'
-  - src: '/assets/images/projects/guest-bath-finished.jpg'
-    alt: 'Finished guest bathroom with a patterned-tile walk-in shower and frameless glass door'
-  - src: '/assets/images/projects/guest-bath-vanity.jpg'
-    alt: 'Remodeled guest bathroom vanity with a black countertop and brass fixtures'
-  - src: '/assets/images/projects/bathroom-freestanding-tub.jpg'
-    alt: 'Freestanding soaking tub with glass-block windows in a Haggerty Construction master bath'
-  - src: '/assets/images/projects/bathroom-patterned-tile-shower.jpg'
-    alt: 'Custom patterned-tile walk-in shower by Haggerty Construction'
-  - src: '/assets/images/projects/bathroom-shower-tile-install.jpg'
-    alt: 'Large-format marble-look shower tile being installed by Haggerty Construction'
-  - src: '/assets/images/projects/bathroom-shower-waterproofing.jpg'
-    alt: 'Full shower waterproofing membrane applied before tile — Haggerty Construction'
-  - src: '/assets/images/projects/bathroom-floor-tile-install.jpg'
-    alt: 'Bathroom floor tile being set with leveling clips by Haggerty Construction'
-  - src: '/assets/images/bathroom-door-renovation.jpg'
-    alt: 'Haggerty Construction craftsman installing a new bathroom door'
-  - src: '/assets/images/portfolio/towel-rack.jpg'
-    alt: 'Haggerty Construction craftsman installing bathroom hardware'
-  - src: '/assets/images/gallery/freestanding-tub-glass-block.png'
-    alt: 'Freestanding soaking tub with gold fixtures and glass block window wall'
-  - src: '/assets/images/gallery/patterned-tile-shower.jpg'
-    alt: 'Setting fixtures in a white subway-tile bathroom'
+  - src: '/assets/images/projects/modernization-primary-bath-tub.jpg'
+    alt: 'Freestanding soaking tub under glass-block windows, with a brass tub faucet that rises from the floor'
+  - src: '/assets/images/projects/modernization-primary-bath-shower.jpg'
+    alt: 'Walk-in shower with no step, in large sand-tone tile, next to a freestanding tub and glass-block windows'
+  - src: '/assets/images/projects/modernization-guest-bath-vanity.jpg'
+    alt: 'Walnut guest-bath vanity with a black textured top and a brass faucet'
 testimonial:
   text: 'Our interaction with the Haggerty brothers has been so positive! They are very professional, prompt, clear, and polite in their communication and I recommend getting in touch with them.'
   name: 'Taylor S.'
@@ -110,18 +82,30 @@ relatedServices:
     description: 'Same planning, with appliances and cabinets in the mix.'
   - title: 'Custom Cabinetry'
     url: '/services/custom-cabinetry/'
-    description: 'Vanities, linen storage and built-ins designed for your space.'
+    description: 'Vanities, linen storage, and cabinets built for your space.'
   - title: 'Home Remodeling'
     url: '/services/home-remodeling/'
     description: 'Several rooms, one plan, one schedule.'
 ---
 
-If you just want a liner dropped over your old tub, there are companies in town that will do it in a day. If you want anything custom (real tile, a new layout, a walk-in shower), that's where we come in. We do that work for homes in St. George, Washington, Santa Clara, Ivins, and Hurricane.
+If you just want a liner dropped over your old tub, there are companies in town that will do it in a day. A custom bathroom is a different job. The tile, the vanity, and the layout are chosen for your house, not set in as a plastic shell. We do that work for homes in St. George, Washington, Santa Clara, Ivins, and Hurricane.
 
-Custom bathrooms are where the surprises live. Old leaks, a soft floor under the tile, plumbing that isn't where anyone expected. Most of it can't be seen until the wall is open, but almost all of it can be planned for.
+The photos on this page are two bathrooms from a larger whole-home remodel in Washington County. The primary bath has a freestanding tub, a walnut vanity with two sinks, and a walk-in shower with no step. The guest bath has a walnut vanity and a shower lined in patterned tile. Most of the selections were planned up front. The guest shower tile was chosen during the job.
 
-So we plan for it. Before any work starts, we talk through what we're likely to find and what it would cost, and we settle your shower, tile and fixtures, because those decide how everything behind the tile gets built. Then the remodel runs smooth, even when the wall has something to say.
+<p><a class="text-link" href="/projects/custom-primary-and-guest-bath-washington-county/">See the custom primary and guest baths &rarr;</a></p>
+<p><a class="text-link" href="/projects/whole-home-modernization-washington-county/">See the whole-home remodel they were part of &rarr;</a></p>
 
-## Safe and easy to use, without looking like a hospital
+<figure class="my-4">
+<div class="photo-frame">
+{% image '/assets/images/projects/modernization-primary-bath-before-after.jpg', 'Side-by-side of the primary bath before and after, from a corner tub and a framed shower to a freestanding tub and a walk-in shower with no step', 'd-block', 'lazy', '(min-width: 992px) 700px, 100vw', 'img-fluid w-100' %}
+</div>
+<figcaption class="photo-caption">The corner tub and the old shower, and the room that replaced them.</figcaption>
+</figure>
 
-Walk-in and curbless showers, tub-to-shower conversions that get rid of the high step, grab bars in finishes that match your fixtures, comfort-height fixtures and better lighting. A bathroom can be safer for the people who use it and still be the nicest room in the house.
+Custom bathrooms are where the surprises live. Old leaks, a soft floor under the tile, plumbing that is not where anyone expected. Most of it cannot be seen until the wall is open, but almost all of it can be planned for.
+
+So we plan for it. Before any work starts, we talk through what we are likely to find and what it would cost. Your shower, tile, and fixtures go into a Project Success Plan, because those choices decide how everything behind the tile gets built. You can still change your mind later. You will see what a change does to the budget and the schedule first.
+
+## Easier to use, and still the nicest room in the house
+
+Walk-in showers, including a shower with no step to climb over. A tub replaced with a shower, so the high step is gone. Grab bars in a finish that matches your fixtures, fixtures at a comfortable height, and better lighting. A bathroom can be safer for the people who use it and still be the nicest room in the house.
