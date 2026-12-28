@@ -1,0 +1,73 @@
+---
+layout: 'base.html'
+theme: 'light'
+description: 'Plain guides for homeowners in St. George and Washington County. Start with how to pick a remodeling contractor and how to compare remodel bids.'
+metaTitle: 'Homeowner Remodeling Guides | Haggerty Construction'
+tagTitle: 'Homeowner Guides'
+preloadImg: ''
+preloadCSS: '/css/guides.css'
+permalink: '/guides/'
+updated: 2026-12-28
+---
+
+<div class="guide-page">
+<section class="hero-section hero-home hero-short guide-hero">
+    {% image '/assets/images/projects/modernization-kitchen-wide.jpg', 'A finished kitchen remodel with cabinets to the ceiling, a dark island, and a farmhouse sink', 'hero-bg', 'eager', '100vw' %}
+    <div class="container position-on-top">
+        <div class="row">
+            <div class="col-lg-9 col-xl-8">
+                <span class="eyebrow">Homeowner guides &middot; Washington County, Utah</span>
+                <h1 class="hero-title">Guides for hiring a remodeler.</h1>
+                <p class="hero-body">Plain pages for homeowners in St. George and the rest of Washington County. How to read a bid, what to ask, and how to compare two proposals on the same footing.</p>
+                <div class="hero-actions">
+                    <a href="/guides/how-to-pick-a-remodeling-contractor-st-george/" class="btn btn-primary">Read the contractor guide</a>
+                    <a href="#contact" class="hero-phone">or request a free estimate</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% set crumbs = [{ href: "/", name: "Home" }] %}
+{% set current = "Guides" %}
+{% include "components/breadcrumbs.html" %}
+{% include "components/breadcrumb-json.html" %}
+
+<section class="section">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8 prose">
+                <p>These guides are written for the person living in the house. Short sentences. No shop talk unless we explain it in the same breath.</p>
+                <p class="mb-0">The first guide is the one we wish every homeowner had before they collected bids.</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <a href="/guides/how-to-pick-a-remodeling-contractor-st-george/" class="guide-card">
+                    <span class="eyebrow">Hiring a contractor</span>
+                    <h2>How to pick a remodeling contractor in St. George</h2>
+                    <p>What a complete remodel proposal includes, why a labor-only bid can look cheaper, and five things to check before you hire anyone in Utah.</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section band-dark guide-cta">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <span class="eyebrow">Free estimate</span>
+                <h2 class="mb-4">Let's plan your remodel.</h2>
+                <p class="lede mb-0">We'll walk your space and send a detailed, line-item estimate. Licensed &amp; insured in Utah, license #12338912-5501.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt guide-cta">
+    <div class="container">
+        {% include "contact-form.html" %}
+    </div>
+</section>
+</div>

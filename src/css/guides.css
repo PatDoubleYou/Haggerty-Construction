@@ -1,0 +1,396 @@
+/* ============================================
+   Homeowner guides
+   Tokens only. Loaded by /guides/ pages.
+   ============================================ */
+
+:root {
+    --print-paper: #FFFFFF;
+    --print-ink: #1F1D1A;
+    --print-muted: #45403A;
+    --print-rule: #CFC5B8;
+}
+
+.theme-light .hero-home.guide-hero .hero-title {
+    max-width: 18ch;
+}
+
+.guide-print {
+    margin: 0;
+}
+
+.guide-print .btn {
+    font-size: 1rem;
+    padding: 10px 20px;
+}
+
+.guide-parts,
+.guide-checks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--border-emphasis);
+}
+
+.guide-parts article,
+.guide-checks article {
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--border-emphasis);
+}
+
+.guide-parts h3,
+.guide-checks h3 {
+    font-size: 1.05rem;
+    margin: 0 0 0.4rem;
+    color: var(--text-primary);
+}
+
+.guide-parts p,
+.guide-checks p {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.guide-note {
+    margin-top: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    border-left: 3px solid var(--accent-warm);
+    background: var(--surface-card);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    color: var(--text-primary);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.guide-worksheet {
+    background: var(--surface-card);
+    border: 1px solid var(--border-emphasis);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 1.5rem 1.25rem;
+    box-shadow: var(--shadow-soft);
+}
+
+.guide-worksheet h3 {
+    font-size: 1.15rem;
+    margin: 0 0 1rem;
+    color: var(--text-primary);
+}
+
+.guide-worksheet ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.guide-worksheet li {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    gap: 0.75rem;
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.guide-worksheet li:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.guide-worksheet .guide-step {
+    font-weight: 700;
+    color: var(--accent-warm-text);
+}
+
+.guide-worksheet .guide-total {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.guide-table-wrap {
+    overflow-x: auto;
+}
+
+.guide-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface-card);
+    border: 1px solid var(--border-emphasis);
+}
+
+.guide-table th,
+.guide-table td {
+    padding: 0.9rem 1rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    line-height: 1.55;
+}
+
+.guide-table th {
+    color: var(--text-primary);
+    font-weight: 700;
+    background: var(--surface-elevated);
+}
+
+.guide-table tbody th {
+    background: transparent;
+    width: 28%;
+}
+
+.guide-faq {
+    border-top: 1px solid var(--border-emphasis);
+}
+
+.guide-faq article {
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--border-emphasis);
+}
+
+.guide-faq h3 {
+    font-size: 1.1rem;
+    margin: 0 0 0.5rem;
+    color: var(--text-primary);
+}
+
+.guide-faq p {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.guide-card {
+    display: block;
+    height: 100%;
+    padding: 1.5rem;
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    text-decoration: none;
+    color: inherit;
+}
+
+.guide-card:hover {
+    box-shadow: var(--shadow-lift);
+}
+
+.guide-card h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0.6rem;
+    color: var(--text-primary);
+}
+
+.guide-card p {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.65;
+}
+
+.guide-photo {
+    margin: 0;
+}
+
+@media (min-width: 768px) {
+    .guide-parts article,
+    .guide-checks article {
+        display: grid;
+        grid-template-columns: 14rem 1fr;
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .guide-table,
+    .guide-table tbody,
+    .guide-table tr,
+    .guide-table th,
+    .guide-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .guide-table thead {
+        display: none;
+    }
+
+    .guide-table tr {
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--border-emphasis);
+    }
+
+    .guide-table tbody th,
+    .guide-table td {
+        border-bottom: 0;
+        padding: 0.35rem 1rem;
+        width: 100%;
+    }
+
+    .guide-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 0.2rem;
+    }
+}
+
+/* Print: sales binder and a clean handout. Hide site chrome. */
+@media print {
+    @page {
+        margin: 0.7in;
+    }
+
+    html,
+    body:has(.guide-page),
+    body:has(.guide-page) .theme-light {
+        overflow: visible !important;
+        background: var(--print-paper) !important;
+        color: var(--print-ink) !important;
+    }
+
+    /* Print as one column so a card is not split beside a taller neighbor. */
+    body:has(.guide-page) .guide-page .row {
+        display: block !important;
+    }
+
+    body:has(.guide-page) .guide-page .row > [class*="col-"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: none !important;
+    }
+
+    body:has(.guide-page) .navbar,
+    body:has(.guide-page) footer,
+    body:has(.guide-page) .sticky-cta-bar,
+    body:has(.guide-page) .skip,
+    body:has(.guide-page) .guide-print,
+    body:has(.guide-page) .breadcrumb-nav,
+    body:has(.guide-page) .band-dark,
+    body:has(.guide-page) .guide-cta,
+    body:has(.guide-page) .hero-actions,
+    body:has(.guide-page) .hero-phone,
+    body:has(.guide-page) .hero-bg,
+    body:has(.guide-page) .hero-section picture {
+        display: none !important;
+    }
+
+    body:has(.guide-page) .hero-section,
+    body:has(.guide-page) .hero-home,
+    body:has(.guide-page) .hero-short {
+        min-height: 0 !important;
+        background: var(--print-paper) !important;
+        color: var(--print-ink) !important;
+        --text-primary: var(--print-ink);
+        --text-secondary: var(--print-muted);
+        --text-muted: var(--print-muted);
+        --surface-base: var(--print-paper);
+        --surface-card: var(--print-paper);
+    }
+
+    body:has(.guide-page) .hero-section::before {
+        display: none !important;
+    }
+
+    body:has(.guide-page) .hero-home .container {
+        padding-top: 0 !important;
+        padding-bottom: 1rem !important;
+    }
+
+    body:has(.guide-page) .hero-title,
+    body:has(.guide-page) .hero-body,
+    body:has(.guide-page) .eyebrow {
+        color: var(--print-ink) !important;
+        max-width: none !important;
+    }
+
+    body:has(.guide-page) .section {
+        padding: 1.1rem 0 !important;
+        background: var(--print-paper) !important;
+        break-inside: auto;
+    }
+
+    body:has(.guide-page) .guide-section-head {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    body:has(.guide-page) .section-alt {
+        background: var(--print-paper) !important;
+    }
+
+    body:has(.guide-page) h2,
+    body:has(.guide-page) h3,
+    body:has(.guide-page) p,
+    body:has(.guide-page) li,
+    body:has(.guide-page) td,
+    body:has(.guide-page) th {
+        color: var(--print-ink) !important;
+    }
+
+    body:has(.guide-page) a {
+        color: var(--print-ink) !important;
+        text-decoration: none !important;
+        border-bottom: 0 !important;
+    }
+
+    body:has(.guide-page) h2,
+    body:has(.guide-page) h3,
+    body:has(.guide-page) .eyebrow {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    body:has(.guide-page) .guide-worksheet,
+    body:has(.guide-page) .guide-note,
+    body:has(.guide-page) .guide-table-wrap {
+        overflow: visible !important;
+    }
+
+    body:has(.guide-page) .guide-table-wrap,
+    body:has(.guide-page) .guide-table,
+    body:has(.guide-page) .guide-faq article,
+    body:has(.guide-page) .guide-parts article,
+    body:has(.guide-page) .guide-checks article,
+    body:has(.guide-page) .guide-photo,
+    body:has(.guide-page) .photo-frame {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+    }
+
+    body:has(.guide-page) .guide-table th,
+    body:has(.guide-page) .guide-table td {
+        border-color: var(--print-rule) !important;
+        background: var(--print-paper) !important;
+    }
+
+    body:has(.guide-page) .guide-photo img,
+    body:has(.guide-page) .photo-frame img {
+        max-height: 3.2in;
+        object-fit: cover;
+    }
+
+    /* Keep binder cards together even if a print engine treats :has() loosely.
+       inline-block is the print engine's more reliable keep-together box. */
+    .guide-page .guide-worksheet,
+    .guide-page .guide-table-wrap,
+    .guide-page .guide-checks article,
+    .guide-page .guide-parts article,
+    .guide-page .guide-faq article,
+    .guide-page .guide-section-head {
+        display: inline-block;
+        width: 100%;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .guide-page .guide-worksheet,
+    .guide-page .guide-table-wrap {
+        break-before: page;
+        page-break-before: always;
+    }
+}

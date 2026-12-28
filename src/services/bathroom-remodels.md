@@ -106,6 +106,8 @@ Custom bathrooms are where the surprises live. Old leaks, a soft floor under the
 
 So we plan for it. Before any work starts, we talk through what we are likely to find and what it would cost. Your shower, tile, and fixtures go into a Project Success Plan, because those choices decide how everything behind the tile gets built. You can still change your mind later. You will see what a change does to the budget and the schedule first.
 
+Two bathroom bids can look far apart when one of them is labor only. <a href="/guides/how-to-pick-a-remodeling-contractor-st-george/" class="text-link">How to pick a remodeling contractor</a> walks through that comparison.
+
 ## Easier to use, and still the nicest room in the house
 
 Walk-in showers, including a shower with no step to climb over. A tub replaced with a shower, so the high step is gone. Grab bars in a finish that matches your fixtures, fixtures at a comfortable height, and better lighting. A bathroom can be safer for the people who use it and still be the nicest room in the house.
